@@ -349,7 +349,7 @@ export async function POST(req: NextRequest) {
             create: parsedSections.sections.map((s) => ({
               type: s.type,
               title: s.title,
-              content: s.content,
+              content: s.content as any,
               order: s.order,
             })),
           },

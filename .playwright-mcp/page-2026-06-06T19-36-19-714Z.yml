@@ -1,0 +1,6186 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - img "NoteGPT - AI note taking tool for Clever Learning" [ref=e3] [cursor=pointer]
+    - generic [ref=e4]:
+      - button " Create" [ref=e5] [cursor=pointer]:
+        - generic [ref=e6]: 
+        - text: Create
+      - generic [ref=e7]:
+        - button " Share" [ref=e8] [cursor=pointer]:
+          - generic [ref=e10]:
+            - generic [ref=e11]: 
+            - generic [ref=e12]: Share
+        - text:       
+    - switch "Light" [ref=e13]:
+      - checkbox
+      - generic [ref=e15] [cursor=pointer]: Dark
+      - generic [ref=e18] [cursor=pointer]: Light
+  - generic [ref=e20]:
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - generic [ref=e23]: Deep Dive into LLMs like ChatGPT
+        - generic [ref=e24]:
+          - generic [ref=e25]: h
+          - generic [ref=e28]: Shared with you by hello using NoteGPT
+      - generic [ref=e30]:
+        - img [ref=e35] [cursor=pointer]
+        - generic [ref=e38]:
+          - generic [ref=e39]:
+            - generic [ref=e40]: Transcript
+            - generic [ref=e41]:
+              - button "" [ref=e43] [cursor=pointer]
+              - button [ref=e45] [cursor=pointer]
+          - generic [ref=e46]:
+            - generic [ref=e48]:
+              - generic [ref=e50] [cursor=pointer]: 00:01
+              - generic [ref=e51]:
+                - generic [ref=e52]: hi everyone so I've wanted to make this video for a while it is a comprehensive but General audience introduction to large language models like Chachi PT and what I'm hoping to achieve in this video is to give you kind of mental models for thinking through what it is that this tool is it is obviously magical and amazing in some respects it's uh really good at some things not very good at other things and there's also a lot of sharp edges to be aware of so what is behind this text box you can put
+                - generic [ref=e53] [cursor=pointer]: 
+                - generic [ref=e54]:
+                  - generic [ref=e56] [cursor=pointer]: 
+                  - button [ref=e59] [cursor=pointer]
+            - generic [ref=e64]:
+              - generic [ref=e66] [cursor=pointer]: 00:30
+              - generic [ref=e67]:
+                - generic [ref=e68]: anything in there and press enter but uh what should we be putting there and what are these words generated back how does this work and what what are you talking to exactly so I'm hoping to get at all those topics in this video we're going to go through the entire pipeline of how this stuff is built but I'm going to keep everything uh sort of accessible to a general audience so let's take a look at first how you build something like chpt and along the way I'm going to talk about um you know some of the sort of
+                - generic [ref=e69] [cursor=pointer]: 
+                - generic [ref=e70]:
+                  - generic [ref=e72] [cursor=pointer]: 
+                  - button [ref=e75] [cursor=pointer]
+            - generic [ref=e80]:
+              - generic [ref=e82] [cursor=pointer]: 00:57
+              - generic [ref=e83]:
+                - generic [ref=e84]: cognitive psychological implications of the tools okay so let's build Chachi PT so there's going to be multiple stages arranged sequentially the first stage is called the pre-training stage and the first step of the pre-training stage is to download and process the internet now to get a sense of what this roughly looks like I recommend looking at this URL here so um this company called hugging face uh collected and created and curated this data set called Fine web and they go into a lot of detail on
+                - generic [ref=e85] [cursor=pointer]: 
+                - generic [ref=e86]:
+                  - generic [ref=e88] [cursor=pointer]: 
+                  - button [ref=e91] [cursor=pointer]
+            - generic [ref=e96]:
+              - generic [ref=e98] [cursor=pointer]: 01:29
+              - generic [ref=e99]:
+                - generic [ref=e100]: this block post on how how they constructed the fine web data set and all of the major llm providers like open AI anthropic and Google and so on will have some equivalent internally of something like the fine web data set so roughly what are we trying to achieve here we're trying to get ton of text from the internet from publicly available sources so we're trying to have a huge quantity of very high quality documents and we also want very large diversity of documents because we want to have a lot of knowledge inside
+                - generic [ref=e101] [cursor=pointer]: 
+                - generic [ref=e102]:
+                  - generic [ref=e104] [cursor=pointer]: 
+                  - button [ref=e107] [cursor=pointer]
+            - generic [ref=e112]:
+              - generic [ref=e114] [cursor=pointer]: 01:57
+              - generic [ref=e115]:
+                - generic [ref=e116]: these models so we want large diversity of high quality documents and we want many many of them and achieving this is uh quite complicated and as you can see here takes multiple stages to do well so let's take a look at what some of these stages look like in a bit for now I'd like to just like to note that for example the fine web data set which is fairly representative what you would see in a production grade application actually ends up being only about 44 terabyt of dis space um you can get a
+                - generic [ref=e117] [cursor=pointer]: 
+                - generic [ref=e118]:
+                  - generic [ref=e120] [cursor=pointer]: 
+                  - button [ref=e123] [cursor=pointer]
+            - generic [ref=e128]:
+              - generic [ref=e130] [cursor=pointer]: 02:24
+              - generic [ref=e131]:
+                - generic [ref=e132]: USB stick for like a terabyte very easily or I think this could fit on a single hard drive almost today so this is not a huge amount of data at the end of the day even though the internet is very very large we're working with text and we're also filtering it aggressively so we end up with about 44 terabytes in this example so let's take a look at uh kind of what this data looks like and what some of these stages uh also are so the starting point for a lot of these efforts and something that contributes
+                - generic [ref=e133] [cursor=pointer]: 
+                - generic [ref=e134]:
+                  - generic [ref=e136] [cursor=pointer]: 
+                  - button [ref=e139] [cursor=pointer]
+            - generic [ref=e144]:
+              - generic [ref=e146] [cursor=pointer]: 02:50
+              - generic [ref=e147]:
+                - generic [ref=e148]: most of the data by the end of it is Data from common crawl so common craw is an organization that has been basically scouring the internet since 2007 so as of 2024 for example common CW has indexed 2.7 billion web pages uh and uh they have all these crawlers going around the internet and what you end up doing basically is you start with a few seed web pages and then you follow all the links and you just keep following links and you keep indexing all the information and you end up with a ton of data of the internet
+                - generic [ref=e149] [cursor=pointer]: 
+                - generic [ref=e150]:
+                  - generic [ref=e152] [cursor=pointer]: 
+                  - button [ref=e155] [cursor=pointer]
+            - generic [ref=e160]:
+              - generic [ref=e162] [cursor=pointer]: 03:19
+              - generic [ref=e163]:
+                - generic [ref=e164]: over time so this is usually the starting point for a lot of the uh for a lot of these efforts now this common C data is quite raw and is filtered in many many different ways so here they Pro they document this is the same diagram they document a little bit the kind of processing that happens in these stages so the first thing here is something called URL filtering so what that is referring to is that there's these block lists of uh basically URLs that are or domains that uh you don't want to be
+                - generic [ref=e165] [cursor=pointer]: 
+                - generic [ref=e166]:
+                  - generic [ref=e168] [cursor=pointer]: 
+                  - button [ref=e171] [cursor=pointer]
+            - generic [ref=e176]:
+              - generic [ref=e178] [cursor=pointer]: 03:53
+              - generic [ref=e179]:
+                - generic [ref=e180]: getting data from so usually this includes things like U malware websites spam websites marketing websites uh racist websites adult sites and things like that so there's a ton of different types of websites that are just eliminated at this stage because we don't want them in our data set um the second part is text extraction you have to remember that all these web pages this is the raw HTML of these web pages that are being saved by these crawlers so when I go to inspect here this is what the raw HTML actually
+                - generic [ref=e181] [cursor=pointer]: 
+                - generic [ref=e182]:
+                  - generic [ref=e184] [cursor=pointer]: 
+                  - button [ref=e187] [cursor=pointer]
+            - generic [ref=e192]:
+              - generic [ref=e194] [cursor=pointer]: 04:21
+              - generic [ref=e195]:
+                - generic [ref=e196]: looks like you'll notice that it's got all this markup uh like lists and stuff like that and there's CSS and all this kind of stuff so this is um computer code almost for these web pages but what we really want is we just want this text right we just want the text of this web page and we don't want the navigation and things like that so there's a lot of filtering and processing uh and heris that go into uh adequately filtering for just their uh good content of these web pages the next stage here is language
+                - generic [ref=e197] [cursor=pointer]: 
+                - generic [ref=e198]:
+                  - generic [ref=e200] [cursor=pointer]: 
+                  - button [ref=e203] [cursor=pointer]
+            - generic [ref=e208]:
+              - generic [ref=e210] [cursor=pointer]: 04:51
+              - generic [ref=e211]:
+                - generic [ref=e212]: filtering so for example fine web filters uh using a language classifier they try to guess what language every single web page is in and then they only keep web pages that have more than 65% of English as an example and so you can get a sense that this is like a design decision that different companies can uh can uh take for themselves what fraction of all different types of languages are we going to include in our data set because for example if we filter out all of the Spanish as an example then you might
+                - generic [ref=e213] [cursor=pointer]: 
+                - generic [ref=e214]:
+                  - generic [ref=e216] [cursor=pointer]: 
+                  - button [ref=e219] [cursor=pointer]
+            - generic [ref=e224]:
+              - generic [ref=e226] [cursor=pointer]: 05:19
+              - generic [ref=e227]:
+                - generic [ref=e228]: imagine that our model later will not be very good at Spanish because it's just never seen that much data of that language and so different companies can focus on multilingual performance to uh to a different degree as an example so fine web is quite focused on English and so their language model if they end up training one later will be very good at English but not may be very good at other languages after language filtering there's a few other filtering steps and D duplication and things like that um
+                - generic [ref=e229] [cursor=pointer]: 
+                - generic [ref=e230]:
+                  - generic [ref=e232] [cursor=pointer]: 
+                  - button [ref=e235] [cursor=pointer]
+            - generic [ref=e240]:
+              - generic [ref=e242] [cursor=pointer]: 05:47
+              - generic [ref=e243]:
+                - generic [ref=e244]: finishing with for example the pii removal this is personally identifiable information so as an example addresses Social Security numbers and things like that you would try to detect them and you would try to filter out those kinds of web pages from the the data set as well so there's a lot of stages here and I won't go into full detail but it is a fairly extensive part of the pre-processing and you end up with for example the fine web data set so when you click in on it uh you can see some
+                - generic [ref=e245] [cursor=pointer]: 
+                - generic [ref=e246]:
+                  - generic [ref=e248] [cursor=pointer]: 
+                  - button [ref=e251] [cursor=pointer]
+            - generic [ref=e256]:
+              - generic [ref=e258] [cursor=pointer]: 06:13
+              - generic [ref=e259]:
+                - generic [ref=e260]: examples here of what this actually ends up looking like and anyone can download this on the huging phase web page and so here are some examples of the final text that ends up in the training set so this is some article about tornadoes in 2012 um so there's some t tadoes in 2020 in 2012 and what happened uh this next one is something about did you know you have two little yellow 9vt battery sized adrenal glands in your body okay so this is some kind of a odd medical article so just think of these as
+                - generic [ref=e261] [cursor=pointer]: 
+                - generic [ref=e262]:
+                  - generic [ref=e264] [cursor=pointer]: 
+                  - button [ref=e267] [cursor=pointer]
+            - generic [ref=e272]:
+              - generic [ref=e274] [cursor=pointer]: 06:49
+              - generic [ref=e275]:
+                - generic [ref=e276]: basically uh web pages on the internet filtered just for the text in various ways and now we have a ton of text 40 terabytes off it and that now is the starting point for the next step of this stage now I wanted to give you an intuitive sense of where we are right now so I took the first 200 web pages here and remember we have tons of them and I just take all that text and I just put it all together concatenate it and so this is what we end up with we just get this just just raw text raw internet
+                - generic [ref=e277] [cursor=pointer]: 
+                - generic [ref=e278]:
+                  - generic [ref=e280] [cursor=pointer]: 
+                  - button [ref=e283] [cursor=pointer]
+            - generic [ref=e288]:
+              - generic [ref=e290] [cursor=pointer]: 07:19
+              - generic [ref=e291]:
+                - generic [ref=e292]: text and there's a ton of it even in these 200 web pages so I can continue zooming out here and we just have this like massive tapestry of Text data and this text data has all these p patterns and what we want to do now is we want to start training neural networks on this data so the neural networks can internalize and model how this text flows right so we just have this giant texture of text and now we want to get neural Nets that mimic it okay now before we plug text into neural networks we have to decide how we're going to
+                - generic [ref=e293] [cursor=pointer]: 
+                - generic [ref=e294]:
+                  - generic [ref=e296] [cursor=pointer]: 
+                  - button [ref=e299] [cursor=pointer]
+            - generic [ref=e304]:
+              - generic [ref=e306] [cursor=pointer]: 07:53
+              - generic [ref=e307]:
+                - generic [ref=e308]: represent this text uh and how we're going to feed it in now the way our technology works for these neuron Lots is that they expect a one-dimensional sequence of symbols and they want a finite set of symbols that are possible and so we have to decide what are the symbols and then we have to represent our data as one-dimensional sequence of those symbols so right now what we have is a onedimensional sequence of text it starts here and it goes here and then it comes here Etc so this is a onedimensional sequence even though on
+                - generic [ref=e309] [cursor=pointer]: 
+                - generic [ref=e310]:
+                  - generic [ref=e312] [cursor=pointer]: 
+                  - button [ref=e315] [cursor=pointer]
+            - generic [ref=e320]:
+              - generic [ref=e322] [cursor=pointer]: 08:24
+              - generic [ref=e323]:
+                - generic [ref=e324]: my monitor of course it's laid out in a two-dimensional way but it goes from left to right and top to bottom right so it's a one-dimensional sequence of text now this being computers of course there's an underlying representation here so if I do what's called utf8 uh encode this text then I can get the raw bits that correspond to this text in the computer and that's what uh that looks like this so it turns out that for example this very first bar here is the first uh eight bits as an
+                - generic [ref=e325] [cursor=pointer]: 
+                - generic [ref=e326]:
+                  - generic [ref=e328] [cursor=pointer]: 
+                  - button [ref=e331] [cursor=pointer]
+            - generic [ref=e336]:
+              - generic [ref=e338] [cursor=pointer]: 08:56
+              - generic [ref=e339]:
+                - generic [ref=e340]: example so what is this thing right this is um representation that we are looking for uh in in a certain sense we have exactly two possible symbols zero and one and we have a very long sequence of it right now as it turns out um this sequence length is actually going to be very finite and precious resource uh in our neural network and we actually don't want extremely long sequences of just two symbols instead what we want is we want to trade off uh this um symbol size uh of this vocabulary as we call it
+                - generic [ref=e341] [cursor=pointer]: 
+                - generic [ref=e342]:
+                  - generic [ref=e344] [cursor=pointer]: 
+                  - button [ref=e347] [cursor=pointer]
+            - generic [ref=e352]:
+              - generic [ref=e354] [cursor=pointer]: 09:33
+              - generic [ref=e355]:
+                - generic [ref=e356]: and the resulting sequence length so we don't want just two symbols and extremely long sequences we're going to want more symbols and shorter sequences okay so one naive way of compressing or decreasing the length of our sequence here is to basically uh consider some group of consecutive bits for example eight bits and group them into a single what's called bite so because uh these bits are either on or off if we take a group of eight of them there turns out to be only 256 possible combinations of
+                - generic [ref=e357] [cursor=pointer]: 
+                - generic [ref=e358]:
+                  - generic [ref=e360] [cursor=pointer]: 
+                  - button [ref=e363] [cursor=pointer]
+            - generic [ref=e368]:
+              - generic [ref=e370] [cursor=pointer]: 10:04
+              - generic [ref=e371]:
+                - generic [ref=e372]: how these bits could be on or off and so therefore we can re repesent this sequence into a sequence of bytes instead so this sequence of bytes will be eight times shorter but now we have 256 possible symbols so every number here goes from 0 to 255 now I really encourage you to think of these not as numbers but as unique IDs or like unique symbols so maybe it's a bit more maybe it's better to actually think of these to replace every one of these with a unique Emoji you'd get something like this so um we basically
+                - generic [ref=e373] [cursor=pointer]: 
+                - generic [ref=e374]:
+                  - generic [ref=e376] [cursor=pointer]: 
+                  - button [ref=e379] [cursor=pointer]
+            - generic [ref=e384]:
+              - generic [ref=e386] [cursor=pointer]: 10:37
+              - generic [ref=e387]:
+                - generic [ref=e388]: have a sequence of emojis and there's 256 possible emojis you can think of it that way now it turns out that in production for state-of-the-art language models uh you actually want to go even Beyond this you want to continue to shrink the length of the sequence uh because again it is a precious resource in return for more symbols in your vocabulary and the way this is done is done by running what's called The Bite pair encoding algorithm and the way this works is we're basically looking for
+                - generic [ref=e389] [cursor=pointer]: 
+                - generic [ref=e390]:
+                  - generic [ref=e392] [cursor=pointer]: 
+                  - button [ref=e395] [cursor=pointer]
+            - generic [ref=e400]:
+              - generic [ref=e402] [cursor=pointer]: 11:06
+              - generic [ref=e403]:
+                - generic [ref=e404]: consecutive bytes or symbols that are very common so for example turns out that the sequence 116 followed by 32 is quite common and occurs very frequently so what we're going to do is we're going to group uh this um pair into a new symbol so we're going to Mint a symbol with an ID 256 and we're going to rewrite every single uh pair 11632 with this new symbol and then can we can iterate this algorithm as many times as we wish and each time when we mint a new symbol we're decreasing the length and
+                - generic [ref=e405] [cursor=pointer]: 
+                - generic [ref=e406]:
+                  - generic [ref=e408] [cursor=pointer]: 
+                  - button [ref=e411] [cursor=pointer]
+            - generic [ref=e416]:
+              - generic [ref=e418] [cursor=pointer]: 11:41
+              - generic [ref=e419]:
+                - generic [ref=e420]: we're increasing the symbol size and in practice it turns out that a pretty good setting of um the basically the vocabulary size turns out to be about 100,000 possible symbols so in particular GPT 4 uses 100, 277 symbols um and this process of converting from raw text into these symbols or as we call them tokens is the process called tokenization so let's now take a look at how gp4 performs tokenization conting from text to tokens and from tokens back to text and what this actually looks
+                - generic [ref=e421] [cursor=pointer]: 
+                - generic [ref=e422]:
+                  - generic [ref=e424] [cursor=pointer]: 
+                  - button [ref=e427] [cursor=pointer]
+            - generic [ref=e432]:
+              - generic [ref=e434] [cursor=pointer]: 12:20
+              - generic [ref=e435]:
+                - generic [ref=e436]: like so one website I like to use to explore these token representations is called tick tokenizer and so come here to the drop down and select CL 100 a base which is the gp4 base model tokenizer and here on the left you can put in text and it shows you the tokenization of that text so for example heo space world so hello world turns out to be exactly two Tokens The Token hello which is the token with ID 15339 and the token space world that is the token 1 1917 so um hello space world now if I was to join these two for example I'm
+                - generic [ref=e437] [cursor=pointer]: 
+                - generic [ref=e438]:
+                  - generic [ref=e440] [cursor=pointer]: 
+                  - button [ref=e443] [cursor=pointer]
+            - generic [ref=e448]:
+              - generic [ref=e450] [cursor=pointer]: 13:05
+              - generic [ref=e451]:
+                - generic [ref=e452]: going to get again two tokens but it's the token H followed by the token L world without the H um if I put in two Spa two spaces here between hello and world it's again a different uh tokenization there's a new token 220 here okay so you can play with this and see what happens here also keep in mind this is not uh this is case sensitive so if this is a capital H it is something else or if it's uh hello world then actually this ends up being three tokens instead of just two tokens yeah so you can play with this
+                - generic [ref=e453] [cursor=pointer]: 
+                - generic [ref=e454]:
+                  - generic [ref=e456] [cursor=pointer]: 
+                  - button [ref=e459] [cursor=pointer]
+            - generic [ref=e464]:
+              - generic [ref=e466] [cursor=pointer]: 13:43
+              - generic [ref=e467]:
+                - generic [ref=e468]: and get an sort of like an intuitive sense of uh what these tokens work like we're actually going to loop around to tokenization a bit later in the video for now I just wanted to show you the website and I wanted to uh show you that this text basically at the end of the day so for example if I take one line here this is what GT4 will see it as so this text will be a sequence of length 62 this is the sequence here and this is how the chunks of text correspond to these symbols and again there's 100,
+                - generic [ref=e469] [cursor=pointer]: 
+                - generic [ref=e470]:
+                  - generic [ref=e472] [cursor=pointer]: 
+                  - button [ref=e475] [cursor=pointer]
+            - generic [ref=e480]:
+              - generic [ref=e482] [cursor=pointer]: 14:17
+              - generic [ref=e483]:
+                - generic [ref=e484]: 27777 possible symbols and we now have one-dimensional sequences of those symbols so um yeah we're going to come back to tokenization but that's uh for now where we are okay so what I've done now is I've taken this uh sequence of text that we have here in the data set and I have re-represented it using our tokenizer into a sequence of tokens and this is what that looks like now so for example when we go back to the Fine web data set they mentioned that not only is this 44 terab of dis space but this is
+                - generic [ref=e485] [cursor=pointer]: 
+                - generic [ref=e486]:
+                  - generic [ref=e488] [cursor=pointer]: 
+                  - button [ref=e491] [cursor=pointer]
+            - generic [ref=e496]:
+              - generic [ref=e498] [cursor=pointer]: 14:46
+              - generic [ref=e499]:
+                - generic [ref=e500]: about a 15 trillion token sequence of um in this data set and so here these are just some of the first uh one or two or three or a few thousand here I think uh tokens of this data set but there's 15 trillion here uh to keep in mind and again keep in mind one more time that all of these represent little text chunks they're all just like atoms of these sequences and the numbers here don't make any sense they're just uh they're just unique IDs okay so now we get to the fun part which is the uh
+                - generic [ref=e501] [cursor=pointer]: 
+                - generic [ref=e502]:
+                  - generic [ref=e504] [cursor=pointer]: 
+                  - button [ref=e507] [cursor=pointer]
+            - generic [ref=e512]:
+              - generic [ref=e514] [cursor=pointer]: 15:20
+              - generic [ref=e515]:
+                - generic [ref=e516]: neural network training and this is where a lot of the heavy lifting happens computationally when you're training these neural networks so what we do here in this this step is we want to model the statistical relationships of how these tokens follow each other in the sequence so what we do is we come into the data and we take Windows of tokens so we take a window of tokens uh from this data fairly randomly and um the windows length can range anywhere anywhere between uh zero tokens actually all the way up to some
+                - generic [ref=e517] [cursor=pointer]: 
+                - generic [ref=e518]:
+                  - generic [ref=e520] [cursor=pointer]: 
+                  - button [ref=e523] [cursor=pointer]
+            - generic [ref=e528]:
+              - generic [ref=e530] [cursor=pointer]: 15:54
+              - generic [ref=e531]:
+                - generic [ref=e532]: maximum size that we decide on uh so for example in practice you could see a token with Windows of say 8,000 tokens now in principle we can use arbitrary window lengths of tokens uh but uh processing very long uh basically U window sequences would just be very computationally expensive so we just kind of decide that say 8,000 is a good number or 4,000 or 16,000 and we crop it there now in this example I'm going to be uh taking the first four tokens just so everything fits nicely so these tokens
+                - generic [ref=e533] [cursor=pointer]: 
+                - generic [ref=e534]:
+                  - generic [ref=e536] [cursor=pointer]: 
+                  - button [ref=e539] [cursor=pointer]
+            - generic [ref=e544]:
+              - generic [ref=e546] [cursor=pointer]: 16:30
+              - generic [ref=e547]:
+                - generic [ref=e548]: we're going to take a window of four tokens this bar view in and space single which are these token IDs and now what we're trying to do here is we're trying to basically predict the token that comes next in the sequence so 3962 comes next right so what we do now here is that we call this the context these four tokens are context and they feed into a neural network and this is the input to the neural network now I'm going to go into the detail of what's inside this neural network in a
+                - generic [ref=e549] [cursor=pointer]: 
+                - generic [ref=e550]:
+                  - generic [ref=e552] [cursor=pointer]: 
+                  - button [ref=e555] [cursor=pointer]
+            - generic [ref=e560]:
+              - generic [ref=e562] [cursor=pointer]: 17:03
+              - generic [ref=e563]:
+                - generic [ref=e564]: little bit for now it's important to understand is the input and the output of the neural net so the input are sequences of tokens of variable length anywhere between zero and some maximum size like 8,000 the output now is a prediction for what comes next so because our vocabulary has 100277 possible tokens the neural network is going to Output exactly that many numbers and all of those numbers correspond to the probability of that token as coming next in the sequence so it's making guesses about what comes
+                - generic [ref=e565] [cursor=pointer]: 
+                - generic [ref=e566]:
+                  - generic [ref=e568] [cursor=pointer]: 
+                  - button [ref=e571] [cursor=pointer]
+            - generic [ref=e576]:
+              - generic [ref=e578] [cursor=pointer]: 17:37
+              - generic [ref=e579]:
+                - generic [ref=e580]: next um in the beginning this neural network is randomly initialized so um and we're going to see in a little bit what that means but it's a it's a it's a random transformation so these probabilities in the very beginning of the training are also going to be kind of random uh so here I have three examples but keep in mind that there's 100,000 numbers here um so the probability of this token space Direction neural network is saying that this is 4% likely right now 11799 is 2%
+                - generic [ref=e581] [cursor=pointer]: 
+                - generic [ref=e582]:
+                  - generic [ref=e584] [cursor=pointer]: 
+                  - button [ref=e587] [cursor=pointer]
+            - generic [ref=e592]:
+              - generic [ref=e594] [cursor=pointer]: 18:06
+              - generic [ref=e595]:
+                - generic [ref=e596]: and then here the probility of 3962 which is post is 3% now of course we've sampled this window from our data set so we know what comes next we know and that's the label we know that the correct answer is that 3962 actually comes next in the sequence so now what we have is this mathematical process for doing an update to the neural network we have the way of tuning it and uh we're going to go into a little bit of of detail in a bit but basically we know that this probability here of 3% we want
+                - generic [ref=e597] [cursor=pointer]: 
+                - generic [ref=e598]:
+                  - generic [ref=e600] [cursor=pointer]: 
+                  - button [ref=e603] [cursor=pointer]
+            - generic [ref=e608]:
+              - generic [ref=e610] [cursor=pointer]: 18:38
+              - generic [ref=e611]:
+                - generic [ref=e612]: this probability to be higher and we want the probabilities of all the other tokens to be lower and so we have a way of mathematically calculating how to adjust and update the neural network so that the correct answer has a slightly higher probability so if I do an update to the neural network now the next time I Fe this particular sequence of four tokens into neural network the neural network will be slightly adjusted now and it will say Okay post is maybe 4% and case now maybe is 1% and uh Direction could become 2% or
+                - generic [ref=e613] [cursor=pointer]: 
+                - generic [ref=e614]:
+                  - generic [ref=e616] [cursor=pointer]: 
+                  - button [ref=e619] [cursor=pointer]
+            - generic [ref=e624]:
+              - generic [ref=e626] [cursor=pointer]: 19:12
+              - generic [ref=e627]:
+                - generic [ref=e628]: something like that and so we have a way of nudging of slightly updating the neuronet to um basically give a higher probability to the correct token that comes next in the sequence and now you just have to remember that this process happens not just for uh this um token here where these four fed in and predicted this one this process happens at the same time for all of these tokens in the entire data set and so in practice we sample little windows little batches of Windows and then at every single one of these tokens we want to
+                - generic [ref=e629] [cursor=pointer]: 
+                - generic [ref=e630]:
+                  - generic [ref=e632] [cursor=pointer]: 
+                  - button [ref=e635] [cursor=pointer]
+            - generic [ref=e640]:
+              - generic [ref=e642] [cursor=pointer]: 19:45
+              - generic [ref=e643]:
+                - generic [ref=e644]: adjust our neural network so that the probability of that token becomes slightly higher and this all happens in parallel in large batches of these tokens and this is the process of training the neural network it's a sequence of updating it so that it's predictions match up the statistics of what actually happens in your training set and its probabilities become consistent with the uh statistical patterns of how these tokens follow each other in the data so let's now briefly get into the internals of these neural
+                - generic [ref=e645] [cursor=pointer]: 
+                - generic [ref=e646]:
+                  - generic [ref=e648] [cursor=pointer]: 
+                  - button [ref=e651] [cursor=pointer]
+            - generic [ref=e656]:
+              - generic [ref=e658] [cursor=pointer]: 20:13
+              - generic [ref=e659]:
+                - generic [ref=e660]: networks just to give you a sense of what's inside so neural network internals so as I mentioned we have these inputs uh that are sequences of tokens in this case this is four input tokens but this can be anywhere between zero up to let's say 8,000 tokens in principle this can be an infinite number of tokens we just uh it would just be too computationally expensive to process an infinite number of tokens so we just crop it at a certain length and that becomes the maximum context length of
+                - generic [ref=e661] [cursor=pointer]: 
+                - generic [ref=e662]:
+                  - generic [ref=e664] [cursor=pointer]: 
+                  - button [ref=e667] [cursor=pointer]
+            - generic [ref=e672]:
+              - generic [ref=e674] [cursor=pointer]: 20:41
+              - generic [ref=e675]:
+                - generic [ref=e676]: that uh model now these inputs X are mixed up in a giant mathematical expression together with the parameters or the weights of these neural networks so here I'm showing six example parameters and their setting but in practice these uh um modern neural networks will have billions of these uh parameters and in the beginning these parameters are completely randomly set now with a random setting of parameters you might expect that this uh this neural network would make random predictions and it
+                - generic [ref=e677] [cursor=pointer]: 
+                - generic [ref=e678]:
+                  - generic [ref=e680] [cursor=pointer]: 
+                  - button [ref=e683] [cursor=pointer]
+            - generic [ref=e688]:
+              - generic [ref=e690] [cursor=pointer]: 21:15
+              - generic [ref=e691]:
+                - generic [ref=e692]: does in the beginning it's totally random predictions but it's through this process of iteratively updating the network uh as and we call that process training a neural network so uh that the setting of these parameters gets adjusted such that the outputs of our neural network becomes consistent with the patterns seen in our training set so think of these parameters as kind of like knobs on a DJ set and as you're twiddling these knobs you're getting different uh predictions for every
+                - generic [ref=e693] [cursor=pointer]: 
+                - generic [ref=e694]:
+                  - generic [ref=e696] [cursor=pointer]: 
+                  - button [ref=e699] [cursor=pointer]
+            - generic [ref=e704]:
+              - generic [ref=e706] [cursor=pointer]: 21:45
+              - generic [ref=e707]:
+                - generic [ref=e708]: possible uh token sequence input and training in neural network just means discovering a setting of parameters that seems to be consistent with the statistics of the training set now let me just give you an example what this giant mathematical expression looks like just to give you a sense and modern networks are massive expressions with trillions of terms probably but let me just show you a simple example here it would look something like this I mean these are the kinds of Expressions just to show you that it's not very scary we
+                - generic [ref=e709] [cursor=pointer]: 
+                - generic [ref=e710]:
+                  - generic [ref=e712] [cursor=pointer]: 
+                  - button [ref=e715] [cursor=pointer]
+            - generic [ref=e720]:
+              - generic [ref=e722] [cursor=pointer]: 22:14
+              - generic [ref=e723]:
+                - generic [ref=e724]: have inputs x uh like X1 x2 in this case two example inputs and they get mixed up with the weights of the network w0 W1 2 3 Etc and this mixing is simple things like multiplication addition addition exponentiation division Etc and it is the subject of neural network architecture research to design effective mathematical Expressions uh that have a lot of uh kind of convenient characteristics they are expressive they're optimizable they're paralyzable Etc and so but uh at the end of the day
+                - generic [ref=e725] [cursor=pointer]: 
+                - generic [ref=e726]:
+                  - generic [ref=e728] [cursor=pointer]: 
+                  - button [ref=e731] [cursor=pointer]
+            - generic [ref=e736]:
+              - generic [ref=e738] [cursor=pointer]: 22:48
+              - generic [ref=e739]:
+                - generic [ref=e740]: these are these are not complex expressions and basically they mix up the inputs with the parameters to make predictions and we're optimizing uh the parameters of this neural network so that the predictions come out consistent with the training set now I would like to show you an actual production grade example of what these neural networks look like so for that I encourage you to go to this website that has a very nice visualization of one of these networks so this is what you will find on this website and this neural network
+                - generic [ref=e741] [cursor=pointer]: 
+                - generic [ref=e742]:
+                  - generic [ref=e744] [cursor=pointer]: 
+                  - button [ref=e747] [cursor=pointer]
+            - generic [ref=e752]:
+              - generic [ref=e754] [cursor=pointer]: 23:19
+              - generic [ref=e755]:
+                - generic [ref=e756]: here that is used in production settings has this special kind of structure this network is called the Transformer and this particular one as an example has 8 5,000 roughly parameters now here on the top we take the inputs which are the token sequences and then information flows through the neural network until the output which here are the logit softmax but these are the predictions for what comes next what token comes next and then here there's a sequence of Transformations and all these intermediate values that get produced
+                - generic [ref=e757] [cursor=pointer]: 
+                - generic [ref=e758]:
+                  - generic [ref=e760] [cursor=pointer]: 
+                  - button [ref=e763] [cursor=pointer]
+            - generic [ref=e768]:
+              - generic [ref=e770] [cursor=pointer]: 23:56
+              - generic [ref=e771]:
+                - generic [ref=e772]: inside this mathematical expression s it is sort of predicting what comes next so as an example these tokens are embedded into kind of like this distributed representation as it's called so every possible token has kind of like a vector that represents it inside the neural network so first we embed the tokens and then those values uh kind of like flow through this diagram and these are all very simple mathematical Expressions individually so we have layer norms and Matrix multiplications and uh soft Maxes
+                - generic [ref=e773] [cursor=pointer]: 
+                - generic [ref=e774]:
+                  - generic [ref=e776] [cursor=pointer]: 
+                  - button [ref=e779] [cursor=pointer]
+            - generic [ref=e784]:
+              - generic [ref=e786] [cursor=pointer]: 24:27
+              - generic [ref=e787]:
+                - generic [ref=e788]: and so on so here kind of like the attention block of this Transformer and then information kind of flows through into the multi-layer perceptron block and so on and all these numbers here these are the intermediate values of the expression and uh you can almost think of these as kind of like the firing rates of these synthetic neurons but I would caution you to uh not um kind of think of it too much like neurons because these are extremely simple neurons compared to the neurons you would find in your brain your biological
+                - generic [ref=e789] [cursor=pointer]: 
+                - generic [ref=e790]:
+                  - generic [ref=e792] [cursor=pointer]: 
+                  - button [ref=e795] [cursor=pointer]
+            - generic [ref=e800]:
+              - generic [ref=e802] [cursor=pointer]: 24:57
+              - generic [ref=e803]:
+                - generic [ref=e804]: neurons are very complex dynamical processes that have memory and so on there's no memory in this expression it's a fixed mathematical expression from input to Output with no memory it's just a stateless so these are very simple neurons in comparison to biological neurons but you can still kind of loosely think of this as like a synthetic piece of uh brain tissue if you if you like uh to think about it that way so information flows through all these neurons fire until we get to the predictions now I'm not actually
+                - generic [ref=e805] [cursor=pointer]: 
+                - generic [ref=e806]:
+                  - generic [ref=e808] [cursor=pointer]: 
+                  - button [ref=e811] [cursor=pointer]
+            - generic [ref=e816]:
+              - generic [ref=e818] [cursor=pointer]: 25:27
+              - generic [ref=e819]:
+                - generic [ref=e820]: going to dwell too much on the precise kind of like mathematical details of all these Transformations honestly I don't think it's that important to get into what's really important to understand is that this is a mathematical function it is uh parameterized by some fixed set of parameters like say 85,000 of them and it is a way of transforming inputs into outputs and as we twiddle the parameters we are getting uh different kinds of predictions and then we need to find a good setting of these parameters so that
+                - generic [ref=e821] [cursor=pointer]: 
+                - generic [ref=e822]:
+                  - generic [ref=e824] [cursor=pointer]: 
+                  - button [ref=e827] [cursor=pointer]
+            - generic [ref=e832]:
+              - generic [ref=e834] [cursor=pointer]: 25:54
+              - generic [ref=e835]:
+                - generic [ref=e836]: the predictions uh sort of match up with the patterns seen in training set so that's the Transformer okay so I've shown you the internals of the neural network and we talked a bit about the process of training it I want to cover one more major stage of working with these networks and that is the stage called inference so in inference what we're doing is we're generating new data from the model and so uh we want to basically see what kind of patterns it has internalized in the parameters of
+                - generic [ref=e837] [cursor=pointer]: 
+                - generic [ref=e838]:
+                  - generic [ref=e840] [cursor=pointer]: 
+                  - button [ref=e843] [cursor=pointer]
+            - generic [ref=e848]:
+              - generic [ref=e850] [cursor=pointer]: 26:23
+              - generic [ref=e851]:
+                - generic [ref=e852]: its Network so to generate from the model is relatively straightforward we start with some tokens that are basically your prefix like what you want to start with so say we want to start with the token 91 well we feed it into the network and remember that the network gives us probabilities right it gives us this probability Vector here so what we can do now is we can basically flip a biased coin so um we can sample uh basically a token based on this probability distribution so the tokens that are given High probability by the
+                - generic [ref=e853] [cursor=pointer]: 
+                - generic [ref=e854]:
+                  - generic [ref=e856] [cursor=pointer]: 
+                  - button [ref=e859] [cursor=pointer]
+            - generic [ref=e864]:
+              - generic [ref=e866] [cursor=pointer]: 26:59
+              - generic [ref=e867]:
+                - generic [ref=e868]: model are more likely to be sampled when you flip this biased coin you can think of it that way so we sample from the distribution to get a single unique token so for example token 860 comes next uh so 860 in this case when we're generating from model could come next now 860 is a relatively likely token it might not be the only possible token in this case there could be many other tokens that could have been sampled but we could see that 86c is a relatively likely token as an example and indeed in
+                - generic [ref=e869] [cursor=pointer]: 
+                - generic [ref=e870]:
+                  - generic [ref=e872] [cursor=pointer]: 
+                  - button [ref=e875] [cursor=pointer]
+            - generic [ref=e880]:
+              - generic [ref=e882] [cursor=pointer]: 27:28
+              - generic [ref=e883]:
+                - generic [ref=e884]: our training examp example here 860 does follow 91 so let's now say that we um continue the process so after 91 there's a60 we append it and we again ask what is the third token let's sample and let's just say that it's 287 exactly as here let's do that again we come back in now we have a sequence of three and we ask what is the likely fourth token and we sample from that and get this one and now let's say we do it one more time we take those four we sample and we get
+                - generic [ref=e885] [cursor=pointer]: 
+                - generic [ref=e886]:
+                  - generic [ref=e888] [cursor=pointer]: 
+                  - button [ref=e891] [cursor=pointer]
+            - generic [ref=e896]:
+              - generic [ref=e898] [cursor=pointer]: 28:00
+              - generic [ref=e899]:
+                - generic [ref=e900]: this one and this 13659 uh this is not actually uh 3962 as we had before so this token is the token article uh instead so viewing a single article and so in this case we didn't exactly reproduce the sequence that we saw here in the training data so keep in mind that these systems are stochastic they have um we're sampling and we're flipping coins and sometimes we lock out and we reproduce some like small chunk of the text and training set but sometimes we're uh we're getting a token
+                - generic [ref=e901] [cursor=pointer]: 
+                - generic [ref=e902]:
+                  - generic [ref=e904] [cursor=pointer]: 
+                  - button [ref=e907] [cursor=pointer]
+            - generic [ref=e912]:
+              - generic [ref=e914] [cursor=pointer]: 28:36
+              - generic [ref=e915]:
+                - generic [ref=e916]: that was not verbatim part of any of the documents in the training data so we're going to get sort of like remixes of the data that we saw in the training because at every step of the way we can flip and get a slightly different token and then once that token makes it in if you sample the next one and so on you very quickly uh start to generate token streams that are very different from the token streams that UR in the training documents so statistically they will have similar properties but um they are not identical
+                - generic [ref=e917] [cursor=pointer]: 
+                - generic [ref=e918]:
+                  - generic [ref=e920] [cursor=pointer]: 
+                  - button [ref=e923] [cursor=pointer]
+            - generic [ref=e928]:
+              - generic [ref=e930] [cursor=pointer]: 29:05
+              - generic [ref=e931]:
+                - generic [ref=e932]: to your training data they're kind of like inspired by the training data and so in this case we got a slightly different sequence and why would we get article you might imagine that article is a relatively likely token in the context of bar viewing single Etc and you can imagine that the word article followed this context window somewhere in the training documents uh to some extent and we just happen to sample it here at that stage so basically inference is just uh predicting from these distributions one at a time we
+                - generic [ref=e933] [cursor=pointer]: 
+                - generic [ref=e934]:
+                  - generic [ref=e936] [cursor=pointer]: 
+                  - button [ref=e939] [cursor=pointer]
+            - generic [ref=e944]:
+              - generic [ref=e946] [cursor=pointer]: 29:35
+              - generic [ref=e947]:
+                - generic [ref=e948]: continue feeding back tokens and getting the next one and we uh we're always flipping these coins and depending on how lucky or unlucky we get um we might get very different kinds of patterns depending on how we sample from these probability distributions so that's inference so in most common scenarios uh basically downloading the internet and tokenizing it is is a pre-processing step you do that a single time and then uh once you have your token sequence we can start training networks and in
+                - generic [ref=e949] [cursor=pointer]: 
+                - generic [ref=e950]:
+                  - generic [ref=e952] [cursor=pointer]: 
+                  - button [ref=e955] [cursor=pointer]
+            - generic [ref=e960]:
+              - generic [ref=e962] [cursor=pointer]: 30:07
+              - generic [ref=e963]:
+                - generic [ref=e964]: Practical cases you would try to train many different networks of different kinds of uh settings and different kinds of arrangements and different kinds of sizes and so you''ll be doing a lot of neural network training and um then once you have a neural network and you train it and you have some specific set of parameters that you're happy with um then you can take the model and you can do inference and you can actually uh generate data from the model and when you're on chat GPT and you're talking
+                - generic [ref=e965] [cursor=pointer]: 
+                - generic [ref=e966]:
+                  - generic [ref=e968] [cursor=pointer]: 
+                  - button [ref=e971] [cursor=pointer]
+            - generic [ref=e976]:
+              - generic [ref=e978] [cursor=pointer]: 30:32
+              - generic [ref=e979]:
+                - generic [ref=e980]: with a model uh that model is trained and has been trained by open aai many months ago probably and they have a specific set of Weights that work well and when you're talking to the model all of that is just inference there's no more training those parameters are held fixed and you're just talking to the model sort of uh you're giving it some of the tokens and it's kind of completing token sequences and that's what you're seeing uh generated when you actually use the model on CH GPT so that
+                - generic [ref=e981] [cursor=pointer]: 
+                - generic [ref=e982]:
+                  - generic [ref=e984] [cursor=pointer]: 
+                  - button [ref=e987] [cursor=pointer]
+            - generic [ref=e992]:
+              - generic [ref=e994] [cursor=pointer]: 31:00
+              - generic [ref=e995]:
+                - generic [ref=e996]: model then just does inference alone so let's now look at an example of training an inference that is kind of concrete and gives you a sense of what this actually looks like uh when these models are trained now the example that I would like to work with and that I'm particularly fond of is that of opening eyes gpt2 so GPT uh stands for generatively pre-trained Transformer and this is the second iteration of the GPT series by open AI when you are talking to chat GPT today the model that is
+                - generic [ref=e997] [cursor=pointer]: 
+                - generic [ref=e998]:
+                  - generic [ref=e1000] [cursor=pointer]: 
+                  - button [ref=e1003] [cursor=pointer]
+            - generic [ref=e1008]:
+              - generic [ref=e1010] [cursor=pointer]: 31:26
+              - generic [ref=e1011]:
+                - generic [ref=e1012]: underlying all of the magic of that interaction is GPT 4 so the fourth iteration of that series now gpt2 was published in 2019 by openi in this paper that I have right here and the reason I like gpt2 is that it is the first time that a recognizably modern stack came together so um all of the pieces of gpd2 are recognizable today by modern standards it's just everything has gotten bigger now I'm not going to be able to go into the full details of this paper of course because it is a technical publication but some of the
+                - generic [ref=e1013] [cursor=pointer]: 
+                - generic [ref=e1014]:
+                  - generic [ref=e1016] [cursor=pointer]: 
+                  - button [ref=e1019] [cursor=pointer]
+            - generic [ref=e1024]:
+              - generic [ref=e1026] [cursor=pointer]: 32:00
+              - generic [ref=e1027]:
+                - generic [ref=e1028]: details that I would like to highlight are as follows gpt2 was a Transformer neural network just like you were just like the neural networks you would work with today it was it had 1.6 billion parameters right so these are the parameters that we looked at here it would have 1.6 billion of them today modern Transformers would have a lot closer to a trillion or several hundred billion probably the maximum context length here was 1,24 tokens so it is when we are sampling chunks of Windows of tokens
+                - generic [ref=e1029] [cursor=pointer]: 
+                - generic [ref=e1030]:
+                  - generic [ref=e1032] [cursor=pointer]: 
+                  - button [ref=e1035] [cursor=pointer]
+            - generic [ref=e1040]:
+              - generic [ref=e1042] [cursor=pointer]: 32:32
+              - generic [ref=e1043]:
+                - generic [ref=e1044]: from the data set we're never taking more than 1,24 tokens and so when you are trying to predict the next token in a sequence you will never have more than 1,24 tokens uh kind of in your context in order to make that prediction now this is also tiny by modern standards today the token uh the context lengths would be a lot closer to um couple hundred thousand or maybe even a million and so you have a lot more context a lot more tokens in history history and you can make a lot better prediction about
+                - generic [ref=e1045] [cursor=pointer]: 
+                - generic [ref=e1046]:
+                  - generic [ref=e1048] [cursor=pointer]: 
+                  - button [ref=e1051] [cursor=pointer]
+            - generic [ref=e1056]:
+              - generic [ref=e1058] [cursor=pointer]: 33:00
+              - generic [ref=e1059]:
+                - generic [ref=e1060]: the next token in the sequence in that way and finally gpt2 was trained on approximately 100 billion tokens and this is also fairly small by modern standards as I mentioned the fine web data set that we looked at here the fine web data set has 15 trillion tokens uh so 100 billion is is quite small now uh I actually tried to reproduce uh gpt2 for fun as part of this project called lm. C so you can see my rup of doing that in this post on GitHub under the lm. C repository so in particular the cost of training gpd2 in 2019 what
+                - generic [ref=e1061] [cursor=pointer]: 
+                - generic [ref=e1062]:
+                  - generic [ref=e1064] [cursor=pointer]: 
+                  - button [ref=e1067] [cursor=pointer]
+            - generic [ref=e1072]:
+              - generic [ref=e1074] [cursor=pointer]: 33:37
+              - generic [ref=e1075]:
+                - generic [ref=e1076]: was estimated to be approximately $40,000 but today you can do significantly better than that and in particular here it took about one day and about $600 uh but this wasn't even trying too hard I think you could really bring this down to about $100 today now why is it that the costs have come down so much well number one these data sets have gotten a lot better and the way we filter them extract them and prepare them has gotten a lot more refined and so the data set is of just a lot higher quality so that's one thing but really
+                - generic [ref=e1077] [cursor=pointer]: 
+                - generic [ref=e1078]:
+                  - generic [ref=e1080] [cursor=pointer]: 
+                  - button [ref=e1083] [cursor=pointer]
+            - generic [ref=e1088]:
+              - generic [ref=e1090] [cursor=pointer]: 34:10
+              - generic [ref=e1091]:
+                - generic [ref=e1092]: the biggest difference is that our computers have gotten much faster in terms of the hardware and we're going to look at that in a second and also the software for uh running these models and really squeezing out all all the speed from the hardware as it is possible uh that software has also gotten much better as as everyone has focused on these models and try to run them very very quickly now I'm not going to be able to go into the full detail of this gpd2 reproduction and this is a long
+                - generic [ref=e1093] [cursor=pointer]: 
+                - generic [ref=e1094]:
+                  - generic [ref=e1096] [cursor=pointer]: 
+                  - button [ref=e1099] [cursor=pointer]
+            - generic [ref=e1104]:
+              - generic [ref=e1106] [cursor=pointer]: 34:38
+              - generic [ref=e1107]:
+                - generic [ref=e1108]: technical post but I would like to still give you an intuitive sense for what it looks like to actually train one of these models as a researcher like what are you looking at and what does it look like what does it feel like so let me give you a sense of that a little bit okay so this is what it looks like let me slide this over so what I'm doing here is I'm training a gpt2 model right now and um what's happening here is that every single line here like this one is one update to the model so remember how
+                - generic [ref=e1109] [cursor=pointer]: 
+                - generic [ref=e1110]:
+                  - generic [ref=e1112] [cursor=pointer]: 
+                  - button [ref=e1115] [cursor=pointer]
+            - generic [ref=e1120]:
+              - generic [ref=e1122] [cursor=pointer]: 35:09
+              - generic [ref=e1123]:
+                - generic [ref=e1124]: here we are um basically making the prediction better for every one of these tokens and we are updating these weights or parameters of the neural net so here every single line is One update to the neural network where we change its parameters by a little bit so that it is better at predicting next token and sequence in particular every single line here is improving the prediction on 1 million tokens in the training set so we've basically taken 1 million tokens out of this data set and we've tried to
+                - generic [ref=e1125] [cursor=pointer]: 
+                - generic [ref=e1126]:
+                  - generic [ref=e1128] [cursor=pointer]: 
+                  - button [ref=e1131] [cursor=pointer]
+            - generic [ref=e1136]:
+              - generic [ref=e1138] [cursor=pointer]: 35:42
+              - generic [ref=e1139]:
+                - generic [ref=e1140]: improve the prediction of that token as coming next in a sequence on all 1 million of them simultaneously and at every single one of these steps we are making an update to the network for that now the number to watch closely is this number called loss and the loss is a single number that is telling you how well your neural network is performing right now and it is created so that low loss is good so you'll see that the loss is decreasing as we make more updates to the neural nut which corresponds to making better
+                - generic [ref=e1141] [cursor=pointer]: 
+                - generic [ref=e1142]:
+                  - generic [ref=e1144] [cursor=pointer]: 
+                  - button [ref=e1147] [cursor=pointer]
+            - generic [ref=e1152]:
+              - generic [ref=e1154] [cursor=pointer]: 36:14
+              - generic [ref=e1155]:
+                - generic [ref=e1156]: predictions on the next token in a sequence and so the loss is the number that you are watching as a neural network researcher and you are kind of waiting you're twiddling your thumbs uh you're drinking coffee and you're making sure that this looks good so that with every update your loss is improving and the network is getting better at prediction now here you see that we are processing 1 million tokens per update each update takes about 7 Seconds roughly and here we are going to process
+                - generic [ref=e1157] [cursor=pointer]: 
+                - generic [ref=e1158]:
+                  - generic [ref=e1160] [cursor=pointer]: 
+                  - button [ref=e1163] [cursor=pointer]
+            - generic [ref=e1168]:
+              - generic [ref=e1170] [cursor=pointer]: 36:44
+              - generic [ref=e1171]:
+                - generic [ref=e1172]: a total of 32,000 steps of optimization so 32,000 steps with 1 million tokens each is about 33 billion tokens that we are going to process and we're currently only about 420 step 20 out of 32,000 so we are still only a bit more than 1% done because I've only been running this for 10 or 15 minutes or something like that now every 20 steps I have configured this optimization to do inference so what you're seeing here is the model is predicting the next token in a sequence and so you sort of start
+                - generic [ref=e1173] [cursor=pointer]: 
+                - generic [ref=e1174]:
+                  - generic [ref=e1176] [cursor=pointer]: 
+                  - button [ref=e1179] [cursor=pointer]
+            - generic [ref=e1184]:
+              - generic [ref=e1186] [cursor=pointer]: 37:18
+              - generic [ref=e1187]:
+                - generic [ref=e1188]: it randomly and then you continue plugging in the tokens so we're running this inference step and this is the model sort of predicting the next token in the sequence and every time you see something appear that's a new token um so let's just look at this and you can see that this is not yet very coherent and keep in mind that this is only 1% of the way through training and so the model is not yet very good at predicting the next token in the sequence so what comes out is actually kind of a little bit of gibberish right
+                - generic [ref=e1189] [cursor=pointer]: 
+                - generic [ref=e1190]:
+                  - generic [ref=e1192] [cursor=pointer]: 
+                  - button [ref=e1195] [cursor=pointer]
+            - generic [ref=e1200]:
+              - generic [ref=e1202] [cursor=pointer]: 37:47
+              - generic [ref=e1203]:
+                - generic [ref=e1204]: but it still has a little bit of like local coherence so since she is mine it's a part of the information should discuss my father great companions Gordon showed me sitting over at and Etc so I know it doesn't look very good but let's actually scroll up and see what it looked like when I started the optimization so all the way here at step one so after 20 steps of optimization you see that what we're getting here is looks completely random and of course that's because the model has only had 20
+                - generic [ref=e1205] [cursor=pointer]: 
+                - generic [ref=e1206]:
+                  - generic [ref=e1208] [cursor=pointer]: 
+                  - button [ref=e1211] [cursor=pointer]
+            - generic [ref=e1216]:
+              - generic [ref=e1218] [cursor=pointer]: 38:20
+              - generic [ref=e1219]:
+                - generic [ref=e1220]: updates to its parameters and so it's giving you random text because it's a random Network and so you can see that at least in comparison to this model is starting to do much better and indeed if we waited the entire 32,000 steps the model will have improved the point that it's actually uh generating fairly coherent English uh and the tokens stream correctly um and uh they they kind of make up English a a lot better um so this has to run for about a day or two more now and so uh at this stage we
+                - generic [ref=e1221] [cursor=pointer]: 
+                - generic [ref=e1222]:
+                  - generic [ref=e1224] [cursor=pointer]: 
+                  - button [ref=e1227] [cursor=pointer]
+            - generic [ref=e1232]:
+              - generic [ref=e1234] [cursor=pointer]: 38:52
+              - generic [ref=e1235]:
+                - generic [ref=e1236]: just make sure that the loss is decreasing everything is looking good um and we just have to wait and now um let me turn now to the um story of the computation that's required because of course I'm not running this optimization on my laptop that would be way too expensive uh because we have to run this neural network and we have to improve it and we have we need all this data and so on so you can't run this too well on your computer uh because the network is just too large uh so all of
+                - generic [ref=e1237] [cursor=pointer]: 
+                - generic [ref=e1238]:
+                  - generic [ref=e1240] [cursor=pointer]: 
+                  - button [ref=e1243] [cursor=pointer]
+            - generic [ref=e1248]:
+              - generic [ref=e1250] [cursor=pointer]: 39:21
+              - generic [ref=e1251]:
+                - generic [ref=e1252]: this is running on the computer that is out there in the cloud and I want to basically address the compute side of the store of training these models and what that looks like so let's take a look okay so the computer that I'm running this optimization on is this 8X h100 node so there are eight h100s in a single node or a single computer now I am renting this computer and it is somewhere in the cloud I'm not sure where it is physically actually the place I like to rent from is called
+                - generic [ref=e1253] [cursor=pointer]: 
+                - generic [ref=e1254]:
+                  - generic [ref=e1256] [cursor=pointer]: 
+                  - button [ref=e1259] [cursor=pointer]
+            - generic [ref=e1264]:
+              - generic [ref=e1266] [cursor=pointer]: 39:49
+              - generic [ref=e1267]:
+                - generic [ref=e1268]: Lambda but there are many other companies who provide this service so when you scroll down you can see that uh they have some on demand pricing for um sort of computers that have these uh h100s which are gpus and I'm going to show you what they look like in a second but on demand 8times Nvidia h100 uh GPU this machine comes for $3 per GPU per hour for example so you can rent these and then you get a machine in a cloud and you can uh go in and you can train these models and these uh gpus they look like
+                - generic [ref=e1269] [cursor=pointer]: 
+                - generic [ref=e1270]:
+                  - generic [ref=e1272] [cursor=pointer]: 
+                  - button [ref=e1275] [cursor=pointer]
+            - generic [ref=e1280]:
+              - generic [ref=e1282] [cursor=pointer]: 40:26
+              - generic [ref=e1283]:
+                - generic [ref=e1284]: this so this is one h100 GPU uh this is kind of what it looks like and you slot this into your computer and gpus are this uh perfect fit for training your networks because they are very computationally expensive but they display a lot of parallelism in the computation so you can have many independent workers kind of um working all at the same time in solving uh the matrix multiplication that's under the hood of training these neural networks so this is just one of these h100s but actually you would put them
+                - generic [ref=e1285] [cursor=pointer]: 
+                - generic [ref=e1286]:
+                  - generic [ref=e1288] [cursor=pointer]: 
+                  - button [ref=e1291] [cursor=pointer]
+            - generic [ref=e1296]:
+              - generic [ref=e1298] [cursor=pointer]: 40:57
+              - generic [ref=e1299]:
+                - generic [ref=e1300]: you would put multiple of them together so you could stack eight of them into a single node and then you can stack multiple nodes into an entire data center or an entire system so when we look at a data center can't spell when we look at a data center we start to see things that look like this right so we have one GPU goes to eight gpus goes to a single system goes to many systems and so these are the bigger data centers and there of course would be much much more expensive um and what's happening is that all the
+                - generic [ref=e1301] [cursor=pointer]: 
+                - generic [ref=e1302]:
+                  - generic [ref=e1304] [cursor=pointer]: 
+                  - button [ref=e1307] [cursor=pointer]
+            - generic [ref=e1312]:
+              - generic [ref=e1314] [cursor=pointer]: 41:29
+              - generic [ref=e1315]:
+                - generic [ref=e1316]: big tech companies really desire these gpus so they can train all these language models because they are so powerful and that has is fundamentally what has driven the stock price of Nvidia to be $3.4 trillion today as an example and why Nvidia has kind of exploded so this is the Gold Rush the Gold Rush is getting the gpus getting enough of them so they can all collaborate to perform this optimization and they're what are they all doing they're all collaborating to predict the next token on a data set like the fine
+                - generic [ref=e1317] [cursor=pointer]: 
+                - generic [ref=e1318]:
+                  - generic [ref=e1320] [cursor=pointer]: 
+                  - button [ref=e1323] [cursor=pointer]
+            - generic [ref=e1328]:
+              - generic [ref=e1330] [cursor=pointer]: 42:02
+              - generic [ref=e1331]:
+                - generic [ref=e1332]: web data set this is the computational workflow that that basically is extremely expensive the more gpus you have the more tokens you can try to predict and improve on and you're going to process this data set faster and you can iterate faster and get a bigger Network and train a bigger Network and so on so this is what all those machines are look like are uh are doing and this is why all of this is such a big deal and for example this is a article from like about a month ago or so this is why it's a big deal that for
+                - generic [ref=e1333] [cursor=pointer]: 
+                - generic [ref=e1334]:
+                  - generic [ref=e1336] [cursor=pointer]: 
+                  - button [ref=e1339] [cursor=pointer]
+            - generic [ref=e1344]:
+              - generic [ref=e1346] [cursor=pointer]: 42:32
+              - generic [ref=e1347]:
+                - generic [ref=e1348]: example Elon Musk is getting 100,000 gpus uh in a single Data Center and all of these gpus are extremely expensive are going to take a ton of power and all of them are just trying to predict the next token in the sequence and improve the network uh by doing so and uh get probably a lot more coherent text than what we're seeing here a lot faster okay so unfortunately I do not have a couple 10 or hundred million of dollars to spend on training a really big model like this but luckily we can turn to
+                - generic [ref=e1349] [cursor=pointer]: 
+                - generic [ref=e1350]:
+                  - generic [ref=e1352] [cursor=pointer]: 
+                  - button [ref=e1355] [cursor=pointer]
+            - generic [ref=e1360]:
+              - generic [ref=e1362] [cursor=pointer]: 43:01
+              - generic [ref=e1363]:
+                - generic [ref=e1364]: some big tech companies who train these models routinely and release some of them once they are done training so they've spent a huge amount of compute to train this network and they release the network at the end of the optimization so it's very useful because they've done a lot of compute for that so there are many companies who train these models routinely but actually not many of them release uh these what's called base models so the model that comes out at the end here is is what's
+                - generic [ref=e1365] [cursor=pointer]: 
+                - generic [ref=e1366]:
+                  - generic [ref=e1368] [cursor=pointer]: 
+                  - button [ref=e1371] [cursor=pointer]
+            - generic [ref=e1376]:
+              - generic [ref=e1378] [cursor=pointer]: 43:27
+              - generic [ref=e1379]:
+                - generic [ref=e1380]: called a base model what is a base model it's a token simulator right it's an internet text token simulator and so that is not by itself useful yet because what we want is what's called an assistant we want to ask questions and have it respond to answers these models won't do that they just uh create sort of remixes of the internet they dream internet pages so the base models are not very often released because they're kind of just only a step one of a few other steps that we still need to take
+                - generic [ref=e1381] [cursor=pointer]: 
+                - generic [ref=e1382]:
+                  - generic [ref=e1384] [cursor=pointer]: 
+                  - button [ref=e1387] [cursor=pointer]
+            - generic [ref=e1392]:
+              - generic [ref=e1394] [cursor=pointer]: 43:56
+              - generic [ref=e1395]:
+                - generic [ref=e1396]: to get in system however a few releases have been made so as an example the gbt2 model released the 1.6 billion sorry 1.5 billion model back in 2019 and this gpt2 model is a base model now what is a model release what does it look like to release these models so this is the gpt2 repository on GitHub well you need two things basically to release model number one we need the um python code usually that describes the sequence of operations in detail that they make in their model so um if you remember
+                - generic [ref=e1397] [cursor=pointer]: 
+                - generic [ref=e1398]:
+                  - generic [ref=e1400] [cursor=pointer]: 
+                  - button [ref=e1403] [cursor=pointer]
+            - generic [ref=e1408]:
+              - generic [ref=e1410] [cursor=pointer]: 44:37
+              - generic [ref=e1411]:
+                - generic [ref=e1412]: back this Transformer the sequence of steps that are taken here in this neural network is what is being described by this code so this code is sort of implementing the what's called forward pass of this neural network so we need the specific details of exactly how they wired up that neural network so this is just computer code and it's usually just a couple hundred lines of code it's not it's not that crazy and uh this is all fairly understandable and usually fairly standard what's not standard are the
+                - generic [ref=e1413] [cursor=pointer]: 
+                - generic [ref=e1414]:
+                  - generic [ref=e1416] [cursor=pointer]: 
+                  - button [ref=e1419] [cursor=pointer]
+            - generic [ref=e1424]:
+              - generic [ref=e1426] [cursor=pointer]: 45:05
+              - generic [ref=e1427]:
+                - generic [ref=e1428]: parameters that's where the actual value is what are the parameters of this neural network because there's 1.6 billion of them and we need the correct setting or a really good setting and so that's why in addition to this source code they release the parameters which in this case is roughly 1.5 billion parameters and these are just numbers so it's one single list of 1.5 billion numbers the precise and good setting of all the knobs such that the tokens come out well so uh you need those two things to
+                - generic [ref=e1429] [cursor=pointer]: 
+                - generic [ref=e1430]:
+                  - generic [ref=e1432] [cursor=pointer]: 
+                  - button [ref=e1435] [cursor=pointer]
+            - generic [ref=e1440]:
+              - generic [ref=e1442] [cursor=pointer]: 45:37
+              - generic [ref=e1443]:
+                - generic [ref=e1444]: get a base model release now gpt2 was released but that's actually a fairly old model as I mentioned so actually the model we're going to turn to is called llama 3 and that's the one that I would like to show you next so llama 3 so gpt2 again was 1.6 billion parameters trained on 100 billion tokens Lama 3 is a much bigger model and much more modern model it is released and trained by meta and it is a 45 billion parameter model trained on 15 trillion tokens in very much the same way just much much
+                - generic [ref=e1445] [cursor=pointer]: 
+                - generic [ref=e1446]:
+                  - generic [ref=e1448] [cursor=pointer]: 
+                  - button [ref=e1451] [cursor=pointer]
+            - generic [ref=e1456]:
+              - generic [ref=e1458] [cursor=pointer]: 46:11
+              - generic [ref=e1459]:
+                - generic [ref=e1460]: bigger um and meta has also made a release of llama 3 and that was part of this paper so with this paper that goes into a lot of detail the biggest base model that they released is the Lama 3.1 4.5 405 billion parameter model so this is the base model and then in addition to the base model you see here foreshadowing for later sections of the video they also released the instruct model and the instruct means that this is an assistant you can ask it questions and it will give you answers we still
+                - generic [ref=e1461] [cursor=pointer]: 
+                - generic [ref=e1462]:
+                  - generic [ref=e1464] [cursor=pointer]: 
+                  - button [ref=e1467] [cursor=pointer]
+            - generic [ref=e1472]:
+              - generic [ref=e1474] [cursor=pointer]: 46:43
+              - generic [ref=e1475]:
+                - generic [ref=e1476]: have yet to cover that part later for now let's just look at this base model this token simulator and let's play with it and try to think about you know what is this thing and how does it work and um what do we get at the end of this optimization if you let this run Until the End uh for a very big neural network on a lot of data so my favorite place to interact with the base models is this um company called hyperbolic which is basically serving the base model of the 405b Llama 3.1 so when you go to the
+                - generic [ref=e1477] [cursor=pointer]: 
+                - generic [ref=e1478]:
+                  - generic [ref=e1480] [cursor=pointer]: 
+                  - button [ref=e1483] [cursor=pointer]
+            - generic [ref=e1488]:
+              - generic [ref=e1490] [cursor=pointer]: 47:13
+              - generic [ref=e1491]:
+                - generic [ref=e1492]: website and I think you may have to register and so on make sure that in the models make sure that you are using llama 3.1 405 billion base it must be the base model and then here let's say the max tokens is how many tokens we're going to be gener rating so let's just decrease this to be a bit less just so we don't waste compute we just want the next 128 tokens and leave the other stuff alone I'm not going to go into the full detail here um now fundamentally what's going to happen here is identical
+                - generic [ref=e1493] [cursor=pointer]: 
+                - generic [ref=e1494]:
+                  - generic [ref=e1496] [cursor=pointer]: 
+                  - button [ref=e1499] [cursor=pointer]
+            - generic [ref=e1504]:
+              - generic [ref=e1506] [cursor=pointer]: 47:42
+              - generic [ref=e1507]:
+                - generic [ref=e1508]: to what happens here during inference for us so this is just going to continue the token sequence of whatever you prefix you're going to give it so I want to first show you that this model here is not yet an assistant so you can for example ask it what is 2 plus 2 it's not going to tell you oh it's four uh what else can I help you with it's not going to do that because what is 2 plus 2 is going to be tokenized and then those tokens just act as a prefix and then what the model is going to do now is
+                - generic [ref=e1509] [cursor=pointer]: 
+                - generic [ref=e1510]:
+                  - generic [ref=e1512] [cursor=pointer]: 
+                  - button [ref=e1515] [cursor=pointer]
+            - generic [ref=e1520]:
+              - generic [ref=e1522] [cursor=pointer]: 48:09
+              - generic [ref=e1523]:
+                - generic [ref=e1524]: just going to get the probability for the next token and it's just a glorified autocomplete it's a very very expensive autocomplete of what comes next um depending on the statistics of what it saw in its training documents which are basically web pages so let's just uh hit enter to see what tokens it comes up with as a continuation okay so here it kind of actually answered the question and started to go off into some philosophical territory uh let's try it again so let me copy and paste and let's
+                - generic [ref=e1525] [cursor=pointer]: 
+                - generic [ref=e1526]:
+                  - generic [ref=e1528] [cursor=pointer]: 
+                  - button [ref=e1531] [cursor=pointer]
+            - generic [ref=e1536]:
+              - generic [ref=e1538] [cursor=pointer]: 48:40
+              - generic [ref=e1539]:
+                - generic [ref=e1540]: try again from scratch what is 2 plus two so okay so it just goes off again so notice one more thing that I want to stress is that the system uh I think every time you put it in it just kind of starts from scratch so it doesn't uh the system here is stochastic so for the same prefix of tokens we're always getting a different answer and the reason for that is that we get this probity distribution and we sample from it and we always get different samples and we sort of always go into a different territory uh
+                - generic [ref=e1541] [cursor=pointer]: 
+                - generic [ref=e1542]:
+                  - generic [ref=e1544] [cursor=pointer]: 
+                  - button [ref=e1547] [cursor=pointer]
+            - generic [ref=e1552]:
+              - generic [ref=e1554] [cursor=pointer]: 49:14
+              - generic [ref=e1555]:
+                - generic [ref=e1556]: afterwards so here in this case um I don't know what this is let's try one more time so it just continues on so it's just doing the stuff that it's saw on the internet right um and it's just kind of like regurgitating those uh statistical patterns so first things it's not an assistant yet it's a token autocomplete and second it is a stochastic system now the crucial thing is that even though this model is not yet by itself very useful for a lot of applications just yet um it is still very useful because
+                - generic [ref=e1557] [cursor=pointer]: 
+                - generic [ref=e1558]:
+                  - generic [ref=e1560] [cursor=pointer]: 
+                  - button [ref=e1563] [cursor=pointer]
+            - generic [ref=e1568]:
+              - generic [ref=e1570] [cursor=pointer]: 49:53
+              - generic [ref=e1571]:
+                - generic [ref=e1572]: in the task of predicting the next token in the sequence the model has learned a lot about the world and it has stored all that knowledge in the parameters of the network so remember that our text looked like this right internet web pages and now all of this is sort of compressed in the weights of the network so you can think of um these 405 billion parameters is a kind of compression of the internet you can think of the 45 billion parameters is kind of like a zip file uh but it's not a loss less
+                - generic [ref=e1573] [cursor=pointer]: 
+                - generic [ref=e1574]:
+                  - generic [ref=e1576] [cursor=pointer]: 
+                  - button [ref=e1579] [cursor=pointer]
+            - generic [ref=e1584]:
+              - generic [ref=e1586] [cursor=pointer]: 50:25
+              - generic [ref=e1587]:
+                - generic [ref=e1588]: compression it's a loss C compression we're kind of like left with kind of a gal of the internet and we can generate from it right now we can elicit some of this knowledge by prompting the base model uh accordingly so for example here's a prompt that might work to elicit some of that knowledge that's hiding in the parameters here's my top 10 list of the top landmarks to see in the pairs um and I'm doing it this way because I'm trying to Prime the model to now continue this list so let's see if that
+                - generic [ref=e1589] [cursor=pointer]: 
+                - generic [ref=e1590]:
+                  - generic [ref=e1592] [cursor=pointer]: 
+                  - button [ref=e1595] [cursor=pointer]
+            - generic [ref=e1600]:
+              - generic [ref=e1602] [cursor=pointer]: 50:56
+              - generic [ref=e1603]:
+                - generic [ref=e1604]: works when I press enter okay so you see that it started a list and it's now kind of giving me some of those landmarks and now notice that it's trying to give a lot of information here now you might not be able to actually fully trust some of the information here remember that this is all just a recollection of some of the internet documents and so the things that occur very frequently in the internet data are probably more likely to be remembered correctly compared to things that happen
+                - generic [ref=e1605] [cursor=pointer]: 
+                - generic [ref=e1606]:
+                  - generic [ref=e1608] [cursor=pointer]: 
+                  - button [ref=e1611] [cursor=pointer]
+            - generic [ref=e1616]:
+              - generic [ref=e1618] [cursor=pointer]: 51:23
+              - generic [ref=e1619]:
+                - generic [ref=e1620]: very infrequently so you can't fully trust some of the things that and some of the information that is here because it's all just a vague recollection of Internet documents because the information is not stored explicitly in any of the parameters it's all just the recollection that said we did get something that is probably approximately correct and I don't actually have the expertise to verify that this is roughly correct but you see that we've elicited a lot of the knowledge of the model and
+                - generic [ref=e1621] [cursor=pointer]: 
+                - generic [ref=e1622]:
+                  - generic [ref=e1624] [cursor=pointer]: 
+                  - button [ref=e1627] [cursor=pointer]
+            - generic [ref=e1632]:
+              - generic [ref=e1634] [cursor=pointer]: 51:49
+              - generic [ref=e1635]:
+                - generic [ref=e1636]: this knowledge is not precise and exact this knowledge is vague and probabilistic and statistical and the kinds of things that occur often are the kinds of things that are more likely to be remembered um in the model now I want to show you a few more examples of this model's Behavior the first thing I want to show you is this example I went to the Wikipedia page for zebra and let me just copy paste the first uh even one sentence here and let me put it here now when I click enter what kind of uh completion
+                - generic [ref=e1637] [cursor=pointer]: 
+                - generic [ref=e1638]:
+                  - generic [ref=e1640] [cursor=pointer]: 
+                  - button [ref=e1643] [cursor=pointer]
+            - generic [ref=e1648]:
+              - generic [ref=e1650] [cursor=pointer]: 52:20
+              - generic [ref=e1651]:
+                - generic [ref=e1652]: are we going to get so let me just hit enter there are three living species etc etc what the model is producing here is an exact regurgitation of this Wikipedia entry it is reciting this Wikipedia entry purely from memory and this memory is stored in its parameters and so it is possible that at some point in these 512 tokens the model will uh stray away from the Wikipedia entry but you can see that it has huge chunks of it memorized here uh let me see for example if this sentence occurs by now okay so this so we're
+                - generic [ref=e1653] [cursor=pointer]: 
+                - generic [ref=e1654]:
+                  - generic [ref=e1656] [cursor=pointer]: 
+                  - button [ref=e1659] [cursor=pointer]
+            - generic [ref=e1664]:
+              - generic [ref=e1666] [cursor=pointer]: 52:55
+              - generic [ref=e1667]:
+                - generic [ref=e1668]: still on track let me check here okay we're still on track it will eventually uh stray away okay so this thing is just recited to a very large extent it will eventually deviate uh because it won't be able to remember exactly now the reason that this happens is because these models can be extremely good at memorization and usually this is not what you want in the final model and this is something called regurgitation and it's usually undesirable to site uh things uh directly uh that you have
+                - generic [ref=e1669] [cursor=pointer]: 
+                - generic [ref=e1670]:
+                  - generic [ref=e1672] [cursor=pointer]: 
+                  - button [ref=e1675] [cursor=pointer]
+            - generic [ref=e1680]:
+              - generic [ref=e1682] [cursor=pointer]: 53:27
+              - generic [ref=e1683]:
+                - generic [ref=e1684]: trained on now the reason that this happens actually is because for a lot of documents like for example Wikipedia when these documents are deemed to be of very high quality as a source like for example Wikipedia it is very often uh the case that when you train the model you will preferentially sample from those sources so basically the model has probably done a few epochs on this data meaning that it has seen this web page like maybe probably 10 times or so and it's a bit like you like when you read
+                - generic [ref=e1685] [cursor=pointer]: 
+                - generic [ref=e1686]:
+                  - generic [ref=e1688] [cursor=pointer]: 
+                  - button [ref=e1691] [cursor=pointer]
+            - generic [ref=e1696]:
+              - generic [ref=e1698] [cursor=pointer]: 53:54
+              - generic [ref=e1699]:
+                - generic [ref=e1700]: some kind of a text many many times say you read something a 100 times uh then you'll be able to recite it and it's very similar for this model if it sees something way too often it's going to be able to recite it later from memory except these models can be a lot more efficient um like per presentation than human so probably it's only seen this Wikipedia entry 10 times but basically it has remembered this article exactly in its parameters okay the next thing I want to show you is something that the
+                - generic [ref=e1701] [cursor=pointer]: 
+                - generic [ref=e1702]:
+                  - generic [ref=e1704] [cursor=pointer]: 
+                  - button [ref=e1707] [cursor=pointer]
+            - generic [ref=e1712]:
+              - generic [ref=e1714] [cursor=pointer]: 54:19
+              - generic [ref=e1715]:
+                - generic [ref=e1716]: model has definitely not seen during its training so for example if we go to the paper uh and then we navigate to the pre-training data we'll see here that uh the data set has a knowledge cut off until the end of 2023 so it will not have seen documents after this point and certainly it has not seen anything about the 2024 election and how it turned out now if we Prime the model with the tokens from the future it will continue the token sequence and it will just take its best guess according to the
+                - generic [ref=e1717] [cursor=pointer]: 
+                - generic [ref=e1718]:
+                  - generic [ref=e1720] [cursor=pointer]: 
+                  - button [ref=e1723] [cursor=pointer]
+            - generic [ref=e1728]:
+              - generic [ref=e1730] [cursor=pointer]: 54:52
+              - generic [ref=e1731]:
+                - generic [ref=e1732]: knowledge that it has in its own parameters so let's take a look at what that could look like so the Republican Party kit Trump okay president of the United States from 2017 and let's see what it says after this point so for example the model will have to guess at the running mate and who it's against Etc so let's hit enter so here thingss that Mike Pence was the running mate instead of JD Vance and the ticket was against Hillary Clinton and Tim Kane so this is kind of a interesting parallel universe
+                - generic [ref=e1733] [cursor=pointer]: 
+                - generic [ref=e1734]:
+                  - generic [ref=e1736] [cursor=pointer]: 
+                  - button [ref=e1739] [cursor=pointer]
+            - generic [ref=e1744]:
+              - generic [ref=e1746] [cursor=pointer]: 55:25
+              - generic [ref=e1747]:
+                - generic [ref=e1748]: potentially of what could have happened happened according to the LM let's get a different sample so the identical prompt and let's resample so here the running mate was Ronda santis and they ran against Joe Biden and Camala Harris so this is again a different parallel universe so the model will take educated guesses and it will continue the token sequence based on this knowledge um and it will just kind of like all of what we're seeing here is what's called hallucination the model is just taking its best guess uh
+                - generic [ref=e1749] [cursor=pointer]: 
+                - generic [ref=e1750]:
+                  - generic [ref=e1752] [cursor=pointer]: 
+                  - button [ref=e1755] [cursor=pointer]
+            - generic [ref=e1760]:
+              - generic [ref=e1762] [cursor=pointer]: 55:55
+              - generic [ref=e1763]:
+                - generic [ref=e1764]: in a probalistic manner the next thing I would like to show you is that even though this is a base model and not yet an assistant model it can still be utilized in Practical applications if you are clever with your prompt design so here's something that we would call a few shot prompt so what it is here is that I have 10 words or 10 pairs and each pair is a word of English column and then a the translation in Korean and we have 10 of them and what the model does here is at the end we have teacher column and then
+                - generic [ref=e1765] [cursor=pointer]: 
+                - generic [ref=e1766]:
+                  - generic [ref=e1768] [cursor=pointer]: 
+                  - button [ref=e1771] [cursor=pointer]
+            - generic [ref=e1776]:
+              - generic [ref=e1778] [cursor=pointer]: 56:27
+              - generic [ref=e1779]:
+                - generic [ref=e1780]: here's where we're going to do a completion of say just five tokens and these models have what we call in context learning abilities and what that's referring to is that as it is reading this context it is learning sort of in place that there's some kind of a algorithmic pattern going on in my data and it knows to continue that pattern and this is called kind of like Inc context learning so it takes on the role of a translator and when we hit uh completion we see that the teacher translation is
+                - generic [ref=e1781] [cursor=pointer]: 
+                - generic [ref=e1782]:
+                  - generic [ref=e1784] [cursor=pointer]: 
+                  - button [ref=e1787] [cursor=pointer]
+            - generic [ref=e1792]:
+              - generic [ref=e1794] [cursor=pointer]: 57:00
+              - generic [ref=e1795]:
+                - generic [ref=e1796]: Sim which is correct um and so this is how you can build apps by being clever with your prompting even though we still just have a base model for now and it relies on what we call this um uh in context learning ability and it is done by constructing what's called a few shot prompt okay and finally I want to show you that there is a clever way to actually instantiate a whole language model assistant just by prompting and the trick to it is that we're structure a prompt to look like a web page that is
+                - generic [ref=e1797] [cursor=pointer]: 
+                - generic [ref=e1798]:
+                  - generic [ref=e1800] [cursor=pointer]: 
+                  - button [ref=e1803] [cursor=pointer]
+            - generic [ref=e1808]:
+              - generic [ref=e1810] [cursor=pointer]: 57:29
+              - generic [ref=e1811]:
+                - generic [ref=e1812]: a conversation between a helpful AI assistant and a human and then the model will continue that conversation so actually to write the prompt I turned to chat gbt itself which is kind of meta but I told it I want to create an llm assistant but all I have is the base model so can you please write my um uh prompt and this is what it came up with which is actually quite good so here's a conversation between an AI assistant and a human the AI assistant is knowledgeable helpful capable of answering wide
+                - generic [ref=e1813] [cursor=pointer]: 
+                - generic [ref=e1814]:
+                  - generic [ref=e1816] [cursor=pointer]: 
+                  - button [ref=e1819] [cursor=pointer]
+            - generic [ref=e1824]:
+              - generic [ref=e1826] [cursor=pointer]: 58:00
+              - generic [ref=e1827]:
+                - generic [ref=e1828]: variety of questions Etc and then here it's not enough to just give it a sort of description it works much better if you create this fot prompt so here's a few terms of human assistant human assistant and we have uh you know a few turns of conversation and then here at the end is we're going to be putting the actual query that we like so let me copy paste this into the base model prompt and now let me do human column and this is where we put our actual prompt why is the sky blue and uh let's uh
+                - generic [ref=e1829] [cursor=pointer]: 
+                - generic [ref=e1830]:
+                  - generic [ref=e1832] [cursor=pointer]: 
+                  - button [ref=e1835] [cursor=pointer]
+            - generic [ref=e1840]:
+              - generic [ref=e1842] [cursor=pointer]: 58:37
+              - generic [ref=e1843]:
+                - generic [ref=e1844]: run assistant the sky appears blue due to the phenomenon called R lights scattering etc etc so you see that the base model is just continuing the sequence but because the sequence looks like this conversation it takes on that role but it is a little subtle because here it just uh you know it ends the assistant and then just you know hallucinate Ates the next question by the human Etc so it'll just continue going on and on uh but you can see that we have sort of accomplished the task and if you just took this why is the sky
+                - generic [ref=e1845] [cursor=pointer]: 
+                - generic [ref=e1846]:
+                  - generic [ref=e1848] [cursor=pointer]: 
+                  - button [ref=e1851] [cursor=pointer]
+            - generic [ref=e1856]:
+              - generic [ref=e1858] [cursor=pointer]: 59:06
+              - generic [ref=e1859]:
+                - generic [ref=e1860]: blue and if we just refresh this and put it here then of course we don't expect this to work with a base model right we're just going to who knows what we're going to get okay we're just going to get more questions okay so this is one way to create an assistant even though you may only have a base model okay so this is the kind of brief summary of the things we talked about over the last few minutes now let me zoom out here and this is kind of like what we've talked about so far we wish to train LM
+                - generic [ref=e1861] [cursor=pointer]: 
+                - generic [ref=e1862]:
+                  - generic [ref=e1864] [cursor=pointer]: 
+                  - button [ref=e1867] [cursor=pointer]
+            - generic [ref=e1872]:
+              - generic [ref=e1874] [cursor=pointer]: 59:38
+              - generic [ref=e1875]:
+                - generic [ref=e1876]: assistants like chpt we've discussed the first stage of that which is the pre-training stage and we saw that really what it comes down to is we take Internet documents we break them up into these tokens these atoms of little text chunks and then we predict token sequences using neural networks the output of this entire stage is this base model it is the setting of The parameters of this network and this base model is basically an internet document simulator on the token level so it can just uh it can generate token sequences
+                - generic [ref=e1877] [cursor=pointer]: 
+                - generic [ref=e1878]:
+                  - generic [ref=e1880] [cursor=pointer]: 
+                  - button [ref=e1883] [cursor=pointer]
+            - generic [ref=e1888]:
+              - generic [ref=e1890] [cursor=pointer]: 01:00:08
+              - generic [ref=e1891]:
+                - generic [ref=e1892]: that have the same kind of like statistics as Internet documents and we saw that we can use it in some applications but we actually need to do better we want an assistant we want to be able to ask questions and we want the model to give us answers and so we need to now go into the second stage which is called the post-training stage so we take our base model our internet document simulator and hand it off to post training so we're now going to discuss a few ways to do what's called post training of these models these
+                - generic [ref=e1893] [cursor=pointer]: 
+                - generic [ref=e1894]:
+                  - generic [ref=e1896] [cursor=pointer]: 
+                  - button [ref=e1899] [cursor=pointer]
+            - generic [ref=e1904]:
+              - generic [ref=e1906] [cursor=pointer]: 01:00:36
+              - generic [ref=e1907]:
+                - generic [ref=e1908]: stages in post training are going to be computationally much less expensive most of the computational work all of the massive data centers um and all of the sort of heavy compute and millions of dollars are the pre-training stage but now we go into the slightly cheaper but still extremely important stage called post trining where we turn this llm model into an assistant so let's take a look at how we can get our model to not sample internet documents but to give answers to questions so in other words
+                - generic [ref=e1909] [cursor=pointer]: 
+                - generic [ref=e1910]:
+                  - generic [ref=e1912] [cursor=pointer]: 
+                  - button [ref=e1915] [cursor=pointer]
+            - generic [ref=e1920]:
+              - generic [ref=e1922] [cursor=pointer]: 01:01:08
+              - generic [ref=e1923]:
+                - generic [ref=e1924]: what we want to do is we want to start thinking about conversations and these are conversations that can be multi-turn so so uh there can be multiple turns and they are in the simplest case a conversation between a human and an assistant and so for example we can imagine the conversation could look something like this when a human says what is 2 plus2 the assistant should re respond with something like 2 plus 2 is 4 when a human follows up and says what if it was star instead of a plus assistant could respond with something
+                - generic [ref=e1925] [cursor=pointer]: 
+                - generic [ref=e1926]:
+                  - generic [ref=e1928] [cursor=pointer]: 
+                  - button [ref=e1931] [cursor=pointer]
+            - generic [ref=e1936]:
+              - generic [ref=e1938] [cursor=pointer]: 01:01:33
+              - generic [ref=e1939]:
+                - generic [ref=e1940]: like this um and similar here this is another example showing that the assistant could also have some kind of a personality here uh that it's kind of like nice and then here in the third example I'm showing that when a human is asking for something that we uh don't wish to help with we can produce what's called refusal we can say that we cannot help with that so in other words what we want to do now is we want to think through how in a system should interact with the human and we want to program the
+                - generic [ref=e1941] [cursor=pointer]: 
+                - generic [ref=e1942]:
+                  - generic [ref=e1944] [cursor=pointer]: 
+                  - button [ref=e1947] [cursor=pointer]
+            - generic [ref=e1952]:
+              - generic [ref=e1954] [cursor=pointer]: 01:01:59
+              - generic [ref=e1955]:
+                - generic [ref=e1956]: assistant and Its Behavior in these conversations now because this is neural networks we're not going to be programming these explicitly in code we're not going to be able to program the assistant in that way because this is neural networks everything is done through neural network training on data sets and so because of that we are going to be implicitly programming the assistant by creating data sets of conversations so these are three independent examples of conversations in a data dat set an actual data set and
+                - generic [ref=e1957] [cursor=pointer]: 
+                - generic [ref=e1958]:
+                  - generic [ref=e1960] [cursor=pointer]: 
+                  - button [ref=e1963] [cursor=pointer]
+            - generic [ref=e1968]:
+              - generic [ref=e1970] [cursor=pointer]: 01:02:28
+              - generic [ref=e1971]:
+                - generic [ref=e1972]: I'm going to show you examples will be much larger it could have hundreds of thousands of conversations that are multi- turn very long Etc and would cover a diverse breath of topics but here I'm only showing three examples but the way this works basically is uh a assistant is being programmed by example and where is this data coming from like 2 * 2al 4 same as 2 plus 2 Etc where does that come from this comes from Human labelers so we will basically give human labelers some conversational
+                - generic [ref=e1973] [cursor=pointer]: 
+                - generic [ref=e1974]:
+                  - generic [ref=e1976] [cursor=pointer]: 
+                  - button [ref=e1979] [cursor=pointer]
+            - generic [ref=e1984]:
+              - generic [ref=e1986] [cursor=pointer]: 01:02:56
+              - generic [ref=e1987]:
+                - generic [ref=e1988]: context and we will ask them to um basically give the ideal assistant response in this situation and a human will write out the ideal response for an assistant in any situation and then we're going to get the model to basically train on this and to imitate those kinds of responses so the way this works then is we are going to take our base model which we produced in the preing stage and this base model was trained on internet documents we're now going to take that data set of internet documents
+                - generic [ref=e1989] [cursor=pointer]: 
+                - generic [ref=e1990]:
+                  - generic [ref=e1992] [cursor=pointer]: 
+                  - button [ref=e1995] [cursor=pointer]
+            - generic [ref=e2000]:
+              - generic [ref=e2002] [cursor=pointer]: 01:03:25
+              - generic [ref=e2003]:
+                - generic [ref=e2004]: and we're gonna throw it out and we're going to substitute a new data set and that's going to be a data set of conversations and we're going to continue training the model on these conversations on this new data set of conversations and what happens is that the model will very rapidly adjust and will sort of like learn the statistics of how this assistant responds to human queries and then later during inference we'll be able to basically um Prime the assistant and get the response and it
+                - generic [ref=e2005] [cursor=pointer]: 
+                - generic [ref=e2006]:
+                  - generic [ref=e2008] [cursor=pointer]: 
+                  - button [ref=e2011] [cursor=pointer]
+            - generic [ref=e2016]:
+              - generic [ref=e2018] [cursor=pointer]: 01:03:54
+              - generic [ref=e2019]:
+                - generic [ref=e2020]: will be imitating what the humans will human labelers would do in that situation if that makes sense so we're going to see examples of that and this is going to become bit more concrete I also wanted to mention that this post-training stage we're going to basically just continue training the model but um the pre-training stage can in practice take roughly three months of training on many thousands of computers the post-training stage will typically be much shorter like 3 hours for example
+                - generic [ref=e2021] [cursor=pointer]: 
+                - generic [ref=e2022]:
+                  - generic [ref=e2024] [cursor=pointer]: 
+                  - button [ref=e2027] [cursor=pointer]
+            - generic [ref=e2032]:
+              - generic [ref=e2034] [cursor=pointer]: 01:04:20
+              - generic [ref=e2035]:
+                - generic [ref=e2036]: um and that's because the data set of conversations that we're going to create here manually is much much smaller than the data set of text on the internet and so this training will be very short but fundamentally we're just going to take our base model we're going to continue training using the exact same algorithm the exact same everything except we're swapping out the data set for conversations so the questions now are what are these conversations how do we represent them how do we get the model
+                - generic [ref=e2037] [cursor=pointer]: 
+                - generic [ref=e2038]:
+                  - generic [ref=e2040] [cursor=pointer]: 
+                  - button [ref=e2043] [cursor=pointer]
+            - generic [ref=e2048]:
+              - generic [ref=e2050] [cursor=pointer]: 01:04:47
+              - generic [ref=e2051]:
+                - generic [ref=e2052]: to see conversations instead of just raw text and then what are the outcomes of um this kind of training and what do you get in a certain like psychological sense uh when we talk about the model so let's turn to those questions now so let's start by talking about the tokenization of conversations everything in these models has to be turned into tokens because everything is just about token sequences so how do we turn conversations into token sequences is the question and so for that we need to
+                - generic [ref=e2053] [cursor=pointer]: 
+                - generic [ref=e2054]:
+                  - generic [ref=e2056] [cursor=pointer]: 
+                  - button [ref=e2059] [cursor=pointer]
+            - generic [ref=e2064]:
+              - generic [ref=e2066] [cursor=pointer]: 01:05:15
+              - generic [ref=e2067]:
+                - generic [ref=e2068]: design some kind of ending coding and uh this is kind of similar to maybe if you're familiar you don't have to be with for example the TCP IP packet in um on the internet there are precise rules and protocols for how you represent information how everything is structured together so that you have all this kind of data laid out in a way that is written out on a paper and that everyone can agree on and so it's the same thing now happening in llms we need some kind of data structures and we need to have
+                - generic [ref=e2069] [cursor=pointer]: 
+                - generic [ref=e2070]:
+                  - generic [ref=e2072] [cursor=pointer]: 
+                  - button [ref=e2075] [cursor=pointer]
+            - generic [ref=e2080]:
+              - generic [ref=e2082] [cursor=pointer]: 01:05:40
+              - generic [ref=e2083]:
+                - generic [ref=e2084]: some rules around how these data structures like conversations get encoded and decoded to and from tokens and so I want to show you now how I would recreate uh this conversation in the token space so if you go to Tech tokenizer I can take that conversation and this is how it is represented in uh for the language model so here we have we are iterating a user and an assistant in this two- turn conversation and what you're seeing here is it looks ugly but it's actually relatively simple the way it gets turned
+                - generic [ref=e2085] [cursor=pointer]: 
+                - generic [ref=e2086]:
+                  - generic [ref=e2088] [cursor=pointer]: 
+                  - button [ref=e2091] [cursor=pointer]
+            - generic [ref=e2096]:
+              - generic [ref=e2098] [cursor=pointer]: 01:06:14
+              - generic [ref=e2099]:
+                - generic [ref=e2100]: into a token sequence here at the end is a little bit complicated but at the end this conversation between a user and assistant ends up being 49 tokens it is a one-dimensional sequence of 49 tokens and these are the tokens okay and all the different llms will have a slightly different format or protocols and it's a little bit of a wild west right now but for example GPT 40 does it in the following way you have this special token called imore start and this is short for IM imaginary monologue uh the
+                - generic [ref=e2101] [cursor=pointer]: 
+                - generic [ref=e2102]:
+                  - generic [ref=e2104] [cursor=pointer]: 
+                  - button [ref=e2107] [cursor=pointer]
+            - generic [ref=e2112]:
+              - generic [ref=e2114] [cursor=pointer]: 01:06:46
+              - generic [ref=e2115]:
+                - generic [ref=e2116]: start then you have to specify um I don't actually know why it's called that to be honest then you have to specify whose turn it is so for example user which is a token 4 28 then you have internal monologue separator and then it's the exact question so the tokens of the question and then you have to close it so I am end the end of the imaginary monologue so basically the question from a user of what is 2 plus two ends up being the token sequence of these tokens and now the important thing to mention here is
+                - generic [ref=e2117] [cursor=pointer]: 
+                - generic [ref=e2118]:
+                  - generic [ref=e2120] [cursor=pointer]: 
+                  - button [ref=e2123] [cursor=pointer]
+            - generic [ref=e2128]:
+              - generic [ref=e2130] [cursor=pointer]: 01:07:21
+              - generic [ref=e2131]:
+                - generic [ref=e2132]: that IM start this is not text right IM start is a special token that gets added it's a new token and um this token has never been trained on so far it is a new token that we create in a post-training stage and we introduce and so these special tokens like IM seep IM start Etc are introduced and interspersed with text so that they sort of um get the model to learn that hey this is a the start of a turn for who is it start of the turn for the start of the turn is for the user and then this is what the
+                - generic [ref=e2133] [cursor=pointer]: 
+                - generic [ref=e2134]:
+                  - generic [ref=e2136] [cursor=pointer]: 
+                  - button [ref=e2139] [cursor=pointer]
+            - generic [ref=e2144]:
+              - generic [ref=e2146] [cursor=pointer]: 01:07:54
+              - generic [ref=e2147]:
+                - generic [ref=e2148]: user says and then the user ends and then it's a new start of a turn and it is by the assistant and then what does the assistant say well these are the tokens of what the assistant says Etc and so this conversation is not turned into the sequence of tokens the specific details here are not actually that important all I'm trying to show you in concrete terms is that our conversations which we think of as kind of like a structured object end up being turned via some encoding into onedimensional
+                - generic [ref=e2149] [cursor=pointer]: 
+                - generic [ref=e2150]:
+                  - generic [ref=e2152] [cursor=pointer]: 
+                  - button [ref=e2155] [cursor=pointer]
+            - generic [ref=e2160]:
+              - generic [ref=e2162] [cursor=pointer]: 01:08:22
+              - generic [ref=e2163]:
+                - generic [ref=e2164]: sequences of tokens and so because this is one dimensional sequence of tokens we can apply all the stuff that we applied before now it's just a sequence of tokens and now we can train a language model on it and so we're just predicting the next token in a sequence uh just like before and um we can represent and train on conversations and then what does it look like at test time during inference so say we've trained a model and we've trained a model on these kinds of data sets of conversations and now we
+                - generic [ref=e2165] [cursor=pointer]: 
+                - generic [ref=e2166]:
+                  - generic [ref=e2168] [cursor=pointer]: 
+                  - button [ref=e2171] [cursor=pointer]
+            - generic [ref=e2176]:
+              - generic [ref=e2178] [cursor=pointer]: 01:08:51
+              - generic [ref=e2179]:
+                - generic [ref=e2180]: want to inference so during inference what does this look like when you're on on chash apt well you come to chash apt and you have say like a dialogue with it and the way this works is basically um say that this was already filled in so like what is 2 plus 2 2 plus 2 is four and now you issue what if it was times I am end and what basically ends up happening um on the servers of open AI or something like that is they put in I start assistant I amep and this is where they end it right here so they
+                - generic [ref=e2181] [cursor=pointer]: 
+                - generic [ref=e2182]:
+                  - generic [ref=e2184] [cursor=pointer]: 
+                  - button [ref=e2187] [cursor=pointer]
+            - generic [ref=e2192]:
+              - generic [ref=e2194] [cursor=pointer]: 01:09:25
+              - generic [ref=e2195]:
+                - generic [ref=e2196]: construct this context and now they start sampling from the model so it's at this stage that they will go to the model and say okay what is a good for sequence what is a good first token what is a good second token what is a good third token and this is where the LM takes over and creates a response like for example response that looks something like this but it doesn't have to be identical to this but it will have the flavor of this if this kind of a conversation was in the data set so um
+                - generic [ref=e2197] [cursor=pointer]: 
+                - generic [ref=e2198]:
+                  - generic [ref=e2200] [cursor=pointer]: 
+                  - button [ref=e2203] [cursor=pointer]
+            - generic [ref=e2208]:
+              - generic [ref=e2210] [cursor=pointer]: 01:09:52
+              - generic [ref=e2211]:
+                - generic [ref=e2212]: that's roughly how the protocol Works although the details of this protocol are not important so again my goal is that just to show you that everything ends up being just a one-dimensional token sequence so we can apply everything we've already seen but we're now training on conversations and we're now uh basically generating conversations as well okay so now I would like to turn to what these data sets look like in practice the first paper that I would like to show you and the first effort in this direction is
+                - generic [ref=e2213] [cursor=pointer]: 
+                - generic [ref=e2214]:
+                  - generic [ref=e2216] [cursor=pointer]: 
+                  - button [ref=e2219] [cursor=pointer]
+            - generic [ref=e2224]:
+              - generic [ref=e2226] [cursor=pointer]: 01:10:20
+              - generic [ref=e2227]:
+                - generic [ref=e2228]: this paper from openai in 2022 and this paper was called instruct GPT or the technique that they developed and this was the first time that opena has kind of talked about how you can take language models and fine-tune them on conversations and so this paper has a number of details that I would like to take you through so the first stop I would like to make is in section 3.4 where they talk about the human contractors that they hired uh in this case from upwork or through scale AI to uh construct these conversations and so
+                - generic [ref=e2229] [cursor=pointer]: 
+                - generic [ref=e2230]:
+                  - generic [ref=e2232] [cursor=pointer]: 
+                  - button [ref=e2235] [cursor=pointer]
+            - generic [ref=e2240]:
+              - generic [ref=e2242] [cursor=pointer]: 01:10:50
+              - generic [ref=e2243]:
+                - generic [ref=e2244]: there are human labelers involved whose job it is professionally to create these conversations and these labelers are asked to come up with prompts and then they are asked to also complete the ideal assistant responses and so these are the kinds of prompts that people came up with so these are human labelers so list five ideas for how to regain enthusiasm for my career what are the top 10 science fiction books I should read next and there's many different types of uh kind of prompts here so
+                - generic [ref=e2245] [cursor=pointer]: 
+                - generic [ref=e2246]:
+                  - generic [ref=e2248] [cursor=pointer]: 
+                  - button [ref=e2251] [cursor=pointer]
+            - generic [ref=e2256]:
+              - generic [ref=e2258] [cursor=pointer]: 01:11:17
+              - generic [ref=e2259]:
+                - generic [ref=e2260]: translate this sentence from uh to Spanish Etc and so there's many things here that people came up with they first come up with the prompt and then they also uh answer that prompt and they give the ideal assistant response now how do they know what is the ideal assistant response that they should write for these prompts so when we scroll down a little bit further we see that here we have this excerpt of labeling instructions uh that are given to the human labelers so the company that is developing the language model like for
+                - generic [ref=e2261] [cursor=pointer]: 
+                - generic [ref=e2262]:
+                  - generic [ref=e2264] [cursor=pointer]: 
+                  - button [ref=e2267] [cursor=pointer]
+            - generic [ref=e2272]:
+              - generic [ref=e2274] [cursor=pointer]: 01:11:45
+              - generic [ref=e2275]:
+                - generic [ref=e2276]: example open AI writes up labeling instructions for how the humans should create ideal responses and so here for example is an excerpt uh of these kinds of labeling instruction instructions on High level you're asking people to be helpful truthful and harmless and you can pause the video if you'd like to see more here but on a high level basically just just answer try to be helpful try to be truthful and don't answer questions that we don't want um kind of the system to handle uh later in chat
+                - generic [ref=e2277] [cursor=pointer]: 
+                - generic [ref=e2278]:
+                  - generic [ref=e2280] [cursor=pointer]: 
+                  - button [ref=e2283] [cursor=pointer]
+            - generic [ref=e2288]:
+              - generic [ref=e2290] [cursor=pointer]: 01:12:13
+              - generic [ref=e2291]:
+                - generic [ref=e2292]: gbt and so roughly speaking the company comes up with the labeling instructions usually they are not this short usually there are hundreds of pages and people have to study them professionally and then they write out the ideal assistant responses uh following those labeling instructions so this is a very human heavy process as it was described in this paper now the data set for instruct GPT was never actually released by openi but we do have some open- Source um reproductions that were're trying to
+                - generic [ref=e2293] [cursor=pointer]: 
+                - generic [ref=e2294]:
+                  - generic [ref=e2296] [cursor=pointer]: 
+                  - button [ref=e2299] [cursor=pointer]
+            - generic [ref=e2304]:
+              - generic [ref=e2306] [cursor=pointer]: 01:12:41
+              - generic [ref=e2307]:
+                - generic [ref=e2308]: follow this kind of a setup and collect their own data so one that I'm familiar with for example is the effort of open Assistant from a while back and this is just one of I think many examples but I just want to show you an example so here's so these were people on the internet that were asked to basically create these conversations similar to what um open I did with human labelers and so here's an entry of a person who came up with this BR can you write a short introduction to the relevance of
+                - generic [ref=e2309] [cursor=pointer]: 
+                - generic [ref=e2310]:
+                  - generic [ref=e2312] [cursor=pointer]: 
+                  - button [ref=e2315] [cursor=pointer]
+            - generic [ref=e2320]:
+              - generic [ref=e2322] [cursor=pointer]: 01:13:09
+              - generic [ref=e2323]:
+                - generic [ref=e2324]: the term manop uh in economics please use examples Etc and then the same person or potentially a different person will write up the response so here's the assistant response to this and so then the same person or different person will actually write out this ideal response and then this is an example of maybe how the conversation could continue now explain it to a dog and then you can try to come up with a slightly a simpler explanation or something like that now this then becomes the label and we end up training
+                - generic [ref=e2325] [cursor=pointer]: 
+                - generic [ref=e2326]:
+                  - generic [ref=e2328] [cursor=pointer]: 
+                  - button [ref=e2331] [cursor=pointer]
+            - generic [ref=e2336]:
+              - generic [ref=e2338] [cursor=pointer]: 01:13:42
+              - generic [ref=e2339]:
+                - generic [ref=e2340]: on this so what happens during training is that um of course we're not going to have a full coverage of all the possible questions that um the model will encounter at test time during inference we can't possibly cover all the possible prompts that people are going to be asking in the future but if we have a like a data set of a few of these examples then the model during training will start to take on this Persona of this helpful truthful harmless assistant and it's all programmed by example and
+                - generic [ref=e2341] [cursor=pointer]: 
+                - generic [ref=e2342]:
+                  - generic [ref=e2344] [cursor=pointer]: 
+                  - button [ref=e2347] [cursor=pointer]
+            - generic [ref=e2352]:
+              - generic [ref=e2354] [cursor=pointer]: 01:14:15
+              - generic [ref=e2355]:
+                - generic [ref=e2356]: so these are all examples of behavior and if you have conversations of these example behaviors and you have enough of them like 100,00 and you train on it the model sort of starts to understand the statistical pattern and it kind of takes on this personality of this assistant now it's possible that when you get the exact same question like this at test time it's possible that the answer will be recited as exactly what was in the training set but more likely than that is that the model will kind of
+                - generic [ref=e2357] [cursor=pointer]: 
+                - generic [ref=e2358]:
+                  - generic [ref=e2360] [cursor=pointer]: 
+                  - button [ref=e2363] [cursor=pointer]
+            - generic [ref=e2368]:
+              - generic [ref=e2370] [cursor=pointer]: 01:14:43
+              - generic [ref=e2371]:
+                - generic [ref=e2372]: like do something of a similar Vibe um and we will understand that this is the kind of answer that you want um so that's what we're doing we're programming the system um by example and the system adopts statistically this Persona of this helpful truthful harmless assistant which is kind of like reflected in the labeling instructions that the company creates now I want to show you that the state-of-the-art has kind of advanced in the last 2 or 3 years uh since the instr GPT paper so in
+                - generic [ref=e2373] [cursor=pointer]: 
+                - generic [ref=e2374]:
+                  - generic [ref=e2376] [cursor=pointer]: 
+                  - button [ref=e2379] [cursor=pointer]
+            - generic [ref=e2384]:
+              - generic [ref=e2386] [cursor=pointer]: 01:15:13
+              - generic [ref=e2387]:
+                - generic [ref=e2388]: particular it's not very common for humans to be doing all the heavy lifting just by themselves anymore and that's because we now have language models and these language models are helping us create these data sets and conversations so it is very rare that the people will like literally just write out the response from scratch it is a lot more likely that they will use an existing llm to basically like uh come up with an answer and then they will edit it or things like that so there's many
+                - generic [ref=e2389] [cursor=pointer]: 
+                - generic [ref=e2390]:
+                  - generic [ref=e2392] [cursor=pointer]: 
+                  - button [ref=e2395] [cursor=pointer]
+            - generic [ref=e2400]:
+              - generic [ref=e2402] [cursor=pointer]: 01:15:36
+              - generic [ref=e2403]:
+                - generic [ref=e2404]: different ways in which now llms have started to kind of permeate this posttraining Set uh stack and llms are basically used pervasively to help create these massive data sets of conversations so I don't want to show like Ultra chat is one um such example of like a more modern data set of conversations it is to a very large extent synthetic but uh I believe there's some human involvement I could be wrong with that usually there will be a little bit of human but there will be a huge amount of synthetic help um and
+                - generic [ref=e2405] [cursor=pointer]: 
+                - generic [ref=e2406]:
+                  - generic [ref=e2408] [cursor=pointer]: 
+                  - button [ref=e2411] [cursor=pointer]
+            - generic [ref=e2416]:
+              - generic [ref=e2418] [cursor=pointer]: 01:16:06
+              - generic [ref=e2419]:
+                - generic [ref=e2420]: this is all kind of like uh constructed in different ways and Ultra chat is just one example of many sft data sets that currently exist and the only thing I want to show you is that uh these data sets have now millions of conversations uh these conversations are mostly synthetic but they're probably edited to some extent by humans and they span a huge diversity of sort of um uh areas and so on so these are fairly extensive artifacts by now and there's all these like sft mixtures as they're called so you have a mixture of
+                - generic [ref=e2421] [cursor=pointer]: 
+                - generic [ref=e2422]:
+                  - generic [ref=e2424] [cursor=pointer]: 
+                  - button [ref=e2427] [cursor=pointer]
+            - generic [ref=e2432]:
+              - generic [ref=e2434] [cursor=pointer]: 01:16:38
+              - generic [ref=e2435]:
+                - generic [ref=e2436]: like lots of different types and sources and it's partially synthetic partially human and it's kind of like um gone in that direction since uh but roughly speaking we still have sft data sets they're made up of conversations we're training on them um just like we did before and uh I guess like the last thing to note is that I want to dispel a little bit of the magic of talking to an AI like when you go to chat GPT and you give it a question and then you hit enter uh what is coming back is kind of like
+                - generic [ref=e2437] [cursor=pointer]: 
+                - generic [ref=e2438]:
+                  - generic [ref=e2440] [cursor=pointer]: 
+                  - button [ref=e2443] [cursor=pointer]
+            - generic [ref=e2448]:
+              - generic [ref=e2450] [cursor=pointer]: 01:17:10
+              - generic [ref=e2451]:
+                - generic [ref=e2452]: statistically aligned with what's happening in the training set and these training sets I mean they really just have a seed in humans following labeling instructions so what are you actually talking to in chat GPT or how should you think about it well it's not coming from some magical AI like roughly speaking it's coming from something that is statistically imitating human labelers which comes from labeling instructions written by these companies and so you're kind of imitating this uh you're kind of
+                - generic [ref=e2453] [cursor=pointer]: 
+                - generic [ref=e2454]:
+                  - generic [ref=e2456] [cursor=pointer]: 
+                  - button [ref=e2459] [cursor=pointer]
+            - generic [ref=e2464]:
+              - generic [ref=e2466] [cursor=pointer]: 01:17:39
+              - generic [ref=e2467]:
+                - generic [ref=e2468]: getting um it's almost as if you're asking human labeler and imagine that the answer that is given to you uh from chbt is some kind of a simulation of a human labeler uh and it's kind of like asking what would a human labeler say in this kind of a conversation and uh it's not just like this human labeler is not just like a random person from the internet because these companies actually hire experts so for example when you are asking questions about code and so on the human labelers
+                - generic [ref=e2469] [cursor=pointer]: 
+                - generic [ref=e2470]:
+                  - generic [ref=e2472] [cursor=pointer]: 
+                  - button [ref=e2475] [cursor=pointer]
+            - generic [ref=e2480]:
+              - generic [ref=e2482] [cursor=pointer]: 01:18:07
+              - generic [ref=e2483]:
+                - generic [ref=e2484]: that would be in um involved in creation of these conversation data sets they will usually be usually be educated expert people and you're kind of like asking a question of like a simulation of those people if that makes sense so you're not talking to a magical AI you're talking to an average labeler this average labeler is probably fairly highly skilled but you're talking to kind of like an instantaneous simulation of that kind of a person that would be hired uh in the construction of these data sets so let
+                - generic [ref=e2485] [cursor=pointer]: 
+                - generic [ref=e2486]:
+                  - generic [ref=e2488] [cursor=pointer]: 
+                  - button [ref=e2491] [cursor=pointer]
+            - generic [ref=e2496]:
+              - generic [ref=e2498] [cursor=pointer]: 01:18:35
+              - generic [ref=e2499]:
+                - generic [ref=e2500]: me give you one more specific example before we move on for example when I go to chpt and I say recommend the top five landmarks who see in Paris and then I hit enter uh okay here we go okay when I hit enter what's coming out here how do I think about it well it's not some kind of a magical AI that has gone out and researched all the landmarks and then ranked them using its infinite intelligence Etc what I'm getting is a statistical simulation of a labeler that was hired by open AI you can think about
+                - generic [ref=e2501] [cursor=pointer]: 
+                - generic [ref=e2502]:
+                  - generic [ref=e2504] [cursor=pointer]: 
+                  - button [ref=e2507] [cursor=pointer]
+            - generic [ref=e2512]:
+              - generic [ref=e2514] [cursor=pointer]: 01:19:09
+              - generic [ref=e2515]:
+                - generic [ref=e2516]: it roughly in that way and so if this specific um question is in the posttraining data set somewhere at open aai then I'm very likely to see an answer that is probably very very similar to what that human labeler would have put down for those five landmarks how does the human labeler come up with this well they go off and they go on the internet and they kind of do their own little research for 20 minutes and they just come up with a list right now so if they come up with this list and this is in
+                - generic [ref=e2517] [cursor=pointer]: 
+                - generic [ref=e2518]:
+                  - generic [ref=e2520] [cursor=pointer]: 
+                  - button [ref=e2523] [cursor=pointer]
+            - generic [ref=e2528]:
+              - generic [ref=e2530] [cursor=pointer]: 01:19:37
+              - generic [ref=e2531]:
+                - generic [ref=e2532]: the data set I'm probably very likely to see what they submitted as the correct answer from the assistant now if this specific query is not part of the post training data set then what I'm getting here is a little bit more emergent uh because uh the model kind of understands the statistically um the kinds of landmarks that are in this training set are usually the prominent landmarks the landmarks that people usually want to see the kinds of landmarks that are usually uh very often talked about on the internet and
+                - generic [ref=e2533] [cursor=pointer]: 
+                - generic [ref=e2534]:
+                  - generic [ref=e2536] [cursor=pointer]: 
+                  - button [ref=e2539] [cursor=pointer]
+            - generic [ref=e2544]:
+              - generic [ref=e2546] [cursor=pointer]: 01:20:07
+              - generic [ref=e2547]:
+                - generic [ref=e2548]: remember that the model already has a ton of Knowledge from its pre-training on the internet so it's probably seen a ton of conversations about Paris about landmarks about the kinds of things that people like to see and so it's the pre-training knowledge that has then combined with the postering data set that results in this kind of an imitation um so that's uh that's roughly how you can kind of think about what's happening behind the scenes here in in this statistical sense okay now I want to
+                - generic [ref=e2549] [cursor=pointer]: 
+                - generic [ref=e2550]:
+                  - generic [ref=e2552] [cursor=pointer]: 
+                  - button [ref=e2555] [cursor=pointer]
+            - generic [ref=e2560]:
+              - generic [ref=e2562] [cursor=pointer]: 01:20:34
+              - generic [ref=e2563]:
+                - generic [ref=e2564]: turn to the topic of llm psychology as I like to call it which is what are sort of the emergent cognitive effects of the training pipeline that we have for these models so in particular the first one I want to talk to is of course hallucinations so you might be familiar with model hallucinations it's when llms make stuff up they just totally fabricate information Etc and it's a big problem with llm assistants it is a problem that existed to a large extent with early models uh from many years ago
+                - generic [ref=e2565] [cursor=pointer]: 
+                - generic [ref=e2566]:
+                  - generic [ref=e2568] [cursor=pointer]: 
+                  - button [ref=e2571] [cursor=pointer]
+            - generic [ref=e2576]:
+              - generic [ref=e2578] [cursor=pointer]: 01:21:03
+              - generic [ref=e2579]:
+                - generic [ref=e2580]: and I think the problem has gotten a bit better uh because there are some medications that I'm going to go into in a second for now let's just try to understand where these hallucinations come from so here's a specific example of a few uh of three conversations that you might think you have in your training set and um these are pretty reasonable conversations that you could imagine being in the training set so like for example who is Cruz well Tom Cruz is an famous actor American actor
+                - generic [ref=e2581] [cursor=pointer]: 
+                - generic [ref=e2582]:
+                  - generic [ref=e2584] [cursor=pointer]: 
+                  - button [ref=e2587] [cursor=pointer]
+            - generic [ref=e2592]:
+              - generic [ref=e2594] [cursor=pointer]: 01:21:28
+              - generic [ref=e2595]:
+                - generic [ref=e2596]: and producer Etc who is John baraso this turns out to be a us senetor for example who is genis Khan well genis Khan was blah blah blah and so this is what your conversations could look like at training time now the problem with this is that when the human is writing the correct answer for the assistant in each one of these cases uh the human either like knows who this person is or they research them on the Internet and they come in and they write this response that kind of has this like confident
+                - generic [ref=e2597] [cursor=pointer]: 
+                - generic [ref=e2598]:
+                  - generic [ref=e2600] [cursor=pointer]: 
+                  - button [ref=e2603] [cursor=pointer]
+            - generic [ref=e2608]:
+              - generic [ref=e2610] [cursor=pointer]: 01:21:57
+              - generic [ref=e2611]:
+                - generic [ref=e2612]: tone of an answer and what happens basically is that at test time when you ask for someone who is this is a totally random name that I totally came up with and I don't think this person exists um as far as I know I just Tred to generate it randomly the problem is when we ask who is Orson kovats the problem is that the assistant will not just tell you oh I don't know even if the assistant and the language model itself might know inside its features inside its activations inside of its brain sort of
+                - generic [ref=e2613] [cursor=pointer]: 
+                - generic [ref=e2614]:
+                  - generic [ref=e2616] [cursor=pointer]: 
+                  - button [ref=e2619] [cursor=pointer]
+            - generic [ref=e2624]:
+              - generic [ref=e2626] [cursor=pointer]: 01:22:27
+              - generic [ref=e2627]:
+                - generic [ref=e2628]: it might know that this person is like not someone that um that is that it's familiar with even if some part of the network kind of knows that in some sense the uh saying that oh I don't know who this is is is not going to happen because the model statistically imitates is training set in the training set the questions of the form who is blah are confidently answered with the correct answer and so it's going to take on the style of the answer and it's going to do its best it's going to give you
+                - generic [ref=e2629] [cursor=pointer]: 
+                - generic [ref=e2630]:
+                  - generic [ref=e2632] [cursor=pointer]: 
+                  - button [ref=e2635] [cursor=pointer]
+            - generic [ref=e2640]:
+              - generic [ref=e2642] [cursor=pointer]: 01:22:55
+              - generic [ref=e2643]:
+                - generic [ref=e2644]: statistically the most likely guess and it's just going to basically make stuff up because these models again we just talked about it is they don't have access to the internet they're not doing research these are statistical token tumblers as I call them uh is just trying to sample the next token in the sequence and it's going to basically make stuff up so let's take a look at what this looks like I have here what's called the inference playground from hugging face and I am on purpose picking on a model
+                - generic [ref=e2645] [cursor=pointer]: 
+                - generic [ref=e2646]:
+                  - generic [ref=e2648] [cursor=pointer]: 
+                  - button [ref=e2651] [cursor=pointer]
+            - generic [ref=e2656]:
+              - generic [ref=e2658] [cursor=pointer]: 01:23:23
+              - generic [ref=e2659]:
+                - generic [ref=e2660]: called Falcon 7B which is an old model this is a few years ago now so it's an older model So It suffers from hallucinations and as I mentioned this has improved over time recently but let's say who is Orson kovats let's ask Falcon 7B instruct run oh yeah Orson kovat is an American author and science uh fiction writer okay this is totally false it's hallucination let's try again these are statistical systems right so we can resample this time Orson kovat is a fictional character from this 1950s TV
+                - generic [ref=e2661] [cursor=pointer]: 
+                - generic [ref=e2662]:
+                  - generic [ref=e2664] [cursor=pointer]: 
+                  - button [ref=e2667] [cursor=pointer]
+            - generic [ref=e2672]:
+              - generic [ref=e2674] [cursor=pointer]: 01:23:54
+              - generic [ref=e2675]:
+                - generic [ref=e2676]: show it's total BS right let's try again he's a former minor league baseball player okay so basically the model doesn't know and it's given us lots of different answers because it doesn't know it's just kind of like sampling from these probabilities the model starts with the tokens who is oron kovats assistant and then it comes in here and it's get it's getting these probabilities and it's just sampling from the probabilities and it just like comes up with stuff and the stuff is
+                - generic [ref=e2677] [cursor=pointer]: 
+                - generic [ref=e2678]:
+                  - generic [ref=e2680] [cursor=pointer]: 
+                  - button [ref=e2683] [cursor=pointer]
+            - generic [ref=e2688]:
+              - generic [ref=e2690] [cursor=pointer]: 01:24:24
+              - generic [ref=e2691]:
+                - generic [ref=e2692]: actually statistically consistent with the style of the answer in its training set and it's just doing that but you and I experiened it as a madeup factual knowledge but keep in mind that uh the model basically doesn't know and it's just imitating the format of the answer and it's not going to go off and look it up uh because it's just imitating again the answer so how can we uh mitigate this because for example when we go to chat apt and I say who is oron kovats and I'm now asking the stateoftheart
+                - generic [ref=e2693] [cursor=pointer]: 
+                - generic [ref=e2694]:
+                  - generic [ref=e2696] [cursor=pointer]: 
+                  - button [ref=e2699] [cursor=pointer]
+            - generic [ref=e2704]:
+              - generic [ref=e2706] [cursor=pointer]: 01:24:53
+              - generic [ref=e2707]:
+                - generic [ref=e2708]: state-of-the-art model from open AI this model will tell you oh so this model is actually is even smarter because you saw very briefly it said searching the web uh we're going to cover this later um it's actually trying to do tool use and uh kind of just like came up with some kind of a story but I want to just who or Kovach did not use any tools I don't want it to do web search there's a wellknown historical or public figure named or oron kovats so this model is not going to make up stuff
+                - generic [ref=e2709] [cursor=pointer]: 
+                - generic [ref=e2710]:
+                  - generic [ref=e2712] [cursor=pointer]: 
+                  - button [ref=e2715] [cursor=pointer]
+            - generic [ref=e2720]:
+              - generic [ref=e2722] [cursor=pointer]: 01:25:29
+              - generic [ref=e2723]:
+                - generic [ref=e2724]: this model knows that it doesn't know and it tells you that it doesn't appear to be a person that this model knows so somehow we sort of improved hallucinations even though they clearly are an issue in older models and it makes totally uh sense why you would be getting these kinds of answers if this is what your training set looks like so how do we fix this okay well clearly we need some examples in our data set that where the correct answer for the assistant is that the model doesn't know
+                - generic [ref=e2725] [cursor=pointer]: 
+                - generic [ref=e2726]:
+                  - generic [ref=e2728] [cursor=pointer]: 
+                  - button [ref=e2731] [cursor=pointer]
+            - generic [ref=e2736]:
+              - generic [ref=e2738] [cursor=pointer]: 01:25:57
+              - generic [ref=e2739]:
+                - generic [ref=e2740]: about some particular fact but we only need to have those answers be produced in the cases where the model actually doesn't know and so the question is how do we know what the model knows or doesn't know well we can empirically probe the model to figure that out so let's take a look at for example how meta uh dealt with hallucinations for the Llama 3 series of models as an example so in this paper that they published from meta we can go into hallucinations which they call here factuality and they
+                - generic [ref=e2741] [cursor=pointer]: 
+                - generic [ref=e2742]:
+                  - generic [ref=e2744] [cursor=pointer]: 
+                  - button [ref=e2747] [cursor=pointer]
+            - generic [ref=e2752]:
+              - generic [ref=e2754] [cursor=pointer]: 01:26:28
+              - generic [ref=e2755]:
+                - generic [ref=e2756]: describe the procedure by which they basically interrogate the model to figure out what it knows and doesn't know to figure out sort of like the boundary of its knowledge and then they add examples to the training set where for the things where the model doesn't know them the correct answer is that the model doesn't know them which sounds like a very easy thing to do in principle but this roughly fixes the issue and the the reason it fixes the issue is because remember like the model might
+                - generic [ref=e2757] [cursor=pointer]: 
+                - generic [ref=e2758]:
+                  - generic [ref=e2760] [cursor=pointer]: 
+                  - button [ref=e2763] [cursor=pointer]
+            - generic [ref=e2768]:
+              - generic [ref=e2770] [cursor=pointer]: 01:26:59
+              - generic [ref=e2771]:
+                - generic [ref=e2772]: actually have a pretty good model of its self knowledge inside the network so remember we looked at the network and all these neurons inside the network you might imagine that there's a neuron somewhere in the network that sort of like lights up for when the model is uncertain but the problem is that the activation of that neuron is not currently wired up to the model actually saying in words that it doesn't know so even though the internal of the neural network no because there's some neurons
+                - generic [ref=e2773] [cursor=pointer]: 
+                - generic [ref=e2774]:
+                  - generic [ref=e2776] [cursor=pointer]: 
+                  - button [ref=e2779] [cursor=pointer]
+            - generic [ref=e2784]:
+              - generic [ref=e2786] [cursor=pointer]: 01:27:27
+              - generic [ref=e2787]:
+                - generic [ref=e2788]: that represent that the model uh will not surface that it will instead take its best guess so that it sounds confident um just like it sees in a training set so we need to basically interrogate the model and allow it to say I don't know in the cases that it doesn't know so let me take you through what meta roughly does so basically what they do is here I have an example uh Dominic kek is uh the featured article today so I just went there randomly and what they do is basically they take a
+                - generic [ref=e2789] [cursor=pointer]: 
+                - generic [ref=e2790]:
+                  - generic [ref=e2792] [cursor=pointer]: 
+                  - button [ref=e2795] [cursor=pointer]
+            - generic [ref=e2800]:
+              - generic [ref=e2802] [cursor=pointer]: 01:27:56
+              - generic [ref=e2803]:
+                - generic [ref=e2804]: random document in a training set and they take a paragraph and then they use an llm to construct questions about that paragraph so for example I did that with chat GPT here so I said here's a paragraph from this document generate three specific factual questions based on this paragraph and give me the questions and the answers and so the llms are already good enough to create and reframe this information so if the information is in the context window um of this llm this actually works pretty well it doesn't
+                - generic [ref=e2805] [cursor=pointer]: 
+                - generic [ref=e2806]:
+                  - generic [ref=e2808] [cursor=pointer]: 
+                  - button [ref=e2811] [cursor=pointer]
+            - generic [ref=e2816]:
+              - generic [ref=e2818] [cursor=pointer]: 01:28:31
+              - generic [ref=e2819]:
+                - generic [ref=e2820]: have to rely on its memory it's right there in the context window and so it can basically reframe that information with fairly high accuracy so for example can generate questions for us like for which team did he play here's the answer how many cups did he win Etc and now what we have to do is we have some question and answers and now we want to interrogate the model so roughly speaking what we'll do is we'll take our questions and we'll go to our model which would be uh say llama uh in meta
+                - generic [ref=e2821] [cursor=pointer]: 
+                - generic [ref=e2822]:
+                  - generic [ref=e2824] [cursor=pointer]: 
+                  - button [ref=e2827] [cursor=pointer]
+            - generic [ref=e2832]:
+              - generic [ref=e2834] [cursor=pointer]: 01:28:59
+              - generic [ref=e2835]:
+                - generic [ref=e2836]: but let's just interrogate mol 7B here as an example that's another model so does this model know about this answer let's take a look uh so he played for Buffalo Sabers right so the model knows and the the way that you can programmatically decide is basically we're going to take this answer from the model and we're going to compare it to the correct answer and again the model model are good enough to do this automatically so there's no humans involved here we can take uh
+                - generic [ref=e2837] [cursor=pointer]: 
+                - generic [ref=e2838]:
+                  - generic [ref=e2840] [cursor=pointer]: 
+                  - button [ref=e2843] [cursor=pointer]
+            - generic [ref=e2848]:
+              - generic [ref=e2850] [cursor=pointer]: 01:29:29
+              - generic [ref=e2851]:
+                - generic [ref=e2852]: basically the answer from the model and we can use another llm judge to check if that is correct according to this answer and if it is correct that means that the model probably knows so what we're going to do is we're going to do this maybe a few times so okay it knows it's Buffalo Savers let's drag in um Buffalo Sabers let's try one more time Buffalo Sabers so we asked three times about this factual question and the model seems to know so everything is great now let's try the second question
+                - generic [ref=e2853] [cursor=pointer]: 
+                - generic [ref=e2854]:
+                  - generic [ref=e2856] [cursor=pointer]: 
+                  - button [ref=e2859] [cursor=pointer]
+            - generic [ref=e2864]:
+              - generic [ref=e2866] [cursor=pointer]: 01:30:01
+              - generic [ref=e2867]:
+                - generic [ref=e2868]: how many Stanley Cups did he win and again let's interrogate the model about that and the correct answer is two so um here the model claims that he won um four times which is not correct right it doesn't match two so the model doesn't know it's making stuff up let's try again um so here the model again it's kind of like making stuff up right let's Dragon here it says did he did not even did not win during his career so obviously the model doesn't know and the way we can programmatically tell again
+                - generic [ref=e2869] [cursor=pointer]: 
+                - generic [ref=e2870]:
+                  - generic [ref=e2872] [cursor=pointer]: 
+                  - button [ref=e2875] [cursor=pointer]
+            - generic [ref=e2880]:
+              - generic [ref=e2882] [cursor=pointer]: 01:30:43
+              - generic [ref=e2883]:
+                - generic [ref=e2884]: is we interrogate the model three times and we compare its answers maybe three times five times whatever it is to the correct answer and if the model doesn't know then we know that the model doesn't know this question and then what we do is we take this question we create a new conversation in the training set so we're going to add a new conversation training set and when the question is how many Stanley Cups did he win the answer is I'm sorry I don't know or I don't remember and
+                - generic [ref=e2885] [cursor=pointer]: 
+                - generic [ref=e2886]:
+                  - generic [ref=e2888] [cursor=pointer]: 
+                  - button [ref=e2891] [cursor=pointer]
+            - generic [ref=e2896]:
+              - generic [ref=e2898] [cursor=pointer]: 01:31:11
+              - generic [ref=e2899]:
+                - generic [ref=e2900]: that's the correct answer for this question because we interrogated the model and we saw that that's the case if you do this for many different types of uh questions for many different types of documents you are giving the model an opportunity to in its training set refuse to say based on its knowledge and if you just have a few examples of that in your training set the model will know um and and has the opportunity to learn the association of this knowledge-based refusal to this internal neuron
+                - generic [ref=e2901] [cursor=pointer]: 
+                - generic [ref=e2902]:
+                  - generic [ref=e2904] [cursor=pointer]: 
+                  - button [ref=e2907] [cursor=pointer]
+            - generic [ref=e2912]:
+              - generic [ref=e2914] [cursor=pointer]: 01:31:41
+              - generic [ref=e2915]:
+                - generic [ref=e2916]: somewhere in its Network that we presume exists and empirically this turns out to be probably the case and it can learn that Association that hey when this neuron of uncertainty is high then I actually don't know and I'm allowed to say that I'm sorry but I don't think I remember this Etc and if you have these uh examples in your training set then this is a large mitigation for hallucination and that's roughly speaking why chpt is able to do stuff like this as well so these are kinds of
+                - generic [ref=e2917] [cursor=pointer]: 
+                - generic [ref=e2918]:
+                  - generic [ref=e2920] [cursor=pointer]: 
+                  - button [ref=e2923] [cursor=pointer]
+            - generic [ref=e2928]:
+              - generic [ref=e2930] [cursor=pointer]: 01:32:11
+              - generic [ref=e2931]:
+                - generic [ref=e2932]: uh mitigations that people have implemented and that have improved the factuality issue over time okay so I've described mitigation number one for basically mitigating the hallucinations issue now we can actually do much better than that uh it's instead of just saying that we don't know uh we can introduce an additional mitigation number two to give the llm an opportunity to be factual and actually answer the question now what do you and I do if I was to ask you a factual question and you don't
+                - generic [ref=e2933] [cursor=pointer]: 
+                - generic [ref=e2934]:
+                  - generic [ref=e2936] [cursor=pointer]: 
+                  - button [ref=e2939] [cursor=pointer]
+            - generic [ref=e2944]:
+              - generic [ref=e2946] [cursor=pointer]: 01:32:41
+              - generic [ref=e2947]:
+                - generic [ref=e2948]: know uh what would you do um in order to answer the question well you could uh go off and do some search and uh use the internet and you could figure out the answer and then tell me what that answer is and we can do the exact exact same thing with these models so think of the knowledge inside the neural network inside its billions of parameters think of that as kind of a vague recollection of the things that the model has seen during its training during the pre-training stage a long time ago so
+                - generic [ref=e2949] [cursor=pointer]: 
+                - generic [ref=e2950]:
+                  - generic [ref=e2952] [cursor=pointer]: 
+                  - button [ref=e2955] [cursor=pointer]
+            - generic [ref=e2960]:
+              - generic [ref=e2962] [cursor=pointer]: 01:33:10
+              - generic [ref=e2963]:
+                - generic [ref=e2964]: think of that knowledge in the parameters as something you read a month ago and if you keep reading something then you will remember it and the model remembers that but if it's something rare then you probably don't have a really good recollection of that information but what you and I do is we just go and look it up now when you go and look it up what you're doing basically is like you're refreshing your working memory with information and then you're able to sort of like retrieve it
+                - generic [ref=e2965] [cursor=pointer]: 
+                - generic [ref=e2966]:
+                  - generic [ref=e2968] [cursor=pointer]: 
+                  - button [ref=e2971] [cursor=pointer]
+            - generic [ref=e2976]:
+              - generic [ref=e2978] [cursor=pointer]: 01:33:32
+              - generic [ref=e2979]:
+                - generic [ref=e2980]: talk about it or Etc so we need some equivalent of allowing the model to refresh its memory or its recollection and we can do that by introducing tools uh for the models so the way we are going to approach this is that instead of just saying hey I'm sorry I don't know we can attempt to use tools so we can create uh a mechanism by which the language model can emit special tokens and these are tokens that we're going to introduce new tokens so for example here I've introduced two tokens and I've introduced a format or a
+                - generic [ref=e2981] [cursor=pointer]: 
+                - generic [ref=e2982]:
+                  - generic [ref=e2984] [cursor=pointer]: 
+                  - button [ref=e2987] [cursor=pointer]
+            - generic [ref=e2992]:
+              - generic [ref=e2994] [cursor=pointer]: 01:34:05
+              - generic [ref=e2995]:
+                - generic [ref=e2996]: protocol for how the model is allowed to use these tokens so for example instead of answering the question when the model does not instead of just saying I don't know sorry the model has the option now to emitting the special token search start and this is the query that will go to like bing.com in the case of openai or say Google search or something like that so it will emit the query and then it will emit search end and then here what will happen is that the program that is sampling from the model that is
+                - generic [ref=e2997] [cursor=pointer]: 
+                - generic [ref=e2998]:
+                  - generic [ref=e3000] [cursor=pointer]: 
+                  - button [ref=e3003] [cursor=pointer]
+            - generic [ref=e3008]:
+              - generic [ref=e3010] [cursor=pointer]: 01:34:35
+              - generic [ref=e3011]:
+                - generic [ref=e3012]: running the inference when it sees the special token search end instead of sampling the next token uh in the sequence it will actually pause generating from the model it will go off it will open a session with bing.com and it will paste the search query into Bing and it will then um get all the text that is retrieved and it will basically take that text it will maybe represent it again with some other special tokens or something like that and it will take that text and it will copy paste it here
+                - generic [ref=e3013] [cursor=pointer]: 
+                - generic [ref=e3014]:
+                  - generic [ref=e3016] [cursor=pointer]: 
+                  - button [ref=e3019] [cursor=pointer]
+            - generic [ref=e3024]:
+              - generic [ref=e3026] [cursor=pointer]: 01:35:05
+              - generic [ref=e3027]:
+                - generic [ref=e3028]: into what I Tred to like show with the brackets so all that text kind of comes here and when the text comes here it enters the context window so the model so that text from the web search is now inside the context window that will feed into the neural network and you should think of the context window as kind of like the working memory of the model that data that is in the context window is directly accessible by the model it directly feeds into the neural network so it's not anymore a vague recollection
+                - generic [ref=e3029] [cursor=pointer]: 
+                - generic [ref=e3030]:
+                  - generic [ref=e3032] [cursor=pointer]: 
+                  - button [ref=e3035] [cursor=pointer]
+            - generic [ref=e3040]:
+              - generic [ref=e3042] [cursor=pointer]: 01:35:34
+              - generic [ref=e3043]:
+                - generic [ref=e3044]: it's data that it it has in the context window and is directly available to that model so now when it's sampling the new uh tokens here afterwards it can reference very easily the data that has been copy pasted in there so that's roughly how these um how these tools use uh tools uh function and so web search is just one of the tools we're going to look at some of the other tools in a bit uh but basically you introduce new tokens you introduce some schema by which the model can utilize these tokens and can call these
+                - generic [ref=e3045] [cursor=pointer]: 
+                - generic [ref=e3046]:
+                  - generic [ref=e3048] [cursor=pointer]: 
+                  - button [ref=e3051] [cursor=pointer]
+            - generic [ref=e3056]:
+              - generic [ref=e3058] [cursor=pointer]: 01:36:05
+              - generic [ref=e3059]:
+                - generic [ref=e3060]: special functions like web search functions and how do you teach the model how to correctly use these tools like say web search search start search end Etc well again you do that through training sets so we need now to have a bunch of data and a bunch of conversations that show the model by example how to use web search so what are the what are the settings where you are using the search um and what does that look like and here's by example how you start a search and the search Etc and uh if you have a few thousand maybe
+                - generic [ref=e3061] [cursor=pointer]: 
+                - generic [ref=e3062]:
+                  - generic [ref=e3064] [cursor=pointer]: 
+                  - button [ref=e3067] [cursor=pointer]
+            - generic [ref=e3072]:
+              - generic [ref=e3074] [cursor=pointer]: 01:36:35
+              - generic [ref=e3075]:
+                - generic [ref=e3076]: examples of that in your training set the model will actually do a pretty good job of understanding uh how this tool works and it will know how to sort of structure its queries and of course because of the pre-training data set and its understanding of the world it actually kind of understands what a web search is and so it actually kind of has a pretty good native understanding um of what kind of stuff is a good search query um and so it all kind of just like works you just need a little bit of a few examples to show it how to
+                - generic [ref=e3077] [cursor=pointer]: 
+                - generic [ref=e3078]:
+                  - generic [ref=e3080] [cursor=pointer]: 
+                  - button [ref=e3083] [cursor=pointer]
+            - generic [ref=e3088]:
+              - generic [ref=e3090] [cursor=pointer]: 01:37:03
+              - generic [ref=e3091]:
+                - generic [ref=e3092]: use this new tool and then it can lean on it to retrieve information and uh put it in the context window and that's equivalent to you and I looking something up because once it's in the context it's in the working memory and it's very easy to manipulate and access so that's what we saw a few minutes ago when I was searching on chat GPT for who is Orson kovats the chat GPT language model decided Ed that this is some kind of a rare um individual or something like that and instead of giving me an
+                - generic [ref=e3093] [cursor=pointer]: 
+                - generic [ref=e3094]:
+                  - generic [ref=e3096] [cursor=pointer]: 
+                  - button [ref=e3099] [cursor=pointer]
+            - generic [ref=e3104]:
+              - generic [ref=e3106] [cursor=pointer]: 01:37:30
+              - generic [ref=e3107]:
+                - generic [ref=e3108]: answer from its memory it decided that it will sample a special token that is going to do web search and we saw briefly something flash it was like using the web tool or something like that so it briefly said that and then we waited for like two seconds and then it generated this and you see how it's creating references here and so it's citing sources so what happened here is it went off it did a web web search it found these sources and these URLs and the text of these web pages was all
+                - generic [ref=e3109] [cursor=pointer]: 
+                - generic [ref=e3110]:
+                  - generic [ref=e3112] [cursor=pointer]: 
+                  - button [ref=e3115] [cursor=pointer]
+            - generic [ref=e3120]:
+              - generic [ref=e3122] [cursor=pointer]: 01:37:59
+              - generic [ref=e3123]:
+                - generic [ref=e3124]: stuffed in between here and it's not showing here but it's it's basically stuffed as text in between here and now it sees that text and now it kind of references it and says that okay it could be these people citation could be those people citation Etc so that's what happened here and that's what and that's why when I said who is Orson kovats I could also say don't use any tools and then that's enough to um basically convince chat PT to not use tools and just use its memory and its
+                - generic [ref=e3125] [cursor=pointer]: 
+                - generic [ref=e3126]:
+                  - generic [ref=e3128] [cursor=pointer]: 
+                  - button [ref=e3131] [cursor=pointer]
+            - generic [ref=e3136]:
+              - generic [ref=e3138] [cursor=pointer]: 01:38:28
+              - generic [ref=e3139]:
+                - generic [ref=e3140]: recollection I also went off and I um tried to ask this question of Chachi PT so how many standing cups did uh Dominic Hasek win and Chachi P actually decided that it knows the answer and it has the confidence to say that uh he want twice and so it kind of just relied on its memory because presumably it has um it has enough of a kind of confidence in its weights in it parameters and activations that this is uh retrievable just for memory um but you can also conversely use web search to make sure
+                - generic [ref=e3141] [cursor=pointer]: 
+                - generic [ref=e3142]:
+                  - generic [ref=e3144] [cursor=pointer]: 
+                  - button [ref=e3147] [cursor=pointer]
+            - generic [ref=e3152]:
+              - generic [ref=e3154] [cursor=pointer]: 01:39:04
+              - generic [ref=e3155]:
+                - generic [ref=e3156]: and then for the same query it actually goes off and it searches and then it finds a bunch of sources it finds all this all of this stuff gets copy pasted in there and then it tells us uh to again and sites and it actually says the Wikipedia article which is the source of this information for us as well so that's tools web search the model determines when to search and then uh that's kind of like how these tools uh work and this is an additional kind of mitigation for uh hallucinations and
+                - generic [ref=e3157] [cursor=pointer]: 
+                - generic [ref=e3158]:
+                  - generic [ref=e3160] [cursor=pointer]: 
+                  - button [ref=e3163] [cursor=pointer]
+            - generic [ref=e3168]:
+              - generic [ref=e3170] [cursor=pointer]: 01:39:35
+              - generic [ref=e3171]:
+                - generic [ref=e3172]: factuality so I want to stress one more time this very important sort of psychology Point knowledge in the parameters of the neural network is a vague recollection the knowledge in the tokens that make up the context window is the working memory and it roughly speaking Works kind of like um it works for us in our brain the stuff we remember is our parameters uh and the stuff that we just experienced like a few seconds or minutes ago and so on you can imagine that being in our context window and this context window is being
+                - generic [ref=e3173] [cursor=pointer]: 
+                - generic [ref=e3174]:
+                  - generic [ref=e3176] [cursor=pointer]: 
+                  - button [ref=e3179] [cursor=pointer]
+            - generic [ref=e3184]:
+              - generic [ref=e3186] [cursor=pointer]: 01:40:06
+              - generic [ref=e3187]:
+                - generic [ref=e3188]: built up as you have a conscious experience around you so this has a bunch of um implications also for your use of LOLs in practice so for example I can go to chat GPT and I can do something like this I can say can you Summarize chapter one of Jane Austin's Pride and Prejudice right and this is a perfectly fine prompt and Chach actually does something relatively reasonable here and but the reason it does that is because Chach has a pretty good recollection of a famous work like Pride and Prejudice it's probably seen a ton
+                - generic [ref=e3189] [cursor=pointer]: 
+                - generic [ref=e3190]:
+                  - generic [ref=e3192] [cursor=pointer]: 
+                  - button [ref=e3195] [cursor=pointer]
+            - generic [ref=e3200]:
+              - generic [ref=e3202] [cursor=pointer]: 01:40:34
+              - generic [ref=e3203]:
+                - generic [ref=e3204]: of stuff about it there's probably forums about this book it's probably read versions of this book um and it's kind of like remembers because even if you've read this or articles about it you'd kind of have a recollection enough to actually say all this but usually when I actually interact with LMS and I want them to recall specific things it always works better if you just give it to them so I think a much better prompt would be something like this can you summarize for me chapter one of genos's
+                - generic [ref=e3205] [cursor=pointer]: 
+                - generic [ref=e3206]:
+                  - generic [ref=e3208] [cursor=pointer]: 
+                  - button [ref=e3211] [cursor=pointer]
+            - generic [ref=e3216]:
+              - generic [ref=e3218] [cursor=pointer]: 01:41:01
+              - generic [ref=e3219]:
+                - generic [ref=e3220]: spr and Prejudice and then I am attaching it below for your reference and then I do something like a delimeter here and I paste it in and I I found that just copy pasting it from some website that I found here um so copy pasting the chapter one here and I do that because when it's in the context window the model has direct access to it and can exactly it doesn't have to recall it it just has access to it and so this summary is can be expected to be a significantly high quality or higher
+                - generic [ref=e3221] [cursor=pointer]: 
+                - generic [ref=e3222]:
+                  - generic [ref=e3224] [cursor=pointer]: 
+                  - button [ref=e3227] [cursor=pointer]
+            - generic [ref=e3232]:
+              - generic [ref=e3234] [cursor=pointer]: 01:41:29
+              - generic [ref=e3235]:
+                - generic [ref=e3236]: quality than this summary uh just because it's directly available to the model and I think you and I would work in the same way if you want to it would be you would produce a much better summary if you had reread this chapter before you had to summarize it and that's basically what's happening here or the equivalent of it the next sort of psychological Quirk I'd like to talk about briefly is that of the knowledge of self so what I see very often on the internet is that people do something
+                - generic [ref=e3237] [cursor=pointer]: 
+                - generic [ref=e3238]:
+                  - generic [ref=e3240] [cursor=pointer]: 
+                  - button [ref=e3243] [cursor=pointer]
+            - generic [ref=e3248]:
+              - generic [ref=e3250] [cursor=pointer]: 01:41:54
+              - generic [ref=e3251]:
+                - generic [ref=e3252]: like this they ask llms something like what model are you and who built you and um basically this uh question is a little bit nonsensical and the reason I say that is that as I try to kind of explain with some of the underhood fundamentals this thing is not a person right it doesn't have a persistent existence in any way it sort of boots up processes tokens and shuts off and it does that for every single person it just kind of builds up a context window of conversation and then everything gets
+                - generic [ref=e3253] [cursor=pointer]: 
+                - generic [ref=e3254]:
+                  - generic [ref=e3256] [cursor=pointer]: 
+                  - button [ref=e3259] [cursor=pointer]
+            - generic [ref=e3264]:
+              - generic [ref=e3266] [cursor=pointer]: 01:42:21
+              - generic [ref=e3267]:
+                - generic [ref=e3268]: deleted and so this this entity is kind of like restarted from scratch every single conversation if that makes sense it has no persistent self it has no sense of self it's a token tumbler and uh it follows the statistical regularities of its training set so it doesn't really make sense to ask it who are you what build you Etc and by default if you do what I described and just by default and from nowhere you're going to get some pretty random answers so for example let's uh pick on Falcon
+                - generic [ref=e3269] [cursor=pointer]: 
+                - generic [ref=e3270]:
+                  - generic [ref=e3272] [cursor=pointer]: 
+                  - button [ref=e3275] [cursor=pointer]
+            - generic [ref=e3280]:
+              - generic [ref=e3282] [cursor=pointer]: 01:42:48
+              - generic [ref=e3283]:
+                - generic [ref=e3284]: which is a fairly old model and let's see what it tells us uh so it's evading the question uh talented engineers and developers here it says I was built by open AI based on the gpt3 model it's totally making stuff up now the fact that it's built by open AI here I think a lot of people would take this as evidence that this model was somehow trained on open AI data or something like that I don't actually think that that's necessarily true the reason for that is that if you don't explicitly program the
+                - generic [ref=e3285] [cursor=pointer]: 
+                - generic [ref=e3286]:
+                  - generic [ref=e3288] [cursor=pointer]: 
+                  - button [ref=e3291] [cursor=pointer]
+            - generic [ref=e3296]:
+              - generic [ref=e3298] [cursor=pointer]: 01:43:18
+              - generic [ref=e3299]:
+                - generic [ref=e3300]: model to answer these kinds of questions then what you're going to get is its statistical best guess at the answer and this model had a um sft data mixture of conversations and during the fine-tuning um the model sort of understands as it's training on this data that it's taking on this personality of this like helpful assistant and it doesn't know how to it doesn't actually it wasn't told exactly what label to apply to self it just kind of is taking on this uh this uh Persona
+                - generic [ref=e3301] [cursor=pointer]: 
+                - generic [ref=e3302]:
+                  - generic [ref=e3304] [cursor=pointer]: 
+                  - button [ref=e3307] [cursor=pointer]
+            - generic [ref=e3312]:
+              - generic [ref=e3314] [cursor=pointer]: 01:43:50
+              - generic [ref=e3315]:
+                - generic [ref=e3316]: of a helpful assistant and remember that the pre-training stage took the documents from the entire internet and Chach and open AI are very prominent in these documents and so I think what's actually likely to be happening here is that this is just its hallucinated label for what it is this is its self-identity is that it's chat GPT by open Ai and it's only saying that because there's a ton of data on the internet of um answers like this that are actually coming from open from chasht and So
+                - generic [ref=e3317] [cursor=pointer]: 
+                - generic [ref=e3318]:
+                  - generic [ref=e3320] [cursor=pointer]: 
+                  - button [ref=e3323] [cursor=pointer]
+            - generic [ref=e3328]:
+              - generic [ref=e3330] [cursor=pointer]: 01:44:20
+              - generic [ref=e3331]:
+                - generic [ref=e3332]: that's its label for what it is now you can override this as a developer if you have a llm model you can actually override it and there are a few ways to do that so for example let me show you there's this MMO model from Allen Ai and um this is one llm it's not a top tier LM or anything like that but I like it because it is fully open source so the paper for Almo and everything else is completely fully open source which is nice um so here we are looking at its sft mixture so this is the data mixture
+                - generic [ref=e3333] [cursor=pointer]: 
+                - generic [ref=e3334]:
+                  - generic [ref=e3336] [cursor=pointer]: 
+                  - button [ref=e3339] [cursor=pointer]
+            - generic [ref=e3344]:
+              - generic [ref=e3346] [cursor=pointer]: 01:44:50
+              - generic [ref=e3347]:
+                - generic [ref=e3348]: of um the fine tuning so this is the conversations data it right and so the way that they are solving it for Theo model is we see that there's a bunch of stuff in the mixture and there's a total of 1 million conversations here but here we have alot to hardcoded if we go there we see that this is 240 conversations and look at these 240 conversations they're hardcoded tell me about yourself says user and then the assistant says I'm and open language model developed by AI to Allen Institute
+                - generic [ref=e3349] [cursor=pointer]: 
+                - generic [ref=e3350]:
+                  - generic [ref=e3352] [cursor=pointer]: 
+                  - button [ref=e3355] [cursor=pointer]
+            - generic [ref=e3360]:
+              - generic [ref=e3362] [cursor=pointer]: 01:45:20
+              - generic [ref=e3363]:
+                - generic [ref=e3364]: of artificial intelligence Etc I'm here to help blah blah blah what is your name uh Theo project so these are all kinds of like cooked up hardcoded questions abouto 2 and the correct answers to give in these cases if you take 240 questions like this or conversations put them into your training set and fine tune with it then the model will actually be expected to parot this stuff later if you don't give it this then it's probably a Chach by open Ai and um there's one more way to sometimes do this is
+                - generic [ref=e3365] [cursor=pointer]: 
+                - generic [ref=e3366]:
+                  - generic [ref=e3368] [cursor=pointer]: 
+                  - button [ref=e3371] [cursor=pointer]
+            - generic [ref=e3376]:
+              - generic [ref=e3378] [cursor=pointer]: 01:45:51
+              - generic [ref=e3379]:
+                - generic [ref=e3380]: that basically um in these conversations and you have terms between human and assistant sometimes there's a special message called system message at the very beginning of the conversation so it's not just between human and assistant there's a system and in the system message you can actually hardcode and remind the model that hey you are a model developed by open Ai and your name is chashi pt40 and you were trained on this date and your knowledge cut off is this and basically it kind of like
+                - generic [ref=e3381] [cursor=pointer]: 
+                - generic [ref=e3382]:
+                  - generic [ref=e3384] [cursor=pointer]: 
+                  - button [ref=e3387] [cursor=pointer]
+            - generic [ref=e3392]:
+              - generic [ref=e3394] [cursor=pointer]: 01:46:20
+              - generic [ref=e3395]:
+                - generic [ref=e3396]: documents the model a little bit and then this is inserted into to your conversations so when you go on chpt you see a blank page but actually the system message is kind of like hidden in there and those tokens are in the context window and so those are the two ways to kind of um program the models to talk about themselves either it's done through uh data like this or it's done through system message and things like that basically invisible tokens that are in the context window and remind the
+                - generic [ref=e3397] [cursor=pointer]: 
+                - generic [ref=e3398]:
+                  - generic [ref=e3400] [cursor=pointer]: 
+                  - button [ref=e3403] [cursor=pointer]
+            - generic [ref=e3408]:
+              - generic [ref=e3410] [cursor=pointer]: 01:46:46
+              - generic [ref=e3411]:
+                - generic [ref=e3412]: model of its identity but it's all just kind of like cooked up and bolted on in some in some way it's not actually like really deeply there in any real sense as it would before a human I want to now continue to the next section which deals with the computational capabilities or like I should say the native computational capabilities of these models in problem solving scenarios and so in particular we have to be very careful with these models when we construct our examples of conversations
+                - generic [ref=e3413] [cursor=pointer]: 
+                - generic [ref=e3414]:
+                  - generic [ref=e3416] [cursor=pointer]: 
+                  - button [ref=e3419] [cursor=pointer]
+            - generic [ref=e3424]:
+              - generic [ref=e3426] [cursor=pointer]: 01:47:11
+              - generic [ref=e3427]:
+                - generic [ref=e3428]: and there's a lot of sharp edges here that are kind of like elucidative is that a word uh they're kind of like interesting to look at when we consider how these models think so um consider the following prompt from a human and supposed that basically that we are building out a conversation to enter into our training set of conversations so we're going to train the model on this we're teaching you how to basically solve simple math problems so the prompt is Emily buys three apples and two
+                - generic [ref=e3429] [cursor=pointer]: 
+                - generic [ref=e3430]:
+                  - generic [ref=e3432] [cursor=pointer]: 
+                  - button [ref=e3435] [cursor=pointer]
+            - generic [ref=e3440]:
+              - generic [ref=e3442] [cursor=pointer]: 01:47:37
+              - generic [ref=e3443]:
+                - generic [ref=e3444]: oranges each orange cost $2 the total cost is 13 what is the cost of apples very simple math question now there are two answers here on the left and on the right they are both correct answers they both say that the answer is three which is correct but one of these two is a significant ific anly better answer for the assistant than the other like if I was Data labeler and I was creating one of these one of these would be uh a really terrible answer for the assistant and the other would be okay and so I'd
+                - generic [ref=e3445] [cursor=pointer]: 
+                - generic [ref=e3446]:
+                  - generic [ref=e3448] [cursor=pointer]: 
+                  - button [ref=e3451] [cursor=pointer]
+            - generic [ref=e3456]:
+              - generic [ref=e3458] [cursor=pointer]: 01:48:06
+              - generic [ref=e3459]:
+                - generic [ref=e3460]: like you to potentially pause the video Even and think through why one of these two is significantly better answer uh than the other and um if you use the wrong one your model will actually be uh really bad at math potentially and it would have uh bad outcomes and this is something that you would be careful with in your life labeling documentations when you are training people uh to create the ideal responses for the assistant okay so the key to this question is to realize and remember that when the models are training and also
+                - generic [ref=e3461] [cursor=pointer]: 
+                - generic [ref=e3462]:
+                  - generic [ref=e3464] [cursor=pointer]: 
+                  - button [ref=e3467] [cursor=pointer]
+            - generic [ref=e3472]:
+              - generic [ref=e3474] [cursor=pointer]: 01:48:34
+              - generic [ref=e3475]:
+                - generic [ref=e3476]: inferencing they are working in onedimensional sequence of tokens from left to right and this is the picture that I often have in my mind I imagine basically the token sequence evolving from left to right and to always produce the next token in a sequence we are feeding all these tokens into the neural network and this neural network then is the probabilities for the next token and sequence right so this picture here is the exact same picture we saw uh before up here and this comes from the web demo
+                - generic [ref=e3477] [cursor=pointer]: 
+                - generic [ref=e3478]:
+                  - generic [ref=e3480] [cursor=pointer]: 
+                  - button [ref=e3483] [cursor=pointer]
+            - generic [ref=e3488]:
+              - generic [ref=e3490] [cursor=pointer]: 01:49:02
+              - generic [ref=e3491]:
+                - generic [ref=e3492]: that I showed you before right so this is the calculation that basically takes the input tokens here on the top and uh performs these operations of all these neurons and uh gives you the answer for the probabilities of what comes next now the important thing to realize is that roughly speaking uh there's basically a finite number of layers of computation that happened here so for example this model here has only one two three layers of what's called detention and uh MLP here um maybe um typical modern
+                - generic [ref=e3493] [cursor=pointer]: 
+                - generic [ref=e3494]:
+                  - generic [ref=e3496] [cursor=pointer]: 
+                  - button [ref=e3499] [cursor=pointer]
+            - generic [ref=e3504]:
+              - generic [ref=e3506] [cursor=pointer]: 01:49:34
+              - generic [ref=e3507]:
+                - generic [ref=e3508]: state-of-the-art Network would have more like say 100 layers or something like that but there's only 100 layers of computation or something like that to go from the previous token sequence to the probabilities for the next token and so there's a finite amount of computation that happens here for every single token and you should think of this as a very small amount of computation and this amount of computation is almost roughly fixed uh for every single token in this sequence um the that's not actually
+                - generic [ref=e3509] [cursor=pointer]: 
+                - generic [ref=e3510]:
+                  - generic [ref=e3512] [cursor=pointer]: 
+                  - button [ref=e3515] [cursor=pointer]
+            - generic [ref=e3520]:
+              - generic [ref=e3522] [cursor=pointer]: 01:50:00
+              - generic [ref=e3523]:
+                - generic [ref=e3524]: fully true because the more tokens you feed in uh the the more expensive uh this forward pass will be of this neural network but not by much so you should think of this uh and I think as a good model to have in mind this is a fixed amount of compute that's going to happen in this box for every single one of these tokens and this amount of compute Cann possibly be too big because there's not that many layers that are sort of going from the top to bottom here there's not that that much
+                - generic [ref=e3525] [cursor=pointer]: 
+                - generic [ref=e3526]:
+                  - generic [ref=e3528] [cursor=pointer]: 
+                  - button [ref=e3531] [cursor=pointer]
+            - generic [ref=e3536]:
+              - generic [ref=e3538] [cursor=pointer]: 01:50:24
+              - generic [ref=e3539]:
+                - generic [ref=e3540]: computationally that will happen here and so you can't imagine the model to to basically do arbitrary computation in a single forward pass to get a single token and so what that means is that we actually have to distribute our reasoning and our computation across many tokens because every single token is only spending a finite amount of computation on it and so we kind of want to distribute the computation across many tokens and we can't have too much computation or expect too much computation out of of the model in any
+                - generic [ref=e3541] [cursor=pointer]: 
+                - generic [ref=e3542]:
+                  - generic [ref=e3544] [cursor=pointer]: 
+                  - button [ref=e3547] [cursor=pointer]
+            - generic [ref=e3552]:
+              - generic [ref=e3554] [cursor=pointer]: 01:50:54
+              - generic [ref=e3555]:
+                - generic [ref=e3556]: single individual token because there's only so much computation that happens per token okay roughly fixed amount of computation here so that's why this answer here is significantly worse and the reason for that is Imagine going from left to right here um and I copy pasted it right here the answer is three Etc imagine the model having to go from left to right emitting these tokens one at a time it has to say or we're expecting to say the answer is space dollar sign and then right here we're expecting it to
+                - generic [ref=e3557] [cursor=pointer]: 
+                - generic [ref=e3558]:
+                  - generic [ref=e3560] [cursor=pointer]: 
+                  - button [ref=e3563] [cursor=pointer]
+            - generic [ref=e3568]:
+              - generic [ref=e3570] [cursor=pointer]: 01:51:29
+              - generic [ref=e3571]:
+                - generic [ref=e3572]: basically cram all of the computation of this problem into this single token it has to emit the correct answer three and then once we've emitted the answer three we're expecting it to say all these tokens but at this point we've already prod produced the answer and it's already in the context window for all these tokens that follow so anything here is just um kind of post Hawk justification of why this is the answer um because the answer is already created it's already in the token window so it's
+                - generic [ref=e3573] [cursor=pointer]: 
+                - generic [ref=e3574]:
+                  - generic [ref=e3576] [cursor=pointer]: 
+                  - button [ref=e3579] [cursor=pointer]
+            - generic [ref=e3584]:
+              - generic [ref=e3586] [cursor=pointer]: 01:51:56
+              - generic [ref=e3587]:
+                - generic [ref=e3588]: it's not actually being calculated here um and so if you are answering the question directly and immediately you are training the model to to try to basically guess the answer in a single token and that is just not going to work because of the finite amount of computation that happens per token that's why this answer on the right is significantly better because we are Distributing this computation across the answer we're actually getting the model to sort of slowly come to the answer
+                - generic [ref=e3589] [cursor=pointer]: 
+                - generic [ref=e3590]:
+                  - generic [ref=e3592] [cursor=pointer]: 
+                  - button [ref=e3595] [cursor=pointer]
+            - generic [ref=e3600]:
+              - generic [ref=e3602] [cursor=pointer]: 01:52:23
+              - generic [ref=e3603]:
+                - generic [ref=e3604]: from the left to right we're getting intermediate results we're saying okay the total cost of oranges is four so 30 - 4 is 9 and so we're creating intermediate calculations and each one of these calculations is by itself not that expensive and so we're actually basically kind of guessing a little bit the difficulty that the model is capable of in any single one of these individual tokens and there can never be too much work in any one of these tokens computationally because then the model
+                - generic [ref=e3605] [cursor=pointer]: 
+                - generic [ref=e3606]:
+                  - generic [ref=e3608] [cursor=pointer]: 
+                  - button [ref=e3611] [cursor=pointer]
+            - generic [ref=e3616]:
+              - generic [ref=e3618] [cursor=pointer]: 01:52:51
+              - generic [ref=e3619]:
+                - generic [ref=e3620]: won't be able to do that later at test time and so we're teaching the model here to spread out its reasoning and to spread out its computation over the tokens and in this way it only has very simple problems in each token and they can add up and then by the time it's near the end it has all the previous results in its working memory and it's much easier for it to determine that the answer is and here it is three so this is a significantly better label for our computation this would be really bad and
+                - generic [ref=e3621] [cursor=pointer]: 
+                - generic [ref=e3622]:
+                  - generic [ref=e3624] [cursor=pointer]: 
+                  - button [ref=e3627] [cursor=pointer]
+            - generic [ref=e3632]:
+              - generic [ref=e3634] [cursor=pointer]: 01:53:21
+              - generic [ref=e3635]:
+                - generic [ref=e3636]: is teaching the model to try to do all the computation in a single token and it's really bad so uh that's kind of like an interesting thing to keep in mind is in your prompts uh usually don't have to think about it explicitly because uh the people at open AI have labelers and so on that actually worry about this and they make sure that the answers are spread out and so actually open AI will kind of like do the right thing so when I ask this question for chat GPT it's actually going to go very slowly it's
+                - generic [ref=e3637] [cursor=pointer]: 
+                - generic [ref=e3638]:
+                  - generic [ref=e3640] [cursor=pointer]: 
+                  - button [ref=e3643] [cursor=pointer]
+            - generic [ref=e3648]:
+              - generic [ref=e3650] [cursor=pointer]: 01:53:50
+              - generic [ref=e3651]:
+                - generic [ref=e3652]: going to be like okay let's define our variables set up the equation and it's kind of creating all these intermediate results these are not for you these are for the model if the model is not creating these intermediate results for itself it's not going to be able to reach three I also wanted to show you that it's possible to be a bit mean to the model uh we can just ask for things so as an example I said I gave it the exact same uh prompt and I said answer the question in a single token
+                - generic [ref=e3653] [cursor=pointer]: 
+                - generic [ref=e3654]:
+                  - generic [ref=e3656] [cursor=pointer]: 
+                  - button [ref=e3659] [cursor=pointer]
+            - generic [ref=e3664]:
+              - generic [ref=e3666] [cursor=pointer]: 01:54:15
+              - generic [ref=e3667]:
+                - generic [ref=e3668]: just immediately give me the answer nothing else and it turns out that for this simple um prompt here it actually was able to do it in single go so it just created a single I think this is two tokens right uh because the dollar sign is its own token so basically this model didn't give me a single token it gave me two tokens but it still produced the correct answer and it did that in a single forward pass of the network now that's because the numbers here I think are very simple and so I
+                - generic [ref=e3669] [cursor=pointer]: 
+                - generic [ref=e3670]:
+                  - generic [ref=e3672] [cursor=pointer]: 
+                  - button [ref=e3675] [cursor=pointer]
+            - generic [ref=e3680]:
+              - generic [ref=e3682] [cursor=pointer]: 01:54:42
+              - generic [ref=e3683]:
+                - generic [ref=e3684]: made it a bit more difficult to be a bit mean to the model so I said Emily buys 23 apples and 177 oranges and then I just made the numbers a bit bigger and I'm just making it harder for the model I'm asking it to more computation in a single token and so I said the same thing and here it gave me five and five is actually not correct so the model failed to do all of this calculation in a single forward pass of the network it failed to go from the input tokens and then in a single forward pass of the
+                - generic [ref=e3685] [cursor=pointer]: 
+                - generic [ref=e3686]:
+                  - generic [ref=e3688] [cursor=pointer]: 
+                  - button [ref=e3691] [cursor=pointer]
+            - generic [ref=e3696]:
+              - generic [ref=e3698] [cursor=pointer]: 01:55:09
+              - generic [ref=e3699]:
+                - generic [ref=e3700]: network single go through the network it couldn't produce the result and then I said okay now don't worry about the the token limit and just solve the problem as usual and then it goes all the intermediate results it simplifies and every one of these intermediate results here and intermediate calculations is much easier for the model and um it sort of it's not too much work per token all of the tokens here are correct and it arises the solution which is seven and I just couldn't squeeze all of this work
+                - generic [ref=e3701] [cursor=pointer]: 
+                - generic [ref=e3702]:
+                  - generic [ref=e3704] [cursor=pointer]: 
+                  - button [ref=e3707] [cursor=pointer]
+            - generic [ref=e3712]:
+              - generic [ref=e3714] [cursor=pointer]: 01:55:38
+              - generic [ref=e3715]:
+                - generic [ref=e3716]: it couldn't squeeze that into a single forward passive Network so I think that's kind of just a cute example and something to kind of like think about and I think it's kind of again just elucidative in terms of how these uh models work the last thing that I would say on this topic is that if I was in practi is trying to actually solve this in my day-to-day life I might actually not uh trust that the model that all the intermediate calculations correctly here so actually probably what I do is
+                - generic [ref=e3717] [cursor=pointer]: 
+                - generic [ref=e3718]:
+                  - generic [ref=e3720] [cursor=pointer]: 
+                  - button [ref=e3723] [cursor=pointer]
+            - generic [ref=e3728]:
+              - generic [ref=e3730] [cursor=pointer]: 01:56:01
+              - generic [ref=e3731]:
+                - generic [ref=e3732]: something like this I would come here and I would say use code and uh that's because code is one of the possible tools that chachy PD can use and instead of it having to do mental arithmetic like this mental arithmetic here I don't fully trust it and especially if the numbers get really big there's no guarantee that the model will do this correctly any one of these intermediates steps might in principle fail we're using neural networks to do mental arithmetic uh kind of like you doing
+                - generic [ref=e3733] [cursor=pointer]: 
+                - generic [ref=e3734]:
+                  - generic [ref=e3736] [cursor=pointer]: 
+                  - button [ref=e3739] [cursor=pointer]
+            - generic [ref=e3744]:
+              - generic [ref=e3746] [cursor=pointer]: 01:56:28
+              - generic [ref=e3747]:
+                - generic [ref=e3748]: mental arithmetic in your brain it might just like uh screw up some of the intermediate results it's actually kind of amazing that it can even do this kind of mental arithmetic I don't think I could do this in my head but basically the model is kind of like doing it in its head and I don't trust that so I wanted to use tools so you can say stuff like use code and uh I'm not sure what happened there use code and so um like I mentioned there's a special tool and the uh the model can
+                - generic [ref=e3749] [cursor=pointer]: 
+                - generic [ref=e3750]:
+                  - generic [ref=e3752] [cursor=pointer]: 
+                  - button [ref=e3755] [cursor=pointer]
+            - generic [ref=e3760]:
+              - generic [ref=e3762] [cursor=pointer]: 01:56:56
+              - generic [ref=e3763]:
+                - generic [ref=e3764]: write code and I can inspect that this code is correct and then uh it's not relying on its mental arithmetic it is using the python interpreter which is a very simple programming language to basically uh write out the code that calculates the result and I would personally trust this a lot more because this came out of a Python program which I think has a lot more correctness guarantees than the mental arithmetic of a language model uh so just um another kind of uh potential hint that if you
+                - generic [ref=e3765] [cursor=pointer]: 
+                - generic [ref=e3766]:
+                  - generic [ref=e3768] [cursor=pointer]: 
+                  - button [ref=e3771] [cursor=pointer]
+            - generic [ref=e3776]:
+              - generic [ref=e3778] [cursor=pointer]: 01:57:23
+              - generic [ref=e3779]:
+                - generic [ref=e3780]: have these kinds of problems uh you may want to basically just uh ask the model to use the code interpreter and just like we saw with the web search the model has special uh kind of tokens for calling uh like it will not actually generate these tokens from the language model it will write the program and then it actually sends that program to a different sort of part of the computer that actually just runs that program and brings back the result and then the model gets access to that result and can
+                - generic [ref=e3781] [cursor=pointer]: 
+                - generic [ref=e3782]:
+                  - generic [ref=e3784] [cursor=pointer]: 
+                  - button [ref=e3787] [cursor=pointer]
+            - generic [ref=e3792]:
+              - generic [ref=e3794] [cursor=pointer]: 01:57:50
+              - generic [ref=e3795]:
+                - generic [ref=e3796]: tell you that okay the cost of each apple is seven um so that's another kind of tool and I would use this in practice for yourself and it's um yeah it's just uh less error prone I would say so that's why I called this section models need tokens to think distribute your competition across many tokens ask models to create intermediate results or whenever you can lean on tools and Tool use instead of allowing the models to do all of the stuff in their memory so if they try to do it all
+                - generic [ref=e3797] [cursor=pointer]: 
+                - generic [ref=e3798]:
+                  - generic [ref=e3800] [cursor=pointer]: 
+                  - button [ref=e3803] [cursor=pointer]
+            - generic [ref=e3808]:
+              - generic [ref=e3810] [cursor=pointer]: 01:58:19
+              - generic [ref=e3811]:
+                - generic [ref=e3812]: in their memory I don't fully trust it and prefer to use tools whenever possible I want to show you one more example of where this actually comes up and that's in counting so models actually are not very good at counting for the exact same reason you're asking for way too much in a single individual token so let me show you a simple example of that um how many dots are below and then I just put in a bunch of dots and Chach says there are and then it just tries to solve the problem in a
+                - generic [ref=e3813] [cursor=pointer]: 
+                - generic [ref=e3814]:
+                  - generic [ref=e3816] [cursor=pointer]: 
+                  - button [ref=e3819] [cursor=pointer]
+            - generic [ref=e3824]:
+              - generic [ref=e3826] [cursor=pointer]: 01:58:46
+              - generic [ref=e3827]:
+                - generic [ref=e3828]: single token so in a single token it has to count the number of dots in its context window um and it has to do that in the single forward pass of a network and a single forward pass of a network as we talked about there's not that much computation that can happen there just think of that as being like very little competation that happens there so if I just look at what the model sees let's go to the LM go to tokenizer it sees uh this how many dots are below and then it turns out that these dots here this
+                - generic [ref=e3829] [cursor=pointer]: 
+                - generic [ref=e3830]:
+                  - generic [ref=e3832] [cursor=pointer]: 
+                  - button [ref=e3835] [cursor=pointer]
+            - generic [ref=e3840]:
+              - generic [ref=e3842] [cursor=pointer]: 01:59:18
+              - generic [ref=e3843]:
+                - generic [ref=e3844]: group of I think 20 dots is a single token and then this group of whatever it is is another token and then for some reason they break up as this so I don't actually this has to do with the details of the tokenizer but it turns out that these um the model basically sees the token ID this this this and so on and then from these token IDs it's expected to count the number and spoiler alert is not 161 it's actually I believe 177 so here's what we can do instead uh we can say use code and you might expect
+                - generic [ref=e3845] [cursor=pointer]: 
+                - generic [ref=e3846]:
+                  - generic [ref=e3848] [cursor=pointer]: 
+                  - button [ref=e3851] [cursor=pointer]
+            - generic [ref=e3856]:
+              - generic [ref=e3858] [cursor=pointer]: 01:59:52
+              - generic [ref=e3859]:
+                - generic [ref=e3860]: that like why should this work and it's actually kind of subtle and kind of interesting so when I say use code I actually expect this to work let's see okay 177 is correct so what happens here is I've actually it doesn't look like it but I've broken down the problem into a problems that are easier for the model I know that the model can't count it can't do mental counting but I know that the model is actually pretty good at doing copy pasting so what I'm doing here is
+                - generic [ref=e3861] [cursor=pointer]: 
+                - generic [ref=e3862]:
+                  - generic [ref=e3864] [cursor=pointer]: 
+                  - button [ref=e3867] [cursor=pointer]
+            - generic [ref=e3872]:
+              - generic [ref=e3874] [cursor=pointer]: 02:00:18
+              - generic [ref=e3875]:
+                - generic [ref=e3876]: when I say use code it creates a string in Python for this and the task of basically copy pasting my input here to here is very simple because for the model um it sees this string of uh it sees it as just these four tokens or whatever it is so it's very simple for the model to copy paste those token IDs and um kind of unpack them into Dots here and so it creates this string and then it calls python routine. count and then it comes up with the correct answer so the python interpreter is doing the
+                - generic [ref=e3877] [cursor=pointer]: 
+                - generic [ref=e3878]:
+                  - generic [ref=e3880] [cursor=pointer]: 
+                  - button [ref=e3883] [cursor=pointer]
+            - generic [ref=e3888]:
+              - generic [ref=e3890] [cursor=pointer]: 02:00:54
+              - generic [ref=e3891]:
+                - generic [ref=e3892]: counting it's not the models mental arithmetic doing the counting so it's again a simple example of um models need tokens to think don't rely on their mental arithmetic and um that's why also the models are not very good at counting if you need them to do counting tasks always ask them to lean on the tool now the models also have many other little cognitive deficits here and there and these are kind of like sharp edges of the technology to be kind of aware of over time so as an example the models
+                - generic [ref=e3893] [cursor=pointer]: 
+                - generic [ref=e3894]:
+                  - generic [ref=e3896] [cursor=pointer]: 
+                  - button [ref=e3899] [cursor=pointer]
+            - generic [ref=e3904]:
+              - generic [ref=e3906] [cursor=pointer]: 02:01:21
+              - generic [ref=e3907]:
+                - generic [ref=e3908]: are not very good with all kinds of spelling related tasks they're not very good at it and I told you that we would loop back around to tokenization and the reason to do for this is that the models they don't see the characters they see tokens and they their entire world is about tokens which are these little text chunks and so they don't see characters like our eyes do and so very simple character level tasks often fail so for example uh I'm giving it a string ubiquitous and I'm asking it to print
+                - generic [ref=e3909] [cursor=pointer]: 
+                - generic [ref=e3910]:
+                  - generic [ref=e3912] [cursor=pointer]: 
+                  - button [ref=e3915] [cursor=pointer]
+            - generic [ref=e3920]:
+              - generic [ref=e3922] [cursor=pointer]: 02:01:50
+              - generic [ref=e3923]:
+                - generic [ref=e3924]: only every third character starting with the first one so we start with U and then we should go every third so every so 1 2 3 Q should be next and then Etc so this I see is not correct and again my hypothesis is that this is again Dental arithmetic here is failing number one a little bit but number two I think the the more important issue here is that if you go to Tik tokenizer and you look at ubiquitous we see that it is three tokens right so you and I see ubiquitous and we can easily access the individual letters because we
+                - generic [ref=e3925] [cursor=pointer]: 
+                - generic [ref=e3926]:
+                  - generic [ref=e3928] [cursor=pointer]: 
+                  - button [ref=e3931] [cursor=pointer]
+            - generic [ref=e3936]:
+              - generic [ref=e3938] [cursor=pointer]: 02:02:24
+              - generic [ref=e3939]:
+                - generic [ref=e3940]: kind of see them and when we have it in the working memory of our visual sort of field we can really easily index into every third letter and I can do that task but the models don't have access to the individual letters they see this as these three tokens and uh remember these models are trained from scratch on the internet and all these token uh basically the model has to discover how many of all these different letters are packed into all these different tokens and the reason we even use tokens is
+                - generic [ref=e3941] [cursor=pointer]: 
+                - generic [ref=e3942]:
+                  - generic [ref=e3944] [cursor=pointer]: 
+                  - button [ref=e3947] [cursor=pointer]
+            - generic [ref=e3952]:
+              - generic [ref=e3954] [cursor=pointer]: 02:02:49
+              - generic [ref=e3955]:
+                - generic [ref=e3956]: mostly for efficiency uh but I think a lot of people areed interested to delete tokens entirely like we should really have character level or bite level models it's just that that would create very long sequences and people don't know how to deal with that right now so while we have the token World any kind of spelling tasks are not actually expected to work super well so because I know that spelling is not a strong suit because of tokenization I can again Ask it to lean On Tools so I can just say
+                - generic [ref=e3957] [cursor=pointer]: 
+                - generic [ref=e3958]:
+                  - generic [ref=e3960] [cursor=pointer]: 
+                  - button [ref=e3963] [cursor=pointer]
+            - generic [ref=e3968]:
+              - generic [ref=e3970] [cursor=pointer]: 02:03:14
+              - generic [ref=e3971]:
+                - generic [ref=e3972]: use code and I would again expect this to work because the task of copy pasting ubiquitous into the python interpreter is much easier and then we're leaning on python interpreter to manipulate the characters of this string so when I say use code ubiquitous yes it indexes into every third character and the actual truth is u2s uqs uh which looks correct to me so um again an example of spelling related tasks not working very well a very famous example of that recently is how many R are there in strawberry and this
+                - generic [ref=e3973] [cursor=pointer]: 
+                - generic [ref=e3974]:
+                  - generic [ref=e3976] [cursor=pointer]: 
+                  - button [ref=e3979] [cursor=pointer]
+            - generic [ref=e3984]:
+              - generic [ref=e3986] [cursor=pointer]: 02:03:49
+              - generic [ref=e3987]:
+                - generic [ref=e3988]: went viral many times and basically the models now get it correct they say there are three Rs in Strawberry but for a very long time all the state-of-the-art models would insist that there are only two RS in strawberry and this caused a lot of you know Ruckus because is that a word I think so because um it just kind of like why are the models so brilliant and they can solve math Olympiad questions but they can't like count RS in strawberry and the answer for that again is I've got built up to it kind of
+                - generic [ref=e3989] [cursor=pointer]: 
+                - generic [ref=e3990]:
+                  - generic [ref=e3992] [cursor=pointer]: 
+                  - button [ref=e3995] [cursor=pointer]
+            - generic [ref=e4000]:
+              - generic [ref=e4002] [cursor=pointer]: 02:04:17
+              - generic [ref=e4003]:
+                - generic [ref=e4004]: slowly but number one the models don't see characters they see tokens and number two they are not very good at counting and so here we are combining the difficulty of seeing the characters with the difficulty of counting and that's why the models struggled with this even though I think by now honestly I think open I may have hardcoded the answer here or I'm not sure what they did but um uh but this specific query now works so models are not very good at spelling and there there's a bunch of other
+                - generic [ref=e4005] [cursor=pointer]: 
+                - generic [ref=e4006]:
+                  - generic [ref=e4008] [cursor=pointer]: 
+                  - button [ref=e4011] [cursor=pointer]
+            - generic [ref=e4016]:
+              - generic [ref=e4018] [cursor=pointer]: 02:04:46
+              - generic [ref=e4019]:
+                - generic [ref=e4020]: little sharp edges and I don't want to go into all of them I just want to show you a few examples of things to be aware of and uh when you're using these models in practice I don't actually want to have a comprehensive analysis here of all the ways that the models are kind of like falling short I just want to make the point that there are some Jagged edges here and there and we've discussed a few of them and a few of them make sense but some of them also will just not make as much sense and they're kind
+                - generic [ref=e4021] [cursor=pointer]: 
+                - generic [ref=e4022]:
+                  - generic [ref=e4024] [cursor=pointer]: 
+                  - button [ref=e4027] [cursor=pointer]
+            - generic [ref=e4032]:
+              - generic [ref=e4034] [cursor=pointer]: 02:05:08
+              - generic [ref=e4035]:
+                - generic [ref=e4036]: of like you're left scratching your head even if you understand in- depth how these models work and and good example of that recently is the following uh the models are not very good at very simple questions like this and uh this is shocking to a lot of people because these math uh these problems can solve complex math problems they can answer PhD grade physics chemistry biology questions much better than I can but sometimes they fall short in like super simple problems like this so here we go
+                - generic [ref=e4037] [cursor=pointer]: 
+                - generic [ref=e4038]:
+                  - generic [ref=e4040] [cursor=pointer]: 
+                  - button [ref=e4043] [cursor=pointer]
+            - generic [ref=e4048]:
+              - generic [ref=e4050] [cursor=pointer]: 02:05:35
+              - generic [ref=e4051]:
+                - generic [ref=e4052]: 9.11 is bigger than 9.9 and it justifies it in some way but obviously and then at the end okay it actually it flips its decision later so um I don't believe that this is very reproducible sometimes it flips around its answer sometimes gets it right sometimes get it get it wrong uh let's try again okay even though it might look larger okay so here it doesn't even correct itself in the end if you ask many times sometimes it gets it right too but how is it that the model can do so great at Olympiad grade problems but
+                - generic [ref=e4053] [cursor=pointer]: 
+                - generic [ref=e4054]:
+                  - generic [ref=e4056] [cursor=pointer]: 
+                  - button [ref=e4059] [cursor=pointer]
+            - generic [ref=e4064]:
+              - generic [ref=e4066] [cursor=pointer]: 02:06:10
+              - generic [ref=e4067]:
+                - generic [ref=e4068]: then fail on very simple problems like this and uh I think this one is as I mentioned a little bit of a head scratcher it turns out that a bunch of people studied this in depth and I haven't actually read the paper uh but what I was told by this team was that when you scrutinize the activations inside the neural network when you look at some of the features and what what features turn on or off and what neurons turn on or off uh a bunch of neurons inside the neural network light up that are usually associated with Bible verses
+                - generic [ref=e4069] [cursor=pointer]: 
+                - generic [ref=e4070]:
+                  - generic [ref=e4072] [cursor=pointer]: 
+                  - button [ref=e4075] [cursor=pointer]
+            - generic [ref=e4080]:
+              - generic [ref=e4082] [cursor=pointer]: 02:06:41
+              - generic [ref=e4083]:
+                - generic [ref=e4084]: U and so I think the model is kind of like reminded that these almost look like Bible verse markers and in a bip verse setting 9.11 would come after 99.9 and so basically the model somehow finds it like cognitively very distracting that in Bible verses 9.11 would be greater um even though here it's actually trying to justify it and come up to the answer with a math it still ends up with the wrong answer here so it basically just doesn't fully make sense and it's not fully understood and um
+                - generic [ref=e4085] [cursor=pointer]: 
+                - generic [ref=e4086]:
+                  - generic [ref=e4088] [cursor=pointer]: 
+                  - button [ref=e4091] [cursor=pointer]
+            - generic [ref=e4096]:
+              - generic [ref=e4098] [cursor=pointer]: 02:07:13
+              - generic [ref=e4099]:
+                - generic [ref=e4100]: there's a few Jagged issues like that so that's why treat this as a as what it is which is a St stochastic system that is really magical but that you can't also fully trust and you want to use it as a tool not as something that you kind of like letter rip on a problem and copypaste the results okay so we have now covered two major stages of training of large language models we saw that in the first stage this is called the pre-training stage we are basically training on internet documents and when
+                - generic [ref=e4101] [cursor=pointer]: 
+                - generic [ref=e4102]:
+                  - generic [ref=e4104] [cursor=pointer]: 
+                  - button [ref=e4107] [cursor=pointer]
+            - generic [ref=e4112]:
+              - generic [ref=e4114] [cursor=pointer]: 02:07:41
+              - generic [ref=e4115]:
+                - generic [ref=e4116]: you train a language model on internet documents you get what's called a base model and it's basically an internet document simulator right now we saw that this is an interesting artifact and uh this takes many months to train on thousands of computers and it's kind of a lossy compression of the internet and it's extremely interesting but it's not directly useful because we don't want to sample internet documents we want to ask questions of an AI and have it respond to our questions so for that we need an
+                - generic [ref=e4117] [cursor=pointer]: 
+                - generic [ref=e4118]:
+                  - generic [ref=e4120] [cursor=pointer]: 
+                  - button [ref=e4123] [cursor=pointer]
+            - generic [ref=e4128]:
+              - generic [ref=e4130] [cursor=pointer]: 02:08:07
+              - generic [ref=e4131]:
+                - generic [ref=e4132]: assistant and we saw that we can actually construct an assistant in the process of a post training and specifically in the process of supervised fine-tuning as we call it so in this stage we saw that it's algorithmically identical to pre-training nothing is going to change the only thing that changes is the data set so instead of Internet documents we now want to create and curate a very nice data set of conversations so we want Millions conversations on all kinds of diverse topics between a human and an
+                - generic [ref=e4133] [cursor=pointer]: 
+                - generic [ref=e4134]:
+                  - generic [ref=e4136] [cursor=pointer]: 
+                  - button [ref=e4139] [cursor=pointer]
+            - generic [ref=e4144]:
+              - generic [ref=e4146] [cursor=pointer]: 02:08:42
+              - generic [ref=e4147]:
+                - generic [ref=e4148]: assistant and fundamentally these conversations are created by humans so humans write the prompts and humans write the ideal response responses and they do that based on labeling documentations now in the modern stack it's not actually done fully and manually by humans right they actually now have a lot of help from these tools so we can use language models um to help us create these data sets and that's done extensively but fundamentally it's all still coming from Human curation at
+                - generic [ref=e4149] [cursor=pointer]: 
+                - generic [ref=e4150]:
+                  - generic [ref=e4152] [cursor=pointer]: 
+                  - button [ref=e4155] [cursor=pointer]
+            - generic [ref=e4160]:
+              - generic [ref=e4162] [cursor=pointer]: 02:09:11
+              - generic [ref=e4163]:
+                - generic [ref=e4164]: the end so we create these conversations that now becomes our data set we fine tune on it or continue training on it and we get an assistant and then we kind of shifted gears and started talking about some of the kind of cognitive implications of what this assistant is like and we saw that for example the assistant will hallucinate if you don't take some sort of mitigations towards it so we saw that hallucinations would be common and then we looked at some of the mitigations of those hallucinations and
+                - generic [ref=e4165] [cursor=pointer]: 
+                - generic [ref=e4166]:
+                  - generic [ref=e4168] [cursor=pointer]: 
+                  - button [ref=e4171] [cursor=pointer]
+            - generic [ref=e4176]:
+              - generic [ref=e4178] [cursor=pointer]: 02:09:38
+              - generic [ref=e4179]:
+                - generic [ref=e4180]: then we saw that the models are quite impressive and can do a lot of stuff in their head but we saw that they can also Lean On Tools to become better so for example we can lo lean on a web search in order to hallucinate less and to maybe bring up some more um recent information or something like that or we can lean on tools like code interpreter so the code can so the llm can write some code and actually run it and see the results so these are some of the topics we looked at so far um now what I'd like
+                - generic [ref=e4181] [cursor=pointer]: 
+                - generic [ref=e4182]:
+                  - generic [ref=e4184] [cursor=pointer]: 
+                  - button [ref=e4187] [cursor=pointer]
+            - generic [ref=e4192]:
+              - generic [ref=e4194] [cursor=pointer]: 02:10:06
+              - generic [ref=e4195]:
+                - generic [ref=e4196]: to do is I'd like to cover the last and major stage of this Pipeline and that is reinforcement learning so reinforcement learning is still kind of thought to be under the umbrella of posttraining uh but it is the last third major stage and it's a different way of training language models and usually follows as this third step so inside companies like open AI you will start here and these are all separate teams so there's a team doing data for pre-training and a team doing training for pre-training and then
+                - generic [ref=e4197] [cursor=pointer]: 
+                - generic [ref=e4198]:
+                  - generic [ref=e4200] [cursor=pointer]: 
+                  - button [ref=e4203] [cursor=pointer]
+            - generic [ref=e4208]:
+              - generic [ref=e4210] [cursor=pointer]: 02:10:38
+              - generic [ref=e4211]:
+                - generic [ref=e4212]: there's a team doing all the conversation generation in a in a different team that is kind of doing the supervis fine tuning and there will be a team for the reinforcement learning as well so it's kind of like a handoff of these models you get your base model the then you find you need to be an assistant and then you go into reinforcement learning which we'll talk about uh now so that's kind of like the major flow and so let's now focus on reinforcement learning the last major
+                - generic [ref=e4213] [cursor=pointer]: 
+                - generic [ref=e4214]:
+                  - generic [ref=e4216] [cursor=pointer]: 
+                  - button [ref=e4219] [cursor=pointer]
+            - generic [ref=e4224]:
+              - generic [ref=e4226] [cursor=pointer]: 02:11:03
+              - generic [ref=e4227]:
+                - generic [ref=e4228]: stage of training and let me first actually motivate it and why we would want to do reinforcement learning and what it looks like on a high level so I would now like to try to motivate the reinforcement learning stage and what it corresponds to with something that you're probably familiar with and that is basically going to school so just like you went to school to become um really good at something we want to take large language models through school and really what we're doing is um we're um
+                - generic [ref=e4229] [cursor=pointer]: 
+                - generic [ref=e4230]:
+                  - generic [ref=e4232] [cursor=pointer]: 
+                  - button [ref=e4235] [cursor=pointer]
+            - generic [ref=e4240]:
+              - generic [ref=e4242] [cursor=pointer]: 02:11:30
+              - generic [ref=e4243]:
+                - generic [ref=e4244]: we have a few paradigms of ways of uh giving them knowledge or transferring skills so in particular when we're working with textbooks in school you'll see that there are three major kind of uh pieces of information in these textbooks three classes of information the first thing you'll see is you'll see a lot of exposition um and by the way this is a totally random book I pulled from the internet I I think it's some kind of an organic chemistry or something I'm not sure uh but the
+                - generic [ref=e4245] [cursor=pointer]: 
+                - generic [ref=e4246]:
+                  - generic [ref=e4248] [cursor=pointer]: 
+                  - button [ref=e4251] [cursor=pointer]
+            - generic [ref=e4256]:
+              - generic [ref=e4258] [cursor=pointer]: 02:11:55
+              - generic [ref=e4259]:
+                - generic [ref=e4260]: important thing is that you'll see that most of the text most of it is kind of just like the meat of it is exposition it's kind of like background knowledge Etc as you are reading through the words of this Exposition you can think of that roughly as training on that data so um and that's why when you're reading through this stuff this background knowledge and this all this context information it's kind of equivalent to pre-training so it's it's where we build sort of like a knowledge base of this
+                - generic [ref=e4261] [cursor=pointer]: 
+                - generic [ref=e4262]:
+                  - generic [ref=e4264] [cursor=pointer]: 
+                  - button [ref=e4267] [cursor=pointer]
+            - generic [ref=e4272]:
+              - generic [ref=e4274] [cursor=pointer]: 02:12:24
+              - generic [ref=e4275]:
+                - generic [ref=e4276]: data and get a sense of the topic the next major kind of information that you will see is these uh problems and with their worked Solutions so basically a human expert in this case uh the author of this book has given us not just a problem but has also worked through the solution and the solution is basically like equivalent to having like this ideal response for an assistant so it's basically the expert is showing us how to solve the problem in it's uh kind of like um in its full form so as we are
+                - generic [ref=e4277] [cursor=pointer]: 
+                - generic [ref=e4278]:
+                  - generic [ref=e4280] [cursor=pointer]: 
+                  - button [ref=e4283] [cursor=pointer]
+            - generic [ref=e4288]:
+              - generic [ref=e4290] [cursor=pointer]: 02:12:55
+              - generic [ref=e4291]:
+                - generic [ref=e4292]: reading the solution we are basically training on the expert data and then later we can try to imitate the expert um and basically um that's that roughly correspond to having the sft model that's what it would be doing so basically we've already done pre-training and we've already covered this um imitation of experts and how they solve these problems and the third stage of reinforcement learning is basically the practice problems so sometimes you'll see this is just a single practice problem here but of
+                - generic [ref=e4293] [cursor=pointer]: 
+                - generic [ref=e4294]:
+                  - generic [ref=e4296] [cursor=pointer]: 
+                  - button [ref=e4299] [cursor=pointer]
+            - generic [ref=e4304]:
+              - generic [ref=e4306] [cursor=pointer]: 02:13:27
+              - generic [ref=e4307]:
+                - generic [ref=e4308]: course there will be usually many practice problems at the end of each chapter in any textbook and practice problems of course we know are critical for learning because what are they getting you to do they're getting you to practice uh to practice yourself and discover ways of solving these problems yourself and so what you get in a practice problem is you get a problem description but you're not given the solution but you are given the final answer answer usually in the answer key of the textbook and so you know the
+                - generic [ref=e4309] [cursor=pointer]: 
+                - generic [ref=e4310]:
+                  - generic [ref=e4312] [cursor=pointer]: 
+                  - button [ref=e4315] [cursor=pointer]
+            - generic [ref=e4320]:
+              - generic [ref=e4322] [cursor=pointer]: 02:13:55
+              - generic [ref=e4323]:
+                - generic [ref=e4324]: final answer that you're trying to get to and you have the problem statement but you don't have the solution you are trying to practice the solution you're trying out many different things and you're seeing what gets you to the final solution the best and so you're discovering how to solve these problems so and in the process of that you're relying on number one the background information which comes from pre-training and number two maybe a little bit of imitation of human experts
+                - generic [ref=e4325] [cursor=pointer]: 
+                - generic [ref=e4326]:
+                  - generic [ref=e4328] [cursor=pointer]: 
+                  - button [ref=e4331] [cursor=pointer]
+            - generic [ref=e4336]:
+              - generic [ref=e4338] [cursor=pointer]: 02:14:20
+              - generic [ref=e4339]:
+                - generic [ref=e4340]: and you can probably try similar kinds of solutions and so on so we've done this and this and now in this section we're going to try to practice and so we're going to be given prompts we're going to be given Solutions U sorry the final answers but we're not going to be given expert Solutions we have to practice and try stuff out and that's what reinforcement learning is about okay so let's go back to the problem that we worked with previously just so we have a concrete example to talk
+                - generic [ref=e4341] [cursor=pointer]: 
+                - generic [ref=e4342]:
+                  - generic [ref=e4344] [cursor=pointer]: 
+                  - button [ref=e4347] [cursor=pointer]
+            - generic [ref=e4352]:
+              - generic [ref=e4354] [cursor=pointer]: 02:14:48
+              - generic [ref=e4355]:
+                - generic [ref=e4356]: through as we explore sort of the topic here so um I'm here in the Teck tokenizer because I'd also like to well I get a text box which is useful but number two I want to remind you again that we're always working with onedimensional token sequences and so um I actually like prefer this view because this is like the native view of the llm if that makes sense like this is what it actually sees it sees token IDs right okay so Emily buys three apples and two oranges each orange is $2 the total cost
+                - generic [ref=e4357] [cursor=pointer]: 
+                - generic [ref=e4358]:
+                  - generic [ref=e4360] [cursor=pointer]: 
+                  - button [ref=e4363] [cursor=pointer]
+            - generic [ref=e4368]:
+              - generic [ref=e4370] [cursor=pointer]: 02:15:17
+              - generic [ref=e4371]:
+                - generic [ref=e4372]: of all the fruit is $13 what is the cost of each apple and what I'd like to what I like you to appreciate here is these are like four possible candidate Solutions as an example and they all reach the answer three now what I'd like you to appreciate at this point is that if I am the human data labeler that is creating a conversation to be entered into the training set I don't actually really know which of these conversations to um to add to the data set some of these conversations kind of
+                - generic [ref=e4373] [cursor=pointer]: 
+                - generic [ref=e4374]:
+                  - generic [ref=e4376] [cursor=pointer]: 
+                  - button [ref=e4379] [cursor=pointer]
+            - generic [ref=e4384]:
+              - generic [ref=e4386] [cursor=pointer]: 02:15:50
+              - generic [ref=e4387]:
+                - generic [ref=e4388]: set up a system equations some of them sort of like just talk through it in English and some of them just kind of like skip right through to the solution um if you look at chbt for example and you give it this question it defines a system of variables and it kind of like does this little thing what we have to appreciate and uh differentiate between though is um the first purpose of a solution is to reach the right answer of course we want to get the final answer three that is the that is the important purpose here but
+                - generic [ref=e4389] [cursor=pointer]: 
+                - generic [ref=e4390]:
+                  - generic [ref=e4392] [cursor=pointer]: 
+                  - button [ref=e4395] [cursor=pointer]
+            - generic [ref=e4400]:
+              - generic [ref=e4402] [cursor=pointer]: 02:16:20
+              - generic [ref=e4403]:
+                - generic [ref=e4404]: there's kind of like a secondary purpose as well where here we are also just kind of trying to make it like nice uh for the human because we're kind of assuming that the person wants to see the solution they want to see the intermediate steps we want to present it nicely Etc so there are two separate things going on here number one is the presentation for the human but number two we're trying to actually get the right answer um so let's for the moment focus on just reaching the final answer
+                - generic [ref=e4405] [cursor=pointer]: 
+                - generic [ref=e4406]:
+                  - generic [ref=e4408] [cursor=pointer]: 
+                  - button [ref=e4411] [cursor=pointer]
+            - generic [ref=e4416]:
+              - generic [ref=e4418] [cursor=pointer]: 02:16:45
+              - generic [ref=e4419]:
+                - generic [ref=e4420]: if we're only care if we only care about the final answer then which of these is the optimal or the best prompt um sorry the best solution for the llm to reach the right answer um and what I'm trying to get at is we don't know me as a human labeler I would not know which one of these is best so as an example we saw earlier on when we looked at um the token sequences here and the mental arithmetic and reasoning we saw that for each token we can only spend basically a finite number of finite
+                - generic [ref=e4421] [cursor=pointer]: 
+                - generic [ref=e4422]:
+                  - generic [ref=e4424] [cursor=pointer]: 
+                  - button [ref=e4427] [cursor=pointer]
+            - generic [ref=e4432]:
+              - generic [ref=e4434] [cursor=pointer]: 02:17:18
+              - generic [ref=e4435]:
+                - generic [ref=e4436]: amount of compute here that is not very large or you should think about it that way way and so we can't actually make too big of a leap in any one token is is maybe the way to think about it so as an example in this one what's really nice about it is that it's very few tokens so it's going to take us very short amount of time to get to the answer but right here when we're doing 30 - 4 IDE 3 equals right in this token here we're actually asking for a lot of computation to happen on that single individual
+                - generic [ref=e4437] [cursor=pointer]: 
+                - generic [ref=e4438]:
+                  - generic [ref=e4440] [cursor=pointer]: 
+                  - button [ref=e4443] [cursor=pointer]
+            - generic [ref=e4448]:
+              - generic [ref=e4450] [cursor=pointer]: 02:17:46
+              - generic [ref=e4451]:
+                - generic [ref=e4452]: token and so maybe this is a bad example to give to the llm because it's kind of incentivizing it to skip through the calculations very quickly and it's going to actually make up mistakes make mistakes in this mental arithmetic uh so maybe it would work better to like spread out the spread it out more maybe it would be better to set it up as an equation maybe it would be better to talk through it we fundamentally don't know and we don't know because what is easy for you or I as or as human
+                - generic [ref=e4453] [cursor=pointer]: 
+                - generic [ref=e4454]:
+                  - generic [ref=e4456] [cursor=pointer]: 
+                  - button [ref=e4459] [cursor=pointer]
+            - generic [ref=e4464]:
+              - generic [ref=e4466] [cursor=pointer]: 02:18:12
+              - generic [ref=e4467]:
+                - generic [ref=e4468]: labelers what's easy for us or hard for us is different than what's easy or hard for the llm it cognition is different um and the token sequences are kind of like different hard for it and so some of the token sequences here that are trivial for me might be um very too much of a leap for the llm so right here this token would be way too hard but conversely many of the tokens that I'm creating here might be just trivial to the llm and we're just wasting tokens like why waste all these tokens when
+                - generic [ref=e4469] [cursor=pointer]: 
+                - generic [ref=e4470]:
+                  - generic [ref=e4472] [cursor=pointer]: 
+                  - button [ref=e4475] [cursor=pointer]
+            - generic [ref=e4480]:
+              - generic [ref=e4482] [cursor=pointer]: 02:18:47
+              - generic [ref=e4483]:
+                - generic [ref=e4484]: this is all trivial so if the only thing we care care about is the final answer and we're separating out the issue of the presentation to the human um then we don't actually really know how to annotate this example we don't know what solution to get to the llm because we are not the llm and it's clear here in the case of like the math example but this is actually like a very pervasive issue like for our knowledge is not lm's knowledge like the llm actually has a ton of knowledge of PhD in math and
+                - generic [ref=e4485] [cursor=pointer]: 
+                - generic [ref=e4486]:
+                  - generic [ref=e4488] [cursor=pointer]: 
+                  - button [ref=e4491] [cursor=pointer]
+            - generic [ref=e4496]:
+              - generic [ref=e4498] [cursor=pointer]: 02:19:15
+              - generic [ref=e4499]:
+                - generic [ref=e4500]: physics chemistry and whatnot so in many ways it actually knows more than I do and I'm I'm potentially not utilizing that knowledge in its problem solving but conversely I might be injecting a bunch of knowledge in my solutions that the LM doesn't know in its parameters and then those are like sudden leaps that are very confusing to the model and so our cognitions are different and I don't really know what to put here if all we care about is the reaching the final solution and doing it economically
+                - generic [ref=e4501] [cursor=pointer]: 
+                - generic [ref=e4502]:
+                  - generic [ref=e4504] [cursor=pointer]: 
+                  - button [ref=e4507] [cursor=pointer]
+            - generic [ref=e4512]:
+              - generic [ref=e4514] [cursor=pointer]: 02:19:46
+              - generic [ref=e4515]:
+                - generic [ref=e4516]: ideally and so long story short we are not in a good position to create these uh token sequences for the LM and they're useful by imitation to initialize the system but we really want the llm to discover the token sequences that work for it we need to find it needs to find for itself what token sequence reliably gets to the answer given the prompt and it needs to discover that in the process of reinforcement learning and of trial and error so let's see how this example would work like in reinforcement
+                - generic [ref=e4517] [cursor=pointer]: 
+                - generic [ref=e4518]:
+                  - generic [ref=e4520] [cursor=pointer]: 
+                  - button [ref=e4523] [cursor=pointer]
+            - generic [ref=e4528]:
+              - generic [ref=e4530] [cursor=pointer]: 02:20:20
+              - generic [ref=e4531]:
+                - generic [ref=e4532]: learning okay so we're now back in the huging face inference playground and uh that just allows me to very easily call uh different kinds of models so as an example here on the top right I chose the Gemma 2 2 billion parameter model so two billion is very very small so this is a tiny model but it's okay so we're going to give it um the way that reinforcement learning will basically work is actually quite quite simple um we need to try many different kinds of solutions and we want to see which
+                - generic [ref=e4533] [cursor=pointer]: 
+                - generic [ref=e4534]:
+                  - generic [ref=e4536] [cursor=pointer]: 
+                  - button [ref=e4539] [cursor=pointer]
+            - generic [ref=e4544]:
+              - generic [ref=e4546] [cursor=pointer]: 02:20:49
+              - generic [ref=e4547]:
+                - generic [ref=e4548]: Solutions work well or not so we're basically going to take the prompt we're going to run the model and the model generates a solution and then we're going to inspect the solution and we know that the correct answer for this one is $3 and so indeed the model gets it correct it says it's $3 so this is correct so that's just one attempt at DIS solution so now we're going to delete this and we're going to rerun it again let's try a second attempt so the model solves it in a bit
+                - generic [ref=e4549] [cursor=pointer]: 
+                - generic [ref=e4550]:
+                  - generic [ref=e4552] [cursor=pointer]: 
+                  - button [ref=e4555] [cursor=pointer]
+            - generic [ref=e4560]:
+              - generic [ref=e4562] [cursor=pointer]: 02:21:18
+              - generic [ref=e4563]:
+                - generic [ref=e4564]: slightly different way right every single attempt will be a different generation because these models are stochastic systems remember that at every single token here we have a probability distribution and we're sampling from that distribution so we end up kind kind of going down slightly different paths and so this is a second solution that also ends in the correct answer now we're going to delete that let's go a third time okay so again slightly different solution but also gets it correct now we can actually repeat this
+                - generic [ref=e4565] [cursor=pointer]: 
+                - generic [ref=e4566]:
+                  - generic [ref=e4568] [cursor=pointer]: 
+                  - button [ref=e4571] [cursor=pointer]
+            - generic [ref=e4576]:
+              - generic [ref=e4578] [cursor=pointer]: 02:21:47
+              - generic [ref=e4579]:
+                - generic [ref=e4580]: uh many times and so in practice you might actually sample thousand of independent Solutions or even like million solutions for just a single prompt um and some of them will be correct and some of them will not be very correct and basically what we want to do is we want to encourage the solutions that lead to correct answers so let's take a look at what that looks like so if we come back over here here's kind of like a cartoon diagram of what this is looking like we have a prompt and then we tried many different
+                - generic [ref=e4581] [cursor=pointer]: 
+                - generic [ref=e4582]:
+                  - generic [ref=e4584] [cursor=pointer]: 
+                  - button [ref=e4587] [cursor=pointer]
+            - generic [ref=e4592]:
+              - generic [ref=e4594] [cursor=pointer]: 02:22:15
+              - generic [ref=e4595]:
+                - generic [ref=e4596]: solutions in parallel and some of the solutions um might go well so they get the right answer which is in green and some of the solutions might go poorly and may not reach the right answer which is red now this problem here unfortunately is not the best example because it's a trivial prompt and as we saw uh even like a two billion parameter model always gets it right so it's not the best example in that sense but let's just exercise some imagination here and let's just suppose that the um green ones are good and the
+                - generic [ref=e4597] [cursor=pointer]: 
+                - generic [ref=e4598]:
+                  - generic [ref=e4600] [cursor=pointer]: 
+                  - button [ref=e4603] [cursor=pointer]
+            - generic [ref=e4608]:
+              - generic [ref=e4610] [cursor=pointer]: 02:22:47
+              - generic [ref=e4611]:
+                - generic [ref=e4612]: red ones are bad okay so we generated 15 Solutions only four of them got the right answer and so now what we want to do is basically we want to encourage the kinds of solutions that lead to right answers so whatever token sequences happened in these red Solutions obviously something went wrong along the way somewhere and uh this was not a good path to take through the solution and whatever token sequences there were in these Green Solutions well things went uh pretty well in this situation and so we want to
+                - generic [ref=e4613] [cursor=pointer]: 
+                - generic [ref=e4614]:
+                  - generic [ref=e4616] [cursor=pointer]: 
+                  - button [ref=e4619] [cursor=pointer]
+            - generic [ref=e4624]:
+              - generic [ref=e4626] [cursor=pointer]: 02:23:18
+              - generic [ref=e4627]:
+                - generic [ref=e4628]: do more things like it in prompts like this and the way we encourage this kind of a behavior in the future is we basically train on these sequences um but these training sequencies now are not coming from expert human annotators there's no human who decided that this is the correct solution this solution came from the model itself so the model is practicing here it's tried out a few Solutions four of them seem to have worked and now the model will kind of like train on them and this corresponds
+                - generic [ref=e4629] [cursor=pointer]: 
+                - generic [ref=e4630]:
+                  - generic [ref=e4632] [cursor=pointer]: 
+                  - button [ref=e4635] [cursor=pointer]
+            - generic [ref=e4640]:
+              - generic [ref=e4642] [cursor=pointer]: 02:23:46
+              - generic [ref=e4643]:
+                - generic [ref=e4644]: to a student basically looking at their Solutions and being like okay well this one worked really well so this is this is how I should be solving these kinds of problems and uh here in this example there are many different ways to actually like really tweak the methodology a little bit here but just to give the core idea across maybe it's simplest to just think about take the taking the single best solution out of these four uh like say this one that's why it was yellow uh so this is the the
+                - generic [ref=e4645] [cursor=pointer]: 
+                - generic [ref=e4646]:
+                  - generic [ref=e4648] [cursor=pointer]: 
+                  - button [ref=e4651] [cursor=pointer]
+            - generic [ref=e4656]:
+              - generic [ref=e4658] [cursor=pointer]: 02:24:12
+              - generic [ref=e4659]:
+                - generic [ref=e4660]: solution that not only led to the right answer but may maybe had some other nice properties maybe it was the shortest one or it looked nicest in some ways or uh there's other criteria you could think of as an example but we're going to decide that this the top solution we're going to train on it and then uh the model will be slightly more likely once you do the parameter update to take this path in this kind of a setting in the future but you have to remember that we're going to run many different
+                - generic [ref=e4661] [cursor=pointer]: 
+                - generic [ref=e4662]:
+                  - generic [ref=e4664] [cursor=pointer]: 
+                  - button [ref=e4667] [cursor=pointer]
+            - generic [ref=e4672]:
+              - generic [ref=e4674] [cursor=pointer]: 02:24:40
+              - generic [ref=e4675]:
+                - generic [ref=e4676]: diverse prompts across lots of math problems and physics problems and whatever wherever there might be so tens of thousands of prompts maybe have in mind there's thousands of solutions prompt and so this is all happening kind of like at the same time and as we're iterating this process the model is discovering for itself what kinds of token sequences lead it to correct answers it's not coming from a human annotator the the model is kind of like playing in this playground and it knows
+                - generic [ref=e4677] [cursor=pointer]: 
+                - generic [ref=e4678]:
+                  - generic [ref=e4680] [cursor=pointer]: 
+                  - button [ref=e4683] [cursor=pointer]
+            - generic [ref=e4688]:
+              - generic [ref=e4690] [cursor=pointer]: 02:25:10
+              - generic [ref=e4691]:
+                - generic [ref=e4692]: what it's trying to get to and it's discovering sequences that work for it uh these are sequences that don't make any mental leaps uh they they seem to work reliably and statistically and uh fully utilize the knowledge of the model as it has it and so uh this is the process of reinforcement learning it's basically a guess and check we're going to guess many different types of solutions we're going to check them and we're going to do more of what worked in the future and that is
+                - generic [ref=e4693] [cursor=pointer]: 
+                - generic [ref=e4694]:
+                  - generic [ref=e4696] [cursor=pointer]: 
+                  - button [ref=e4699] [cursor=pointer]
+            - generic [ref=e4704]:
+              - generic [ref=e4706] [cursor=pointer]: 02:25:39
+              - generic [ref=e4707]:
+                - generic [ref=e4708]: uh reinforcement learning so in the context of what came before we see now that the sft model the supervised fine tuning model it's still helpful because it still kind of like initializes the model a little bit into to the vicinity of the correct Solutions so it's kind of like a initialization of um of the model in the sense that it kind of gets the model to you know take Solutions like write out Solutions and maybe it has an understanding of setting up a system of equations or maybe it kind of like talks
+                - generic [ref=e4709] [cursor=pointer]: 
+                - generic [ref=e4710]:
+                  - generic [ref=e4712] [cursor=pointer]: 
+                  - button [ref=e4715] [cursor=pointer]
+            - generic [ref=e4720]:
+              - generic [ref=e4722] [cursor=pointer]: 02:26:06
+              - generic [ref=e4723]:
+                - generic [ref=e4724]: through a solution so it gets you into the vicinity of correct Solutions but reinforcement learning is where everything gets dialed in we really discover the solutions that work for the model get the right answers we encourage them and then the model just kind of like gets better over time time okay so that is the high Lev process for how we train large language models in short we train them kind of very similar to how we train children and basically the only difference is that children go through
+                - generic [ref=e4725] [cursor=pointer]: 
+                - generic [ref=e4726]:
+                  - generic [ref=e4728] [cursor=pointer]: 
+                  - button [ref=e4731] [cursor=pointer]
+            - generic [ref=e4736]:
+              - generic [ref=e4738] [cursor=pointer]: 02:26:32
+              - generic [ref=e4739]:
+                - generic [ref=e4740]: chapters of books and they do all these different types of training exercises um kind of within the chapter of each book but instead when we train AIS it's almost like we kind of do it stage by stage depending on the type of that stage so first what we do is we do pre-training which as we saw is equivalent to uh basically reading all the expository material so we look at all the textbooks at the same time and we read all the exposition and we try to build a knowledge base the second thing then is we go into the sft stage which
+                - generic [ref=e4741] [cursor=pointer]: 
+                - generic [ref=e4742]:
+                  - generic [ref=e4744] [cursor=pointer]: 
+                  - button [ref=e4747] [cursor=pointer]
+            - generic [ref=e4752]:
+              - generic [ref=e4754] [cursor=pointer]: 02:27:03
+              - generic [ref=e4755]:
+                - generic [ref=e4756]: is really looking at all the fixed uh sort of like solutions from Human Experts of all the different kinds of worked Solutions across all the textbooks and we just kind of get an sft model which is able to imitate the experts but does so kind of blindly it just kind of like does its best guess uh kind of just like trying to mimic statistically the expert behavior and so that's what you get when you look at all the work Solutions and then finally in the last stage we do all the practice problems in the RL stage across all the
+                - generic [ref=e4757] [cursor=pointer]: 
+                - generic [ref=e4758]:
+                  - generic [ref=e4760] [cursor=pointer]: 
+                  - button [ref=e4763] [cursor=pointer]
+            - generic [ref=e4768]:
+              - generic [ref=e4770] [cursor=pointer]: 02:27:33
+              - generic [ref=e4771]:
+                - generic [ref=e4772]: textbooks we only do the practice problems and that's how we get the RL model so on a high level the way we train llms is very much equivalent uh to the process that we train uh that we use for training of children the next point I would like to make is that actually these first two stat ages pre-training and surprise fine-tuning they've been around for years and they are very standard and everyone does them all the different llm providers it is this last stage the RL training that is a lot more
+                - generic [ref=e4773] [cursor=pointer]: 
+                - generic [ref=e4774]:
+                  - generic [ref=e4776] [cursor=pointer]: 
+                  - button [ref=e4779] [cursor=pointer]
+            - generic [ref=e4784]:
+              - generic [ref=e4786] [cursor=pointer]: 02:28:01
+              - generic [ref=e4787]:
+                - generic [ref=e4788]: early in its process of development and is not standard yet in the field and so um this stage is a lot more kind of early and nent and the reason for that is because I actually skipped over a ton of little details here in this process the high level idea is very simple it's trial and there learning but there's a ton of details and little math mathematical kind of like nuances to exactly how you pick the solutions that are the best and how much you train on them and what is the prompt distribution
+                - generic [ref=e4789] [cursor=pointer]: 
+                - generic [ref=e4790]:
+                  - generic [ref=e4792] [cursor=pointer]: 
+                  - button [ref=e4795] [cursor=pointer]
+            - generic [ref=e4800]:
+              - generic [ref=e4802] [cursor=pointer]: 02:28:27
+              - generic [ref=e4803]:
+                - generic [ref=e4804]: and how to set up the training run such that this actually works so there's a lot of little details and knobs to the core idea that is very very simple and so getting the details right here uh is not trivial and so a lot of companies like for example open and other LM providers have experimented internally with reinforcement learning fine tuning for llms for a while but they've not talked about it publicly um it's all kind of done inside the company and so that's why the paper from
+                - generic [ref=e4805] [cursor=pointer]: 
+                - generic [ref=e4806]:
+                  - generic [ref=e4808] [cursor=pointer]: 
+                  - button [ref=e4811] [cursor=pointer]
+            - generic [ref=e4816]:
+              - generic [ref=e4818] [cursor=pointer]: 02:28:55
+              - generic [ref=e4819]:
+                - generic [ref=e4820]: Deep seek that came out very very recently was such a big deal because this is a paper from this company called DC Kai in China and this paper really talked very publicly about reinforcement learning fine training for large language models and how incredibly important it is for large language models and how it brings out a lot of reasoning capabilities in the models we'll go into this in a second so this paper reinvigorated the public interest of using RL for llms and gave a lot of the um sort of n-r details that are
+                - generic [ref=e4821] [cursor=pointer]: 
+                - generic [ref=e4822]:
+                  - generic [ref=e4824] [cursor=pointer]: 
+                  - button [ref=e4827] [cursor=pointer]
+            - generic [ref=e4832]:
+              - generic [ref=e4834] [cursor=pointer]: 02:29:28
+              - generic [ref=e4835]:
+                - generic [ref=e4836]: needed to reproduce their results and actually get the stage to work for large langage models so let me take you briefly through this uh deep seek R1 paper and what happens when you actually correctly apply RL to language models and what that looks like and what that gives you so the first thing I'll scroll to is this uh kind of figure two here where we are looking at the Improvement in how the models are solving mathematical problems so this is the accuracy of solving mathematical problems on the a accuracy and then we
+                - generic [ref=e4837] [cursor=pointer]: 
+                - generic [ref=e4838]:
+                  - generic [ref=e4840] [cursor=pointer]: 
+                  - button [ref=e4843] [cursor=pointer]
+            - generic [ref=e4848]:
+              - generic [ref=e4850] [cursor=pointer]: 02:29:54
+              - generic [ref=e4851]:
+                - generic [ref=e4852]: can go to the web page and we can see the kinds of problems that are actually in these um these the kinds of math problems that are being measured here so these are simple math problems you can um pause the video if you like but these are the kinds of problems that basically the models are being asked to solve and you can see that in the beginning they're not doing very well but then as you update the model with this many thousands of steps their accuracy kind of continues to climb so the models are
+                - generic [ref=e4853] [cursor=pointer]: 
+                - generic [ref=e4854]:
+                  - generic [ref=e4856] [cursor=pointer]: 
+                  - button [ref=e4859] [cursor=pointer]
+            - generic [ref=e4864]:
+              - generic [ref=e4866] [cursor=pointer]: 02:30:17
+              - generic [ref=e4867]:
+                - generic [ref=e4868]: improving and they're solving these problems with a higher accuracy as you do this trial and error on a large data set of these kinds of problems and the models are discovering how to solve math problems but even more incredible than the quantitative kind of results of solving these problems with a higher accuracy is the qualitative means by which the model achieves these results so when we scroll down uh one of the figures here that is kind of interesting is that later on in the optimization the model seems to be uh
+                - generic [ref=e4869] [cursor=pointer]: 
+                - generic [ref=e4870]:
+                  - generic [ref=e4872] [cursor=pointer]: 
+                  - button [ref=e4875] [cursor=pointer]
+            - generic [ref=e4880]:
+              - generic [ref=e4882] [cursor=pointer]: 02:30:47
+              - generic [ref=e4883]:
+                - generic [ref=e4884]: using average length per response uh goes up up so the model seems to be using more tokens to get its higher accuracy results so it's learning to create very very long Solutions why are these Solutions very long we can look at them qualitatively here so basically what they discover is that the model solution get very very long partially because so here's a question and here's kind of the answer from the model what the model learns to do um and this is an immerging property of new optimization
+                - generic [ref=e4885] [cursor=pointer]: 
+                - generic [ref=e4886]:
+                  - generic [ref=e4888] [cursor=pointer]: 
+                  - button [ref=e4891] [cursor=pointer]
+            - generic [ref=e4896]:
+              - generic [ref=e4898] [cursor=pointer]: 02:31:16
+              - generic [ref=e4899]:
+                - generic [ref=e4900]: it just discovers that this is good for problem solving is it starts to do stuff like this wait wait wait that's Nota moment I can flag here let's reevaluate this step by step to identify the correct sum can be so what is the model doing here right the model is basically re-evaluating steps it has learned that it works better for accuracy to try out lots of ideas try something from different perspectives retrace reframe backtrack is doing a lot of the things that you and I are doing in the process
+                - generic [ref=e4901] [cursor=pointer]: 
+                - generic [ref=e4902]:
+                  - generic [ref=e4904] [cursor=pointer]: 
+                  - button [ref=e4907] [cursor=pointer]
+            - generic [ref=e4912]:
+              - generic [ref=e4914] [cursor=pointer]: 02:31:43
+              - generic [ref=e4915]:
+                - generic [ref=e4916]: of problem solving for mathematical questions but it's rediscovering what happens in your head not what you put down on the solution and there is no human who can hardcode this stuff in the ideal assistant response this is only something that can be discovered in the process of reinforcement learning because you wouldn't know what to put here this just turns out to work for the model and it improves its accuracy in problem solving so the model learns what we call these chains of thought in your
+                - generic [ref=e4917] [cursor=pointer]: 
+                - generic [ref=e4918]:
+                  - generic [ref=e4920] [cursor=pointer]: 
+                  - button [ref=e4923] [cursor=pointer]
+            - generic [ref=e4928]:
+              - generic [ref=e4930] [cursor=pointer]: 02:32:09
+              - generic [ref=e4931]:
+                - generic [ref=e4932]: head and it's an emergent property of the optim of the optimization and that's what's bloating up the response length but that's also what's increasing the accuracy of the problem problem solving so what's incredible here is basically the model is discovering ways to think it's learning what I like to call cognitive strategies of how you manipulate a problem and how you approach it from different perspectives how you pull in some analogies or do different kinds of things like that and
+                - generic [ref=e4933] [cursor=pointer]: 
+                - generic [ref=e4934]:
+                  - generic [ref=e4936] [cursor=pointer]: 
+                  - button [ref=e4939] [cursor=pointer]
+            - generic [ref=e4944]:
+              - generic [ref=e4946] [cursor=pointer]: 02:32:36
+              - generic [ref=e4947]:
+                - generic [ref=e4948]: how you kind of uh try out many different things over time uh check a result from different perspectives and how you kind of uh solve problems but here it's kind of discovered by the RL so extremely incredible to see this emerge in the optimization without having to hardcode it anywhere the only thing we've given it are the correct answers and this comes out from trying to just solve them correctly which is incredible um now let's go back to actually the problem that we've been working with and
+                - generic [ref=e4949] [cursor=pointer]: 
+                - generic [ref=e4950]:
+                  - generic [ref=e4952] [cursor=pointer]: 
+                  - button [ref=e4955] [cursor=pointer]
+            - generic [ref=e4960]:
+              - generic [ref=e4962] [cursor=pointer]: 02:33:02
+              - generic [ref=e4963]:
+                - generic [ref=e4964]: let's take a look at what it would look like uh for uh for this kind of a model what we call reasoning or thinking model to solve that problem okay so recall that this is the problem we've been working with and when I pasted it into chat GPT 40 I'm getting this kind of a response let's take a look at what happens when you give this same query to what's called a reasoning or a thinking model this is a model that was trained with reinforcement learning so this model described in this paper DC car1 is
+                - generic [ref=e4965] [cursor=pointer]: 
+                - generic [ref=e4966]:
+                  - generic [ref=e4968] [cursor=pointer]: 
+                  - button [ref=e4971] [cursor=pointer]
+            - generic [ref=e4976]:
+              - generic [ref=e4978] [cursor=pointer]: 02:33:31
+              - generic [ref=e4979]:
+                - generic [ref=e4980]: available on chat. dec.com uh so this is kind of like the company uh that developed is hosting it you have to make sure that the Deep think button is turned on to get the R1 model as it's called we can paste it here and run it and so let's take a look at what happens now and what is the output of the model okay so here's it says so this is previously what we get using basically what's an sft approach a supervised funing approach this is like mimicking an expert solution this is what we get from the RL model okay let
+                - generic [ref=e4981] [cursor=pointer]: 
+                - generic [ref=e4982]:
+                  - generic [ref=e4984] [cursor=pointer]: 
+                  - button [ref=e4987] [cursor=pointer]
+            - generic [ref=e4992]:
+              - generic [ref=e4994] [cursor=pointer]: 02:34:02
+              - generic [ref=e4995]:
+                - generic [ref=e4996]: me try to figure this out so Emily buys three apples and two oranges each orange cost $2 total is 13 I need to find out blah blah blah so here you you um as you're reading this you can't escape thinking that this model is thinking um is definitely pursuing the solution solution it deres that it must cost $3 and then it says wait a second let me check my math again to be sure and then it tries it from a slightly different perspective and then it says yep all that checks out I think that's
+                - generic [ref=e4997] [cursor=pointer]: 
+                - generic [ref=e4998]:
+                  - generic [ref=e5000] [cursor=pointer]: 
+                  - button [ref=e5003] [cursor=pointer]
+            - generic [ref=e5008]:
+              - generic [ref=e5010] [cursor=pointer]: 02:34:31
+              - generic [ref=e5011]:
+                - generic [ref=e5012]: the answer I don't see any mistakes let me see if there's another way to approach the problem maybe setting up an equation let's let the cost of one apple be $8 then blah blah blah yep same answer so definitely each apple is $3 all right confident that that's correct and then what it does once it sort of um did the thinking process is it writes up the nice solution for the human and so this is now considering so this is more about the correctness aspect and this is more about the presentation aspect where
+                - generic [ref=e5013] [cursor=pointer]: 
+                - generic [ref=e5014]:
+                  - generic [ref=e5016] [cursor=pointer]: 
+                  - button [ref=e5019] [cursor=pointer]
+            - generic [ref=e5024]:
+              - generic [ref=e5026] [cursor=pointer]: 02:35:01
+              - generic [ref=e5027]:
+                - generic [ref=e5028]: it kind of like writes it out nicely and uh boxes in the correct answer at the bottom and so what's incredible about this is we get this like thinking process of the model and this is what's coming from the reinforcement learning process this is what's bloating up the length of the token sequences they're doing thinking and they're trying different ways this is what's giving you higher accuracy in problem solving and this is where we are seeing these aha moments and these different
+                - generic [ref=e5029] [cursor=pointer]: 
+                - generic [ref=e5030]:
+                  - generic [ref=e5032] [cursor=pointer]: 
+                  - button [ref=e5035] [cursor=pointer]
+            - generic [ref=e5040]:
+              - generic [ref=e5042] [cursor=pointer]: 02:35:27
+              - generic [ref=e5043]:
+                - generic [ref=e5044]: strategies and these um ideas for how you can make sure that you're getting the correct answer the last point I wanted to make is some people are a little bit nervous about putting you know very sensitive data into chat.com because this is a Chinese company so people don't um people are a little bit careful and Cy with that a little bit um deep seek R1 is a model that was released by this company so this is an open source model or open weights model it is available for anyone to download and use you will
+                - generic [ref=e5045] [cursor=pointer]: 
+                - generic [ref=e5046]:
+                  - generic [ref=e5048] [cursor=pointer]: 
+                  - button [ref=e5051] [cursor=pointer]
+            - generic [ref=e5056]:
+              - generic [ref=e5058] [cursor=pointer]: 02:35:57
+              - generic [ref=e5059]:
+                - generic [ref=e5060]: not be able to like run it in its full um sort of the full model in full Precision you won't run that on a MacBook but uh or like a local device because this is a fairly large model but many companies are hosting the full largest model one of those companies that I like to use is called together. so when you go to together. you sign up and you go to playgrounds you can can select here in the chat deep seek R1 and there's many different kinds of other models that you can select here these are all state-of-the-art models so
+                - generic [ref=e5061] [cursor=pointer]: 
+                - generic [ref=e5062]:
+                  - generic [ref=e5064] [cursor=pointer]: 
+                  - button [ref=e5067] [cursor=pointer]
+            - generic [ref=e5072]:
+              - generic [ref=e5074] [cursor=pointer]: 02:36:27
+              - generic [ref=e5075]:
+                - generic [ref=e5076]: this is kind of similar to the hugging face inference playground that we've been playing with so far but together. a will usually host all the state-of-the-art models so select DT car1 um you can try to ignore a lot of these I think the default settings will often be okay and we can put in this and because the model was released by Deep seek what you're getting here should be basically equivalent to what you're getting here now because of the randomness in the sampling we're going
+                - generic [ref=e5077] [cursor=pointer]: 
+                - generic [ref=e5078]:
+                  - generic [ref=e5080] [cursor=pointer]: 
+                  - button [ref=e5083] [cursor=pointer]
+            - generic [ref=e5088]:
+              - generic [ref=e5090] [cursor=pointer]: 02:36:52
+              - generic [ref=e5091]:
+                - generic [ref=e5092]: to get something slightly different uh but in principle this should be uh identical in terms of the power of the model and you should be able to see the same things quantitatively and qualitatively uh but uh this model is coming from kind of a an American company so that's deep seek and that's the what's called a reasoning model now when I go back to chat uh let me go to chat here okay so the models that you're going to see in the drop down here some of them like 01 03 mini O3 mini High Etc they are talking about
+                - generic [ref=e5093] [cursor=pointer]: 
+                - generic [ref=e5094]:
+                  - generic [ref=e5096] [cursor=pointer]: 
+                  - button [ref=e5099] [cursor=pointer]
+            - generic [ref=e5104]:
+              - generic [ref=e5106] [cursor=pointer]: 02:37:21
+              - generic [ref=e5107]:
+                - generic [ref=e5108]: uses Advanced reasoning now what this is referring to uses Advanced reasoning is it's referring to the fact that it was trained by reinforcement learning with techniques very similar to those of deep C car1 per public statements of opening ey employees uh so these are thinking models trained with RL and these models like GPT 4 or GPT 4 40 mini that you're getting in the free tier you should think of them as mostly sft models supervised fine tuning models they don't actually do this like thinking as as you
+                - generic [ref=e5109] [cursor=pointer]: 
+                - generic [ref=e5110]:
+                  - generic [ref=e5112] [cursor=pointer]: 
+                  - button [ref=e5115] [cursor=pointer]
+            - generic [ref=e5120]:
+              - generic [ref=e5122] [cursor=pointer]: 02:37:50
+              - generic [ref=e5123]:
+                - generic [ref=e5124]: see in the RL models and even though there's a little bit of reinforcement learning involved with these models and I'll go that into that in a second these are mostly sft models I think you should think about it that way so in the same way as what we saw here we can pick one of the thinking models like say 03 mini high and these models by the way might not be available to you unless you pay a Chachi PT subscription of either $20 per month or $200 per month for some of the top models so we can pick a thinking
+                - generic [ref=e5125] [cursor=pointer]: 
+                - generic [ref=e5126]:
+                  - generic [ref=e5128] [cursor=pointer]: 
+                  - button [ref=e5131] [cursor=pointer]
+            - generic [ref=e5136]:
+              - generic [ref=e5138] [cursor=pointer]: 02:38:17
+              - generic [ref=e5139]:
+                - generic [ref=e5140]: model and run now what's going to happen here is it's going to say reasoning and it's going to start to do stuff like this and um what we're seeing here is not exactly the stuff we're seeing here so even though under the hood the model produces these kinds of uh kind of chains of thought opening ey chooses to not show the exact chains of thought in the web interface it shows little summaries of that of those chains of thought and open kind of does this I think partly because uh they are worried
+                - generic [ref=e5141] [cursor=pointer]: 
+                - generic [ref=e5142]:
+                  - generic [ref=e5144] [cursor=pointer]: 
+                  - button [ref=e5147] [cursor=pointer]
+            - generic [ref=e5152]:
+              - generic [ref=e5154] [cursor=pointer]: 02:38:47
+              - generic [ref=e5155]:
+                - generic [ref=e5156]: about what's called the distillation risk that is that someone could come in and actually try to imitate those reasoning traces and recover a lot of the reasoning performance by just imitating the reasoning uh chains of thought and so they kind of hide them and they only show little summaries of them so you're not getting exactly what you would get in deep seek as with respect to the reasoning itself and then they write up the solution so these are kind of like equivalent even though we're not seeing
+                - generic [ref=e5157] [cursor=pointer]: 
+                - generic [ref=e5158]:
+                  - generic [ref=e5160] [cursor=pointer]: 
+                  - button [ref=e5163] [cursor=pointer]
+            - generic [ref=e5168]:
+              - generic [ref=e5170] [cursor=pointer]: 02:39:12
+              - generic [ref=e5171]:
+                - generic [ref=e5172]: the full under the hood details now in terms of the performance uh these models and deep seek models are currently rly on par I would say it's kind of hard to tell because of the evaluations but if you're paying $200 per month to open AI some of these models I believe are currently they basically still look better uh but deep seek R1 for now is still a very solid choice for a thinking model that would be available to you um sort of um either on this website or any other website because the model is open
+                - generic [ref=e5173] [cursor=pointer]: 
+                - generic [ref=e5174]:
+                  - generic [ref=e5176] [cursor=pointer]: 
+                  - button [ref=e5179] [cursor=pointer]
+            - generic [ref=e5184]:
+              - generic [ref=e5186] [cursor=pointer]: 02:39:41
+              - generic [ref=e5187]:
+                - generic [ref=e5188]: weights you can just download it so that's thinking models so what is the summary so far well we've talked about reinforcement learning and the fact that thinking emerges in the process of the optimization on when we basically run RL on many math uh and kind of code problems that have verifiable Solutions so there's like an answer three Etc now these thinking models you can access in for example deep seek or any inference provider like together. a and choosing deep seek over there these
+                - generic [ref=e5189] [cursor=pointer]: 
+                - generic [ref=e5190]:
+                  - generic [ref=e5192] [cursor=pointer]: 
+                  - button [ref=e5195] [cursor=pointer]
+            - generic [ref=e5200]:
+              - generic [ref=e5202] [cursor=pointer]: 02:40:13
+              - generic [ref=e5203]:
+                - generic [ref=e5204]: thinking models are also available uh in chpt under any of the 01 or O3 models but these GPT 4 R models Etc they're not thinking models you should think of them as mostly sft models now if you are um if you have a prompt that requires Advanced reasoning and so on you should probably use some of the thinking models or at least try them out but empirically for a lot of my use when you're asking a simpler question there's like a knowledge based question or something like that this might be
+                - generic [ref=e5205] [cursor=pointer]: 
+                - generic [ref=e5206]:
+                  - generic [ref=e5208] [cursor=pointer]: 
+                  - button [ref=e5211] [cursor=pointer]
+            - generic [ref=e5216]:
+              - generic [ref=e5218] [cursor=pointer]: 02:40:39
+              - generic [ref=e5219]:
+                - generic [ref=e5220]: Overkill like there's no need to think 30 seconds about some factual question so for that I will uh sometimes default to just GPT 40 so empirically about 80 90% of my use is just gp4 and when I come across a very difficult problem like in math and code Etc I will reach for the thinking models but then I have to wait a bit longer because they're thinking um so you can access these on chat on deep seek also I wanted to point out that um AI studio. go.com even though it looks really busy really ugly because Google's just unable
+                - generic [ref=e5221] [cursor=pointer]: 
+                - generic [ref=e5222]:
+                  - generic [ref=e5224] [cursor=pointer]: 
+                  - button [ref=e5227] [cursor=pointer]
+            - generic [ref=e5232]:
+              - generic [ref=e5234] [cursor=pointer]: 02:41:11
+              - generic [ref=e5235]:
+                - generic [ref=e5236]: to do this kind of stuff well it's like what is happening but if you choose model and you choose here Gemini 2.0 flash thinking experimental 01 21 if you choose that one that's also a a kind of early experiment experimental of a thinking model by Google so we can go here and we can give it the same problem and click run and this is also a thinking problem a thinking model that will also do something similar and comes out with the right answer here so basically Gemini also offers a thinking model anthropic
+                - generic [ref=e5237] [cursor=pointer]: 
+                - generic [ref=e5238]:
+                  - generic [ref=e5240] [cursor=pointer]: 
+                  - button [ref=e5243] [cursor=pointer]
+            - generic [ref=e5248]:
+              - generic [ref=e5250] [cursor=pointer]: 02:41:42
+              - generic [ref=e5251]:
+                - generic [ref=e5252]: currently does not offer a thinking model but basically this is kind of like the frontier development of these llms I think RL is kind of like this new exciting stage but getting the details right is difficult and that's why all these models and thinking models are currently experimental as of 2025 very early 2025 um but this is kind of like the frontier development of pushing the performance on these very difficult problems using reasoning that is emerging in these optimizations one more connection that I wanted to bring up is
+                - generic [ref=e5253] [cursor=pointer]: 
+                - generic [ref=e5254]:
+                  - generic [ref=e5256] [cursor=pointer]: 
+                  - button [ref=e5259] [cursor=pointer]
+            - generic [ref=e5264]:
+              - generic [ref=e5266] [cursor=pointer]: 02:42:10
+              - generic [ref=e5267]:
+                - generic [ref=e5268]: that the discovery that reinforcement learning is extremely powerful way of learning is not new to the field of AI and one place what we've already seen this demonstrated is in the game of Go and famously Deep Mind developed the system alphago and you can watch a movie about it um where the system is learning to play the game of go against top human players and um when we go to the paper underlying alphago so in this paper when we scroll down we actually find a really interesting plot um that I think uh is kind of
+                - generic [ref=e5269] [cursor=pointer]: 
+                - generic [ref=e5270]:
+                  - generic [ref=e5272] [cursor=pointer]: 
+                  - button [ref=e5275] [cursor=pointer]
+            - generic [ref=e5280]:
+              - generic [ref=e5282] [cursor=pointer]: 02:42:47
+              - generic [ref=e5283]:
+                - generic [ref=e5284]: familiar uh to us and we're kind of like we discovering in the more open domain of arbitrary problem solving instead of on the closed specific domain of the game of Go but basically what they saw and we're going to see this in llms as well as this becomes more mature is this is the ELO rating of playing game of Go and this is leas dull an extremely strong human player and here what they are comparing is the strength of a model learned trained by supervised learning and a model trained by reinforcement
+                - generic [ref=e5285] [cursor=pointer]: 
+                - generic [ref=e5286]:
+                  - generic [ref=e5288] [cursor=pointer]: 
+                  - button [ref=e5291] [cursor=pointer]
+            - generic [ref=e5296]:
+              - generic [ref=e5298] [cursor=pointer]: 02:43:16
+              - generic [ref=e5299]:
+                - generic [ref=e5300]: learning so the supervised learning model is imitating human expert players so if you just get a huge amount of games played by expert players in the game of Go and you try to imitate them you are going to get better but then you top out and you never quite get better than some of the top top top players of in the game of Go like LEL so you're never going to reach there because you're just imitating human players you can't fundamentally go beyond a human player if you're just imitating human
+                - generic [ref=e5301] [cursor=pointer]: 
+                - generic [ref=e5302]:
+                  - generic [ref=e5304] [cursor=pointer]: 
+                  - button [ref=e5307] [cursor=pointer]
+            - generic [ref=e5312]:
+              - generic [ref=e5314] [cursor=pointer]: 02:43:43
+              - generic [ref=e5315]:
+                - generic [ref=e5316]: players but in a process of reinforcement learning is significantly more powerful in reinforcement learning for a game of Go it means that the system is playing moves that empirically and statistically lead to win to winning the game and so alphago is a system where it kind of plays against it itself and it's using reinforcement learning to create rollouts so it's the exact same diagram here but there's no prompt it's just uh because there's no prompt it's just a fixed game of Go but it's trying out
+                - generic [ref=e5317] [cursor=pointer]: 
+                - generic [ref=e5318]:
+                  - generic [ref=e5320] [cursor=pointer]: 
+                  - button [ref=e5323] [cursor=pointer]
+            - generic [ref=e5328]:
+              - generic [ref=e5330] [cursor=pointer]: 02:44:14
+              - generic [ref=e5331]:
+                - generic [ref=e5332]: lots of solutions it's trying out lots of plays and then the games that lead to a win instead of a specific answer are reinforced they're they're made stronger and so um the system is learning basically the sequences of actions that empirically and statistically lead to winning the game and reinforcement learning is not going to be constrained by human performance and reinforcement learning can do significantly better and overcome even the top players like Lisa Dole and so uh probably they could have
+                - generic [ref=e5333] [cursor=pointer]: 
+                - generic [ref=e5334]:
+                  - generic [ref=e5336] [cursor=pointer]: 
+                  - button [ref=e5339] [cursor=pointer]
+            - generic [ref=e5344]:
+              - generic [ref=e5346] [cursor=pointer]: 02:44:45
+              - generic [ref=e5347]:
+                - generic [ref=e5348]: run this longer and they just chose to crop it at some point because this costs money but this is very powerful demonstration of reinforcement learning and we're only starting to kind of see hints of this diagram in larger language models for reasoning problems so we're not going to get too far by just imitating experts we need to go beyond that set up these like little game environments and get let let the system discover reasoning traces or like ways of solving problems uh that are unique
+                - generic [ref=e5349] [cursor=pointer]: 
+                - generic [ref=e5350]:
+                  - generic [ref=e5352] [cursor=pointer]: 
+                  - button [ref=e5355] [cursor=pointer]
+            - generic [ref=e5360]:
+              - generic [ref=e5362] [cursor=pointer]: 02:45:14
+              - generic [ref=e5363]:
+                - generic [ref=e5364]: and that uh just basically work well now on this aspect of uniqueness notice that when you're doing reinforcement learning nothing prevents you from veering off the distribution of how humans are playing the game and so when we go back to uh this alphao search here one of the suggested modifications is called move 37 and move 37 in alphao is referring to a specific point in time where alphago basically played a move that uh no human expert would play uh so the probability of this move uh to be
+                - generic [ref=e5365] [cursor=pointer]: 
+                - generic [ref=e5366]:
+                  - generic [ref=e5368] [cursor=pointer]: 
+                  - button [ref=e5371] [cursor=pointer]
+            - generic [ref=e5376]:
+              - generic [ref=e5378] [cursor=pointer]: 02:45:46
+              - generic [ref=e5379]:
+                - generic [ref=e5380]: played by a human player was evaluated to be about 1 in 10th ,000 so it's a very rare move but in retrospect it was a brilliant move so alphago in the process of reinforcement learning discovered kind of like a strategy of playing that was unknown to humans and but is in retrospect uh brilliant I recommend this YouTube video um leis do versus alphao move 37 reactions and Analysis and this is kind of what it looked like when alphao played this move value that's a very that's a very surprising move I thought I thought it
+                - generic [ref=e5381] [cursor=pointer]: 
+                - generic [ref=e5382]:
+                  - generic [ref=e5384] [cursor=pointer]: 
+                  - button [ref=e5387] [cursor=pointer]
+            - generic [ref=e5392]:
+              - generic [ref=e5394] [cursor=pointer]: 02:46:20
+              - generic [ref=e5395]:
+                - generic [ref=e5396]: was I thought it was a mistake when I see this move anyway so basically people are kind of freaking out because it's a it's a move that a human would not play that alphago played because in its training uh this move seemed to be a good idea it just happens not to be a kind of thing that a humans would would do and so that is again the power of reinforcement learning and in principle we can actually see the equivalence of that if we continue scaling this Paradigm in language models and what that looks like is kind of
+                - generic [ref=e5397] [cursor=pointer]: 
+                - generic [ref=e5398]:
+                  - generic [ref=e5400] [cursor=pointer]: 
+                  - button [ref=e5403] [cursor=pointer]
+            - generic [ref=e5408]:
+              - generic [ref=e5410] [cursor=pointer]: 02:46:48
+              - generic [ref=e5411]:
+                - generic [ref=e5412]: unknown so so um what does it mean to solve problems in such a way that uh even humans would not be able to get how can you be better at reasoning or thinking than humans how can you go beyond just uh a thinking human like maybe it means discovering analogies that humans would not be able to uh create or maybe it's like a new thinking strategy it's kind of hard to think through uh maybe it's a holy new language that actually is not even English maybe it discovers its own language that is a lot better at
+                - generic [ref=e5413] [cursor=pointer]: 
+                - generic [ref=e5414]:
+                  - generic [ref=e5416] [cursor=pointer]: 
+                  - button [ref=e5419] [cursor=pointer]
+            - generic [ref=e5424]:
+              - generic [ref=e5426] [cursor=pointer]: 02:47:20
+              - generic [ref=e5427]:
+                - generic [ref=e5428]: thinking um because the model is unconstrained to even like stick with English uh so maybe it takes a different language to think in or it discovers its own language so in principle the behavior of the system is a lot less defined it is open to do whatever works and it is open to also slowly Drift from the distribution of its training data which is English but all of that can only be done if we have a very large diverse set of problems in which the these strategy can be refined and perfected and so that is a lot of the
+                - generic [ref=e5429] [cursor=pointer]: 
+                - generic [ref=e5430]:
+                  - generic [ref=e5432] [cursor=pointer]: 
+                  - button [ref=e5435] [cursor=pointer]
+            - generic [ref=e5440]:
+              - generic [ref=e5442] [cursor=pointer]: 02:47:52
+              - generic [ref=e5443]:
+                - generic [ref=e5444]: frontier LM research that's going on right now is trying to kind of create those kinds of prompt distributions that are large and diverse these are all kind of like game environments in which the llms can practice their thinking and uh it's kind of like writing you know these practice problems we have to create practice problems for all of domains of knowledge and if we have practice problems and tons of them the models will be able to reinforcement learning reinforcement learn on them and kind of
+                - generic [ref=e5445] [cursor=pointer]: 
+                - generic [ref=e5446]:
+                  - generic [ref=e5448] [cursor=pointer]: 
+                  - button [ref=e5451] [cursor=pointer]
+            - generic [ref=e5456]:
+              - generic [ref=e5458] [cursor=pointer]: 02:48:18
+              - generic [ref=e5459]:
+                - generic [ref=e5460]: uh create these kinds of uh diagrams but in the domain of open thinking instead of a closed domain like game of Go there's one more section within reinforcement learning that I wanted to cover and that is that of learning in unverifiable domains so so far all of the problems that we've looked at are in what's called verifiable domains that is any candidate solution we can score very easily against a concrete answer so for example answer is three and we can very easily score these Solutions against the
+                - generic [ref=e5461] [cursor=pointer]: 
+                - generic [ref=e5462]:
+                  - generic [ref=e5464] [cursor=pointer]: 
+                  - button [ref=e5467] [cursor=pointer]
+            - generic [ref=e5472]:
+              - generic [ref=e5474] [cursor=pointer]: 02:48:48
+              - generic [ref=e5475]:
+                - generic [ref=e5476]: answer of three either we require the models to like box in their answers and then we just check for equality of whatever is in the box with the answer or you can also use uh kind of what's called an llm judge so the llm judge looks at a solution and it gets the answer and just basically scores the solution for whether it's consistent with the answer or not and llms uh empirically are good enough at the current capability that they can do this fairly reliably so we can apply those kinds of techniques as well in any
+                - generic [ref=e5477] [cursor=pointer]: 
+                - generic [ref=e5478]:
+                  - generic [ref=e5480] [cursor=pointer]: 
+                  - button [ref=e5483] [cursor=pointer]
+            - generic [ref=e5488]:
+              - generic [ref=e5490] [cursor=pointer]: 02:49:16
+              - generic [ref=e5491]:
+                - generic [ref=e5492]: case we have a concrete answer and we're just checking Solutions again against it and we can do this automatically with no kind of humans in the loop the problem is that we can't apply the strategy in what's called unverifiable domains so usually these are for example creative writing tasks like write a joke about Pelicans or write a poem or summarize a paragraph or something like that in these kinds of domains it becomes harder to score our different solutions to this problem so for example writing a joke
+                - generic [ref=e5493] [cursor=pointer]: 
+                - generic [ref=e5494]:
+                  - generic [ref=e5496] [cursor=pointer]: 
+                  - button [ref=e5499] [cursor=pointer]
+            - generic [ref=e5504]:
+              - generic [ref=e5506] [cursor=pointer]: 02:49:42
+              - generic [ref=e5507]:
+                - generic [ref=e5508]: about Pelicans we can generate lots of different uh jokes of course that's fine for example we can go to chbt and we can get it to uh generate a joke about Pelicans uh so much stuff in their beaks because they don't bellan in backpacks what okay we can uh we can try something else why don't Pelicans ever pay for their drinks because they always B it to someone else haha okay so these models are not obviously not very good at humor actually I think it's pretty fascinating because I think humor is secretly very
+                - generic [ref=e5509] [cursor=pointer]: 
+                - generic [ref=e5510]:
+                  - generic [ref=e5512] [cursor=pointer]: 
+                  - button [ref=e5515] [cursor=pointer]
+            - generic [ref=e5520]:
+              - generic [ref=e5522] [cursor=pointer]: 02:50:15
+              - generic [ref=e5523]:
+                - generic [ref=e5524]: difficult and the model have the capability I think anyway in any case you could imagine creating lots of jokes the problem that we are facing is how do we score them now in principle we could of course get a human to look at all these jokes just like I did right now the problem with that is if you are doing reinforcement learning you're going to be doing many thousands of updates and for each update you want to be looking at say thousands of prompts and for each prompt you want to be potentially looking at looking at
+                - generic [ref=e5525] [cursor=pointer]: 
+                - generic [ref=e5526]:
+                  - generic [ref=e5528] [cursor=pointer]: 
+                  - button [ref=e5531] [cursor=pointer]
+            - generic [ref=e5536]:
+              - generic [ref=e5538] [cursor=pointer]: 02:50:43
+              - generic [ref=e5539]:
+                - generic [ref=e5540]: hundred or thousands of different kinds of generations and so there's just like way too many of these to look at and so um in principle you could have a human inspect all of them and score them and decide that okay maybe this one is funny and uh maybe this one is funny and this one is funny and we could train on them to get the model to become slightly better at jokes um in the context of pelicans at least um the problem is that it's just like way too much human time this is an unscalable strategy we need
+                - generic [ref=e5541] [cursor=pointer]: 
+                - generic [ref=e5542]:
+                  - generic [ref=e5544] [cursor=pointer]: 
+                  - button [ref=e5547] [cursor=pointer]
+            - generic [ref=e5552]:
+              - generic [ref=e5554] [cursor=pointer]: 02:51:12
+              - generic [ref=e5555]:
+                - generic [ref=e5556]: some kind of an automatic strategy for doing this and one sort of solution to this was proposed in this paper uh that introduced what's called reinforcement learning from Human feedback and so this was a paper from open at the time and many of these people are now um co-founders in anthropic um and this kind of proposed a approach for uh basically doing reinforcement learning in unverifiable domains so let's take a look at how that works so this is the cartoon diagram of the core ideas involved so as I
+                - generic [ref=e5557] [cursor=pointer]: 
+                - generic [ref=e5558]:
+                  - generic [ref=e5560] [cursor=pointer]: 
+                  - button [ref=e5563] [cursor=pointer]
+            - generic [ref=e5568]:
+              - generic [ref=e5570] [cursor=pointer]: 02:51:42
+              - generic [ref=e5571]:
+                - generic [ref=e5572]: mentioned the native approach is if we just set Infinity human time we could just run RL in these domains just fine so for example we can run RL as usual if I have Infinity humans I would I just want to do and these are just cartoon numbers I want to do 1,000 updates where each update will be on 1,000 prompts and in for each prompt we're going to have 1,000 roll outs that we're scoring so we can run RL with this kind of a setup the problem is in the process of doing this I will need to run one I will need to
+                - generic [ref=e5573] [cursor=pointer]: 
+                - generic [ref=e5574]:
+                  - generic [ref=e5576] [cursor=pointer]: 
+                  - button [ref=e5579] [cursor=pointer]
+            - generic [ref=e5584]:
+              - generic [ref=e5586] [cursor=pointer]: 02:52:13
+              - generic [ref=e5587]:
+                - generic [ref=e5588]: ask a human to evaluate a joke a total of 1 billion times and so that's a lot of people looking at really terrible jokes so we don't want to do that so instead we want to take the arlef approach so um in our Rel of approach we are kind of like the the core trick is that of indirection so we're going to involve humans just a little bit and the way we cheat is that we basically train a whole separate neural network that we call a reward model and this neural network will kind of like imitate human
+                - generic [ref=e5589] [cursor=pointer]: 
+                - generic [ref=e5590]:
+                  - generic [ref=e5592] [cursor=pointer]: 
+                  - button [ref=e5595] [cursor=pointer]
+            - generic [ref=e5600]:
+              - generic [ref=e5602] [cursor=pointer]: 02:52:44
+              - generic [ref=e5603]:
+                - generic [ref=e5604]: scores so we're going to ask humans to score um roll we're going to then imitate human scores using a neural network and this neural network will become a kind of simulator of human preferences and now that we have a neural network simulator we can do RL against it so instead of asking a real human we're asking a simulated human for their score of a joke as an example and so once we have a simulator we're often racist because we can query it as many times as we want to and it's all whole
+                - generic [ref=e5605] [cursor=pointer]: 
+                - generic [ref=e5606]:
+                  - generic [ref=e5608] [cursor=pointer]: 
+                  - button [ref=e5611] [cursor=pointer]
+            - generic [ref=e5616]:
+              - generic [ref=e5618] [cursor=pointer]: 02:53:16
+              - generic [ref=e5619]:
+                - generic [ref=e5620]: automatic process and we can now do reinforcement learning with respect to the simulator and the simulator as you might expect is not going to be a perfect human but if it's at least statistically similar to human judgment then you might expect that this will do something and in practice indeed uh it does so once we have a simulator we can do RL and everything works great so let me show you a cartoon diagram a little bit of what this process looks like although the details are not 100 like super important it's just a core idea of
+                - generic [ref=e5621] [cursor=pointer]: 
+                - generic [ref=e5622]:
+                  - generic [ref=e5624] [cursor=pointer]: 
+                  - button [ref=e5627] [cursor=pointer]
+            - generic [ref=e5632]:
+              - generic [ref=e5634] [cursor=pointer]: 02:53:43
+              - generic [ref=e5635]:
+                - generic [ref=e5636]: how this works so here I have a cartoon diagram of a hypothetical example of what training the reward model would look like so we have a prompt like write a joke about picans and then here we have five separate roll outs so these are all five different jokes just like this one now the first thing we're going to do is we are going to ask a human to uh order these jokes from the best to worst so this is uh so here this human thought that this joke is the best the funniest so number one joke this is
+                - generic [ref=e5637] [cursor=pointer]: 
+                - generic [ref=e5638]:
+                  - generic [ref=e5640] [cursor=pointer]: 
+                  - button [ref=e5643] [cursor=pointer]
+            - generic [ref=e5648]:
+              - generic [ref=e5650] [cursor=pointer]: 02:54:14
+              - generic [ref=e5651]:
+                - generic [ref=e5652]: number two joke number three joke four and five so this is the worst joke we're asking humans to order instead of give scores directly because it's a bit of an easier task it's easier for a human to give an ordering than to give precise scores now that is now the supervision for the model so the human has ordered them and that is kind of like their contribution to the training process but now separately what we're going to do is we're going to ask a reward model uh about its scoring of
+                - generic [ref=e5653] [cursor=pointer]: 
+                - generic [ref=e5654]:
+                  - generic [ref=e5656] [cursor=pointer]: 
+                  - button [ref=e5659] [cursor=pointer]
+            - generic [ref=e5664]:
+              - generic [ref=e5666] [cursor=pointer]: 02:54:41
+              - generic [ref=e5667]:
+                - generic [ref=e5668]: these jokes now the reward model is a whole separate neural network completely separate neural net um and it's also probably a transform uh but it's not a language model in the sense that it generates diverse language Etc it's just a scoring model so the reward model will take as an input The Prompt number one and number two a candidate joke so um those are the two inputs that go into the reward model so here for example the reward model would be taken this prompt and this joke now the output of a reward model is a single
+                - generic [ref=e5669] [cursor=pointer]: 
+                - generic [ref=e5670]:
+                  - generic [ref=e5672] [cursor=pointer]: 
+                  - button [ref=e5675] [cursor=pointer]
+            - generic [ref=e5680]:
+              - generic [ref=e5682] [cursor=pointer]: 02:55:14
+              - generic [ref=e5683]:
+                - generic [ref=e5684]: number and this number is thought of as a score and it can range for example from Z to one so zero would be the worst score and one would be the best score so here are some examples of what a hypothetical reward model at some stage in the training process would give uh s scoring to these jokes so 0.1 is a very low score 08 is a really high score and so on and so now um we compare the scores given by the reward model with uh the ordering given by the human and there's a precise mathematical way to
+                - generic [ref=e5685] [cursor=pointer]: 
+                - generic [ref=e5686]:
+                  - generic [ref=e5688] [cursor=pointer]: 
+                  - button [ref=e5691] [cursor=pointer]
+            - generic [ref=e5696]:
+              - generic [ref=e5698] [cursor=pointer]: 02:55:47
+              - generic [ref=e5699]:
+                - generic [ref=e5700]: actually calculate this uh basically set up a loss function and calculate a kind of like a correspondence here and uh update a model based on it but I just want to give you the intuition which is that as an example here for this second joke the the human thought that it was the funniest and the model kind of agreed right 08 is a relatively high score but this score should have been even higher right so after an update we would expect that maybe this score should have been will actually grow after an update of the network to be
+                - generic [ref=e5701] [cursor=pointer]: 
+                - generic [ref=e5702]:
+                  - generic [ref=e5704] [cursor=pointer]: 
+                  - button [ref=e5707] [cursor=pointer]
+            - generic [ref=e5712]:
+              - generic [ref=e5714] [cursor=pointer]: 02:56:15
+              - generic [ref=e5715]:
+                - generic [ref=e5716]: like say 081 or something um for this one here they actually are in a massive disagreement because the human thought that this was number two but here the the score is only 0.1 and so this score needs to be much higher so after an update on top of this um kind of a supervision this might grow a lot more like maybe it's 0.15 or something like that um and then here the human thought that this one was the worst joke but here the model actually gave it a fairly High number so you might expect that
+                - generic [ref=e5717] [cursor=pointer]: 
+                - generic [ref=e5718]:
+                  - generic [ref=e5720] [cursor=pointer]: 
+                  - button [ref=e5723] [cursor=pointer]
+            - generic [ref=e5728]:
+              - generic [ref=e5730] [cursor=pointer]: 02:56:45
+              - generic [ref=e5731]:
+                - generic [ref=e5732]: after the update uh this would come down to maybe 3 3.5 or something like that so basically we're doing what we did before we're slightly nudging the predictions from the models using a neural network training process and we're trying to make the reward model scores be consistent with human ordering and so um as we update the reward model on human data it becomes better and better simulator of the scores and orders uh that humans provide and then becomes kind of like the the neural the simulator of human
+                - generic [ref=e5733] [cursor=pointer]: 
+                - generic [ref=e5734]:
+                  - generic [ref=e5736] [cursor=pointer]: 
+                  - button [ref=e5739] [cursor=pointer]
+            - generic [ref=e5744]:
+              - generic [ref=e5746] [cursor=pointer]: 02:57:19
+              - generic [ref=e5747]:
+                - generic [ref=e5748]: preferences which we can then do RL against but critically we're not asking humans one billion times to look at a joke we're maybe looking at th000 prompts and five roll outs each so maybe 5,000 jokes that humans have to look at in total and they just give the ordering and then we're training the model to be consistent with that ordering and I'm skipping over the mathematical details but I just want you to understand a high level idea that uh this reward model is do is basically giving us this scour and
+                - generic [ref=e5749] [cursor=pointer]: 
+                - generic [ref=e5750]:
+                  - generic [ref=e5752] [cursor=pointer]: 
+                  - button [ref=e5755] [cursor=pointer]
+            - generic [ref=e5760]:
+              - generic [ref=e5762] [cursor=pointer]: 02:57:45
+              - generic [ref=e5763]:
+                - generic [ref=e5764]: we have a way of training it to be consistent with human orderings and that's how rhf works okay so that is the rough idea we basically train simulators of humans and RL with respect to those simulators now I want to talk about first the upside of reinforcement learning from Human feedback the first thing is that this allows us to run reinforcement learning which we know is incredibly powerful kind of set of techniques and it allows us to do it in arbitrary domains and including the ones that are unverifiable
+                - generic [ref=e5765] [cursor=pointer]: 
+                - generic [ref=e5766]:
+                  - generic [ref=e5768] [cursor=pointer]: 
+                  - button [ref=e5771] [cursor=pointer]
+            - generic [ref=e5776]:
+              - generic [ref=e5778] [cursor=pointer]: 02:58:16
+              - generic [ref=e5779]:
+                - generic [ref=e5780]: so things like summarization and poem writing joke writing or any other creative writing really uh in domains outside of math and code Etc now empirically what we see when we actually apply rhf is that this is a way to improve the performance of the model and uh I have a top answer for why that might be but I don't actually know that it is like super well established on like why this is you can empirically observe that when you do rhf correctly the models you get are just like a little bit better um but as to why is I
+                - generic [ref=e5781] [cursor=pointer]: 
+                - generic [ref=e5782]:
+                  - generic [ref=e5784] [cursor=pointer]: 
+                  - button [ref=e5787] [cursor=pointer]
+            - generic [ref=e5792]:
+              - generic [ref=e5794] [cursor=pointer]: 02:58:46
+              - generic [ref=e5795]:
+                - generic [ref=e5796]: think like not as clear so here's my best guess my best guess is that this is possibly mostly due to the discriminator generator Gap what that means is that in many cases it is significantly easier to discriminate than to generate for humans so in particular an example of this is um in when we do supervised fine-tuning right sft we're asking humans to generate the ideal assistant response and in many cases here um as I've shown it uh the ideal response is very simple to write but in many cases might not be so for
+                - generic [ref=e5797] [cursor=pointer]: 
+                - generic [ref=e5798]:
+                  - generic [ref=e5800] [cursor=pointer]: 
+                  - button [ref=e5803] [cursor=pointer]
+            - generic [ref=e5808]:
+              - generic [ref=e5810] [cursor=pointer]: 02:59:22
+              - generic [ref=e5811]:
+                - generic [ref=e5812]: example in summarization or poem writing or joke writing like how are you as a human assist as a human labeler um supposed to give the ideal response in these cases it requires creative human writing to do that and so rhf kind of sidesteps this because we get um we get to ask people a significantly easier question as a data labelers they're not asked to write poems directly they're just given five poems from the model and they're just asked to order them and so that's just a much easier task for a
+                - generic [ref=e5813] [cursor=pointer]: 
+                - generic [ref=e5814]:
+                  - generic [ref=e5816] [cursor=pointer]: 
+                  - button [ref=e5819] [cursor=pointer]
+            - generic [ref=e5824]:
+              - generic [ref=e5826] [cursor=pointer]: 02:59:51
+              - generic [ref=e5827]:
+                - generic [ref=e5828]: human labeler to do and so what I think this allows you to do basically is it um it kind of like allows a lot more higher accuracy data because we're not asking people to do the generation task which can be extremely difficult like we're not asking them to do creative writing we're just trying to get them to distinguish between creative writings and uh find the ones that are best and that is the signal that humans are providing just the ordering and that is their input into the system and then the
+                - generic [ref=e5829] [cursor=pointer]: 
+                - generic [ref=e5830]:
+                  - generic [ref=e5832] [cursor=pointer]: 
+                  - button [ref=e5835] [cursor=pointer]
+            - generic [ref=e5840]:
+              - generic [ref=e5842] [cursor=pointer]: 03:00:20
+              - generic [ref=e5843]:
+                - generic [ref=e5844]: system in rhf just discovers the kinds of responses that would be graded well by humans and so that step of indirection allows the models to become a bit better so that is the upside of our LF it allows us to run RL it empirically results in better models and it allows uh people to contribute their supervision uh even without having to do extremely difficult tasks um in the case of writing ideal responses unfortunately our HF also comes with significant downsides and so um the main one is that basically we are doing reinforcement
+                - generic [ref=e5845] [cursor=pointer]: 
+                - generic [ref=e5846]:
+                  - generic [ref=e5848] [cursor=pointer]: 
+                  - button [ref=e5851] [cursor=pointer]
+            - generic [ref=e5856]:
+              - generic [ref=e5858] [cursor=pointer]: 03:00:56
+              - generic [ref=e5859]:
+                - generic [ref=e5860]: learning not with respect to humans and actual human judgment but with respect to a lossy simulation of humans right and this lossy simulation could be misleading because it's just a it's just a simulation right it's just a language model that's kind of outputting scores and it might not perfectly reflect the opinion of an actual human with an actual brain in all the possible different cases so that's number one which is actually something even more subtle and devious going on that uh
+                - generic [ref=e5861] [cursor=pointer]: 
+                - generic [ref=e5862]:
+                  - generic [ref=e5864] [cursor=pointer]: 
+                  - button [ref=e5867] [cursor=pointer]
+            - generic [ref=e5872]:
+              - generic [ref=e5874] [cursor=pointer]: 03:01:21
+              - generic [ref=e5875]:
+                - generic [ref=e5876]: really dramatically holds back our LF as a technique that we can really scale to significantly um kind of Smart Systems and that is that reinforcement learning is extremely good at discovering a way to game the model to game the simulation so this reward model that we're constructing here that gives the course these models are Transformers these Transformers are massive neurals they have billions of parameters and they imitate humans but they do so in a kind of like a simulation way now the problem
+                - generic [ref=e5877] [cursor=pointer]: 
+                - generic [ref=e5878]:
+                  - generic [ref=e5880] [cursor=pointer]: 
+                  - button [ref=e5883] [cursor=pointer]
+            - generic [ref=e5888]:
+              - generic [ref=e5890] [cursor=pointer]: 03:01:54
+              - generic [ref=e5891]:
+                - generic [ref=e5892]: is that these are massive complicated systems right there's a billion parameters here that are outputting a single score it turns out that there are ways to gain these models you can find kinds of inputs that were not part of their training set and these inputs inexplicably get very high scores but in a fake way so very often what you find if you run our lch for very long so for example if we do 1,000 updates which is like say a lot of updates you might expect that your jokes are getting better and that you're getting like real
+                - generic [ref=e5893] [cursor=pointer]: 
+                - generic [ref=e5894]:
+                  - generic [ref=e5896] [cursor=pointer]: 
+                  - button [ref=e5899] [cursor=pointer]
+            - generic [ref=e5904]:
+              - generic [ref=e5906] [cursor=pointer]: 03:02:27
+              - generic [ref=e5907]:
+                - generic [ref=e5908]: bangers about Pelicans but that's not EXA exactly what happens what happens is that uh in the first few hundred steps the jokes about Pelicans are probably improving a little bit and then they actually dramatically fall off the cliff and you start to get extremely nonsensical results like for example you start to get um the top joke about Pelicans starts to be the and this makes no sense right like when you look at it why should this be a top joke but when you take the the and you plug it into your reward model you'd
+                - generic [ref=e5909] [cursor=pointer]: 
+                - generic [ref=e5910]:
+                  - generic [ref=e5912] [cursor=pointer]: 
+                  - button [ref=e5915] [cursor=pointer]
+            - generic [ref=e5920]:
+              - generic [ref=e5922] [cursor=pointer]: 03:02:56
+              - generic [ref=e5923]:
+                - generic [ref=e5924]: expect score of zero but actually the reward model loves this as a joke it will tell you that the the the theth is a score of 1. Z this is a top joke and this makes no sense right but it's because these models are just simulations of humans and they're massive neural lots and you can find inputs at the bottom that kind of like get into the part of the input space that kind of gives you nonsensical results these examples are what's called adversarial examples and I'm not going to go into the topic too much but these
+                - generic [ref=e5925] [cursor=pointer]: 
+                - generic [ref=e5926]:
+                  - generic [ref=e5928] [cursor=pointer]: 
+                  - button [ref=e5931] [cursor=pointer]
+            - generic [ref=e5936]:
+              - generic [ref=e5938] [cursor=pointer]: 03:03:24
+              - generic [ref=e5939]:
+                - generic [ref=e5940]: are adversarial inputs to the model they are specific little inputs that kind of go between the nooks and crannies of the model and give nonsensical results at the top now here's what you might imagine doing you say okay the the the is obviously not score of one um it's obviously a low score so let's take the the the the the let's add it to the data set and give it an ordering that is extremely bad like a score of five and indeed your model will learn that the D should have a very low score and it will
+                - generic [ref=e5941] [cursor=pointer]: 
+                - generic [ref=e5942]:
+                  - generic [ref=e5944] [cursor=pointer]: 
+                  - button [ref=e5947] [cursor=pointer]
+            - generic [ref=e5952]:
+              - generic [ref=e5954] [cursor=pointer]: 03:03:52
+              - generic [ref=e5955]:
+                - generic [ref=e5956]: give it score of zero the problem is that there will always be basically infinite number of nonsensical adversarial examples hiding in the model if you iterate this process many times and you keep adding nonsensical stuff to your reward model and giving it very low scores you can you'll never win the game uh you can do this many many rounds and reinforcement learning if you run it long enough will always find a way to gain the model it will discover adversarial examples it will get get really high scores uh with nonsensical
+                - generic [ref=e5957] [cursor=pointer]: 
+                - generic [ref=e5958]:
+                  - generic [ref=e5960] [cursor=pointer]: 
+                  - button [ref=e5963] [cursor=pointer]
+            - generic [ref=e5968]:
+              - generic [ref=e5970] [cursor=pointer]: 03:04:21
+              - generic [ref=e5971]:
+                - generic [ref=e5972]: results and fundamentally this is because our scoring function is a giant neural nut and RL is extremely good at finding just the ways to trick it uh so long story short you always run rhf put for maybe a few hundred updates the model is getting better and then you have to crop it and you are done you can't run too much against this reward model because the optimization will start to game it and you basically crop it and you call it and you ship it um and uh you can improve the reward model
+                - generic [ref=e5973] [cursor=pointer]: 
+                - generic [ref=e5974]:
+                  - generic [ref=e5976] [cursor=pointer]: 
+                  - button [ref=e5979] [cursor=pointer]
+            - generic [ref=e5984]:
+              - generic [ref=e5986] [cursor=pointer]: 03:04:56
+              - generic [ref=e5987]:
+                - generic [ref=e5988]: but you kind of like come across these situations eventually at some point so rhf basically what I usually say is that RF is not RL and what I mean by that is I mean RF is RL obviously but it's not RL in the magical sense this is not RL that you can run indefinitely these kinds of problems like where you are getting con correct answer you cannot gain this as easily you either got the correct answer or you didn't and the scoring function is much much simpler you're just looking at the
+                - generic [ref=e5989] [cursor=pointer]: 
+                - generic [ref=e5990]:
+                  - generic [ref=e5992] [cursor=pointer]: 
+                  - button [ref=e5995] [cursor=pointer]
+            - generic [ref=e6000]:
+              - generic [ref=e6002] [cursor=pointer]: 03:05:25
+              - generic [ref=e6003]:
+                - generic [ref=e6004]: boxed area and seeing if the result is correct so it's very difficult to gain these functions but uh gaming a reward model is possible now in these verifiable domains you can run RL indefinitely you could run for tens of thousands hundreds of thousands of steps and discover all kinds of really crazy strategies that we might not even ever think about of Performing really well for all these problems in the game of Go there's no way to to beat to basically game uh the winning of a game or the
+                - generic [ref=e6005] [cursor=pointer]: 
+                - generic [ref=e6006]:
+                  - generic [ref=e6008] [cursor=pointer]: 
+                  - button [ref=e6011] [cursor=pointer]
+            - generic [ref=e6016]:
+              - generic [ref=e6018] [cursor=pointer]: 03:05:53
+              - generic [ref=e6019]:
+                - generic [ref=e6020]: losing of a game we have a perfect simulator we know all the different uh where all the stones are placed and we can calculate uh whether someone has won or not there's no way to gain that and so you can do RL indefinitely and you can eventually be beat even leol but with models like this which are gameable you cannot repeat this process indefinitely so I kind of see rhf as not real RL because the reward function is gameable so it's kind of more like in the realm of like little fine-tuning
+                - generic [ref=e6021] [cursor=pointer]: 
+                - generic [ref=e6022]:
+                  - generic [ref=e6024] [cursor=pointer]: 
+                  - button [ref=e6027] [cursor=pointer]
+            - generic [ref=e6032]:
+              - generic [ref=e6034] [cursor=pointer]: 03:06:23
+              - generic [ref=e6035]:
+                - generic [ref=e6036]: it's a little it's a little Improvement but it's not something that is fundamentally set up correctly where you can insert more compute run for longer and get much better and magical results so it's it's uh it's not RL in that sense it's not RL in the sense that it lacks magic um it can find you in your model and get a better performance and indeed if we go back to chat GPT the GPT 40 model has gone through rhf because it works well but it's just not RL in the same sense rlf is like a little fine
+                - generic [ref=e6037] [cursor=pointer]: 
+                - generic [ref=e6038]:
+                  - generic [ref=e6040] [cursor=pointer]: 
+                  - button [ref=e6043] [cursor=pointer]
+            - generic [ref=e6048]:
+              - generic [ref=e6050] [cursor=pointer]: 03:06:55
+              - generic [ref=e6051]:
+                - generic [ref=e6052]: tune that slightly improves your model is maybe like the way I would think about it okay so that's most of the technical content that I wanted to cover I took you through the three major stages and paradigms of training these models pre-training supervised fine tuning and reinforcement learning and I showed you that they Loosely correspond to the process we already use for teaching children and so in particular we talked about pre-training being sort of like the basic knowledge acquisition of reading Exposition supervised fine
+                - generic [ref=e6053] [cursor=pointer]: 
+                - generic [ref=e6054]:
+                  - generic [ref=e6056] [cursor=pointer]: 
+                  - button [ref=e6059] [cursor=pointer]
+            - generic [ref=e6064]:
+              - generic [ref=e6066] [cursor=pointer]: 03:07:21
+              - generic [ref=e6067]:
+                - generic [ref=e6068]: tuning being the process of looking at lots and lots of worked examples and imitating experts and practice problems the only difference is that we now have to effectively write textbooks for llms and AIS across all the disciplines of human knowledge and also in all the cases where we actually would like them to work like code and math and you know basically all the other disciplines so we're in the process of writing textbooks for them refining all the algorithms that I've presented on the
+                - generic [ref=e6069] [cursor=pointer]: 
+                - generic [ref=e6070]:
+                  - generic [ref=e6072] [cursor=pointer]: 
+                  - button [ref=e6075] [cursor=pointer]
+            - generic [ref=e6080]:
+              - generic [ref=e6082] [cursor=pointer]: 03:07:49
+              - generic [ref=e6083]:
+                - generic [ref=e6084]: high level and then of course doing a really really good job at the execution of training these models at scale and efficiently so in particular I didn't go into too many details but these are extremely large and complicated distributed uh sort of um jobs that have to run over tens of thousands or even hundreds of thousands of gpus and the engineering that goes into this is really at the stateof the art of what's possible with computers at that scale so I didn't cover that aspect too much
+                - generic [ref=e6085] [cursor=pointer]: 
+                - generic [ref=e6086]:
+                  - generic [ref=e6088] [cursor=pointer]: 
+                  - button [ref=e6091] [cursor=pointer]
+            - generic [ref=e6096]:
+              - generic [ref=e6098] [cursor=pointer]: 03:08:19
+              - generic [ref=e6099]:
+                - generic [ref=e6100]: but um this is very kind of serious and they were underlying all these very simple algorithms ultimately now I also talked about sort of like the theory of mind a little bit of these models and the thing I want you to take away is that these models are really good but they're extremely useful as tools for your work you shouldn't uh sort of trust them fully and I showed you some examples of that even though we have mitigations for hallucinations the models are not perfect and they will hallucinate still it's gotten better
+                - generic [ref=e6101] [cursor=pointer]: 
+                - generic [ref=e6102]:
+                  - generic [ref=e6104] [cursor=pointer]: 
+                  - button [ref=e6107] [cursor=pointer]
+            - generic [ref=e6112]:
+              - generic [ref=e6114] [cursor=pointer]: 03:08:47
+              - generic [ref=e6115]:
+                - generic [ref=e6116]: over time and it will continue to get better but they can hallucinate in other words in in addition to that I covered kind of like what I call the Swiss cheese uh sort of model of llm capabilities that you should have in your mind the models are incredibly good across so many different disciplines but then fail randomly almost in some unique cases so for example what is bigger 9.11 or 9.9 like the model doesn't know but simultaneously it can turn around and solve Olympiad questions and so this is
+                - generic [ref=e6117] [cursor=pointer]: 
+                - generic [ref=e6118]:
+                  - generic [ref=e6120] [cursor=pointer]: 
+                  - button [ref=e6123] [cursor=pointer]
+            - generic [ref=e6128]:
+              - generic [ref=e6130] [cursor=pointer]: 03:09:14
+              - generic [ref=e6131]:
+                - generic [ref=e6132]: a hole in the Swiss cheese and there are many of them and you don't want to trip over them so don't um treat these models as infallible models check their work use them as tools use them for inspiration use them for the first draft but uh work with them as tools and be ultimately respons responsible for the you know product of your work and that's roughly what I wanted to talk about this is how they're trained and this is what they are let's now turn to what are some of the future
+                - generic [ref=e6133] [cursor=pointer]: 
+                - generic [ref=e6134]:
+                  - generic [ref=e6136] [cursor=pointer]: 
+                  - button [ref=e6139] [cursor=pointer]
+            - generic [ref=e6144]:
+              - generic [ref=e6146] [cursor=pointer]: 03:09:44
+              - generic [ref=e6147]:
+                - generic [ref=e6148]: capabilities of these models uh probably what's coming down the pipe and also where can you find these models I have a few blow points on some of the things that you can expect coming down the pipe the first thing you'll notice is that the models will very rapidly become multimodal everything I talked about above concerned text but very soon we'll have llms that can not just handle text but they can also operate natively and very easily over audio so they can hear and speak and also images so they can
+                - generic [ref=e6149] [cursor=pointer]: 
+                - generic [ref=e6150]:
+                  - generic [ref=e6152] [cursor=pointer]: 
+                  - button [ref=e6155] [cursor=pointer]
+            - generic [ref=e6160]:
+              - generic [ref=e6162] [cursor=pointer]: 03:10:10
+              - generic [ref=e6163]:
+                - generic [ref=e6164]: see and paint and we're already seeing the beginnings of all of this uh but this will be all done natively inside inside the language model and this will enable kind of like natural conversations and roughly speaking the reason that this is actually no different from everything we've covered above is that as a baseline you can tokenize audio and images and apply the exact same approaches of everything that we've talked about above so it's not a fundamental change it's just uh it's
+                - generic [ref=e6165] [cursor=pointer]: 
+                - generic [ref=e6166]:
+                  - generic [ref=e6168] [cursor=pointer]: 
+                  - button [ref=e6171] [cursor=pointer]
+            - generic [ref=e6176]:
+              - generic [ref=e6178] [cursor=pointer]: 03:10:36
+              - generic [ref=e6179]:
+                - generic [ref=e6180]: just a to we have to add some tokens so as an example for tokenizing audio we can look at slices of the spectrogram of the audio signal and we can tokenize that and just add more tokens that suddenly represent audio and just add them into the context windows and train on them just like above the same for images we can use patches and we can separately tokenize patches and then what is an image an image is just a sequence of tokens and this actually kind of works and there's a lot of early work in this direction and so we can
+                - generic [ref=e6181] [cursor=pointer]: 
+                - generic [ref=e6182]:
+                  - generic [ref=e6184] [cursor=pointer]: 
+                  - button [ref=e6187] [cursor=pointer]
+            - generic [ref=e6192]:
+              - generic [ref=e6194] [cursor=pointer]: 03:11:07
+              - generic [ref=e6195]:
+                - generic [ref=e6196]: just create streams of tokens that are representing audio images as well as text and interpers them and handle them all simultaneously in a single model so that's one example of multimodality uh second something that people are very interested in is currently most of the work is that we're handing individual tasks to the models on kind of like a silver platter like please solve this task for me and the model sort of like does this little task but it's up to us to still sort of like organize a coherent execution of
+                - generic [ref=e6197] [cursor=pointer]: 
+                - generic [ref=e6198]:
+                  - generic [ref=e6200] [cursor=pointer]: 
+                  - button [ref=e6203] [cursor=pointer]
+            - generic [ref=e6208]:
+              - generic [ref=e6210] [cursor=pointer]: 03:11:35
+              - generic [ref=e6211]:
+                - generic [ref=e6212]: tasks to perform jobs and the models are not yet at the capability required to do this in a coherent error correcting way over long periods of time so they're not able to fully string together tasks to perform these longer running jobs but they're getting there and this is improving uh over time but uh probably what's going to happen here is we're going to start to see what's called agents which perform tasks over time and you you supervise them and you watch their work and they come up to once in a
+                - generic [ref=e6213] [cursor=pointer]: 
+                - generic [ref=e6214]:
+                  - generic [ref=e6216] [cursor=pointer]: 
+                  - button [ref=e6219] [cursor=pointer]
+            - generic [ref=e6224]:
+              - generic [ref=e6226] [cursor=pointer]: 03:12:05
+              - generic [ref=e6227]:
+                - generic [ref=e6228]: while report progress and so on so we're going to see more long running agents uh tasks that don't just take you know a few seconds of response but many tens of seconds or even minutes or hours over time uh but these uh models are not infallible as we talked about above so all of this will require supervision so for example in factories people talk about the human to robot ratio uh for automation I think we're going to see something similar in the digital space where we are going to be talking about
+                - generic [ref=e6229] [cursor=pointer]: 
+                - generic [ref=e6230]:
+                  - generic [ref=e6232] [cursor=pointer]: 
+                  - button [ref=e6235] [cursor=pointer]
+            - generic [ref=e6240]:
+              - generic [ref=e6242] [cursor=pointer]: 03:12:31
+              - generic [ref=e6243]:
+                - generic [ref=e6244]: human to agent ratios where humans becomes a lot more supervisors of agent tasks um in the digital domain uh next um I think everything is going to become a lot more pervasive and invisible so it's kind of like integrated into the tools and everywhere um and in addition kind of like computer using so right now these models aren't able to take actions on your behalf but I think this is a separate bullet point um if you saw chpt launch the operator then uh that's one early example of that
+                - generic [ref=e6245] [cursor=pointer]: 
+                - generic [ref=e6246]:
+                  - generic [ref=e6248] [cursor=pointer]: 
+                  - button [ref=e6251] [cursor=pointer]
+            - generic [ref=e6256]:
+              - generic [ref=e6258] [cursor=pointer]: 03:13:04
+              - generic [ref=e6259]:
+                - generic [ref=e6260]: where you can actually hand off control to the model to perform you know keyboard and mouse actions on your behalf so that's also something that that I think is very interesting the last point I have here is just a general comment that there's still a lot of research to potentially do in this domain main one example of that uh is something along the lines of test time training so remember that everything we've done above and that we talked about has two major stages there's first
+                - generic [ref=e6261] [cursor=pointer]: 
+                - generic [ref=e6262]:
+                  - generic [ref=e6264] [cursor=pointer]: 
+                  - button [ref=e6267] [cursor=pointer]
+            - generic [ref=e6272]:
+              - generic [ref=e6274] [cursor=pointer]: 03:13:27
+              - generic [ref=e6275]:
+                - generic [ref=e6276]: the training stage where we tune the parameters of the model to perform the tasks well once we get the parameters we fix them and then we deploy the model for inference from there the model is fixed it doesn't change anymore it doesn't learn from all the stuff that it's doing a test time it's a fixed um number of parameters and the only thing that is changing is now the token inside the context windows and so the only type of learning or test time learning that the model has access to is the in
+                - generic [ref=e6277] [cursor=pointer]: 
+                - generic [ref=e6278]:
+                  - generic [ref=e6280] [cursor=pointer]: 
+                  - button [ref=e6283] [cursor=pointer]
+            - generic [ref=e6288]:
+              - generic [ref=e6290] [cursor=pointer]: 03:13:54
+              - generic [ref=e6291]:
+                - generic [ref=e6292]: context learning of its uh kind of like uh dynamically adjustable context window depending on like what it's doing at test time so but I think this is still different from humans who actually are able to like actually learn uh depending on what they're doing especially when you sleep for example like your brain is updating your parameters or something like that right so there's no kind of equivalent of that currently in these models and tools so there's a lot of like um more wonky ideas I think that
+                - generic [ref=e6293] [cursor=pointer]: 
+                - generic [ref=e6294]:
+                  - generic [ref=e6296] [cursor=pointer]: 
+                  - button [ref=e6299] [cursor=pointer]
+            - generic [ref=e6304]:
+              - generic [ref=e6306] [cursor=pointer]: 03:14:18
+              - generic [ref=e6307]:
+                - generic [ref=e6308]: are to be explored still and uh in particular I think this will be necessary because the context window is a finite and precious resource and especially once we start to tackle very long running multimodal tasks and we're putting in videos and these token windows will basically start to grow extremely large like not thousands or even hundreds of thousands but significantly beyond that and the only trick uh the only kind of trick we have Avail to us right now is to make the context Windows longer but I think that
+                - generic [ref=e6309] [cursor=pointer]: 
+                - generic [ref=e6310]:
+                  - generic [ref=e6312] [cursor=pointer]: 
+                  - button [ref=e6315] [cursor=pointer]
+            - generic [ref=e6320]:
+              - generic [ref=e6322] [cursor=pointer]: 03:14:46
+              - generic [ref=e6323]:
+                - generic [ref=e6324]: that approach by itself will will not will not scale to actual long running tasks that are multimodal over time and so I think new ideas are needed in some of those disciplines um in some of those kind of cases in the main where these tasks are going to require very long contexts so those are some examples of some of the things you can um expect coming down the pipe let's now turn to where you can actually uh kind of keep track of this progress and um you know be up to date with the latest and grest
+                - generic [ref=e6325] [cursor=pointer]: 
+                - generic [ref=e6326]:
+                  - generic [ref=e6328] [cursor=pointer]: 
+                  - button [ref=e6331] [cursor=pointer]
+            - generic [ref=e6336]:
+              - generic [ref=e6338] [cursor=pointer]: 03:15:14
+              - generic [ref=e6339]:
+                - generic [ref=e6340]: of what's happening in the field so I would say the three resources that I have consistently used to stay up to date are number one El Marina uh so let me show you El Marina this is basically an llm leader board and it ranks all the top models and the ranking is based on human comparisons so humans prompt these models and they get to judge which one gives a better answer they don't know which model is which they're just looking at which model is the better answer and you can calculate a ranking
+                - generic [ref=e6341] [cursor=pointer]: 
+                - generic [ref=e6342]:
+                  - generic [ref=e6344] [cursor=pointer]: 
+                  - button [ref=e6347] [cursor=pointer]
+            - generic [ref=e6352]:
+              - generic [ref=e6354] [cursor=pointer]: 03:15:43
+              - generic [ref=e6355]:
+                - generic [ref=e6356]: and then you get some results and so what you can hear is what you can see here is the different organizations like Google Gemini for example that produce these models when you click on any one of these it takes you to the place where that model is hosted and then here we see Google is currently on top with open AI right behind here we see deep seek in position number three now the reason this is a big deal is the last column here you see license deep seek is an MIT license model it's open weights anyone can use
+                - generic [ref=e6357] [cursor=pointer]: 
+                - generic [ref=e6358]:
+                  - generic [ref=e6360] [cursor=pointer]: 
+                  - button [ref=e6363] [cursor=pointer]
+            - generic [ref=e6368]:
+              - generic [ref=e6370] [cursor=pointer]: 03:16:11
+              - generic [ref=e6371]:
+                - generic [ref=e6372]: these weights uh anyone can download them anyone can host their own version of Deep seek and they can use it in what whatever way they like and so it's not a proprietary model that you don't have access to it's it's basically an open weight release and so this is kind of unprecedented that a model this strong was released with open weights so pretty cool from the team next up we have a few more models from Google and open Ai and then when you continue to scroll down you start to see some other Usual
+                - generic [ref=e6373] [cursor=pointer]: 
+                - generic [ref=e6374]:
+                  - generic [ref=e6376] [cursor=pointer]: 
+                  - button [ref=e6379] [cursor=pointer]
+            - generic [ref=e6384]:
+              - generic [ref=e6386] [cursor=pointer]: 03:16:37
+              - generic [ref=e6387]:
+                - generic [ref=e6388]: Suspects so xai here anthropic with son it uh here at number 14 and um then meta with llama over here so llama similar to deep seek is an open weights model and so uh but it's down here as opposed to up here now I will say that this leaderboard was really good for a long time I do think that in the last few months it's become a little bit gamed um and I don't trust it as much as I used to I think um just empirically I feel like a lot of people for example are using a Sonet from anthropic and
+                - generic [ref=e6389] [cursor=pointer]: 
+                - generic [ref=e6390]:
+                  - generic [ref=e6392] [cursor=pointer]: 
+                  - button [ref=e6395] [cursor=pointer]
+            - generic [ref=e6400]:
+              - generic [ref=e6402] [cursor=pointer]: 03:17:15
+              - generic [ref=e6403]:
+                - generic [ref=e6404]: that it's a really good model so but that's all the way down here um in number 14 and conversely I think not as many people are using Gemini but it's racking really really high uh so I think use this as a first pass uh but uh sort of try out a few of the models for your tasks and see which one performs better the second thing that I would point to is the uh AI news uh newsletter so AI news is not very creatively named but it is a very good newsletter produced by swix and friends so thank you for
+                - generic [ref=e6405] [cursor=pointer]: 
+                - generic [ref=e6406]:
+                  - generic [ref=e6408] [cursor=pointer]: 
+                  - button [ref=e6411] [cursor=pointer]
+            - generic [ref=e6416]:
+              - generic [ref=e6418] [cursor=pointer]: 03:17:46
+              - generic [ref=e6419]:
+                - generic [ref=e6420]: maintaining it and it's been very helpful to me because it is extremely comprehensive so if you go to archives uh you see that it's produced almost every other day and um it is very comprehensive and some of it is written by humans and curated by humans but a lot of it is constructed automatically with llms so you'll see that these are very comprehensive and you're probably not missing anything major if you go through it of course you're probably not going to go through it because it's so long but I do think
+                - generic [ref=e6421] [cursor=pointer]: 
+                - generic [ref=e6422]:
+                  - generic [ref=e6424] [cursor=pointer]: 
+                  - button [ref=e6427] [cursor=pointer]
+            - generic [ref=e6432]:
+              - generic [ref=e6434] [cursor=pointer]: 03:18:12
+              - generic [ref=e6435]:
+                - generic [ref=e6436]: that these summaries all the way up top are quite good and I think have some human oversight uh so this has been very helpful to me and the last thing I would point to is just X and Twitter uh a lot of um AI happens on X and so I would just follow people who you like and trust and get all your latest and greatest uh on X as well so those are the major places that have worked for me over time and finally a few words on where you can find the models and where can you use them so the first one I would say is for any of the biggest
+                - generic [ref=e6437] [cursor=pointer]: 
+                - generic [ref=e6438]:
+                  - generic [ref=e6440] [cursor=pointer]: 
+                  - button [ref=e6443] [cursor=pointer]
+            - generic [ref=e6448]:
+              - generic [ref=e6450] [cursor=pointer]: 03:18:41
+              - generic [ref=e6451]:
+                - generic [ref=e6452]: proprietary models you just have to go to the website of that LM provider so for example for open a that's uh chat I believe actually works now uh so that's for open AI now for or you know for um for Gemini I think it's gem. google.com or AI Studio I think they have two for some reason that I don't fly understand no one does um for the open weights models like deep SE CL Etc you have to go to some kind of an inference provider of LMS so my favorite one is together together. a and I showed you that when
+                - generic [ref=e6453] [cursor=pointer]: 
+                - generic [ref=e6454]:
+                  - generic [ref=e6456] [cursor=pointer]: 
+                  - button [ref=e6459] [cursor=pointer]
+            - generic [ref=e6464]:
+              - generic [ref=e6466] [cursor=pointer]: 03:19:12
+              - generic [ref=e6467]:
+                - generic [ref=e6468]: you go to the playground of together. a then you can sort of pick lots of different models and all of these are open models of different types and you can talk to them here as an example um now if you'd like to use a base model like um you know a base model then this is where I think it's not as common to find base models even on these inference providers they are all targeting assistants and chat and so I think even here I can't I couldn't see base models here so for base models I
+                - generic [ref=e6469] [cursor=pointer]: 
+                - generic [ref=e6470]:
+                  - generic [ref=e6472] [cursor=pointer]: 
+                  - button [ref=e6475] [cursor=pointer]
+            - generic [ref=e6480]:
+              - generic [ref=e6482] [cursor=pointer]: 03:19:40
+              - generic [ref=e6483]:
+                - generic [ref=e6484]: usually go to hyperbolic because they serve my llama 3.1 base and I love that model and you can just talk to it here so as far as I know this is this is a good place for a base model and I wish more people hosted base models because they are useful and interesting to work with in some cases finally you can also take some of the models that are smaller and you can run them locally and so for example deep seek the biggest model you're not going to be able to run locally on your MacBook but there are
+                - generic [ref=e6485] [cursor=pointer]: 
+                - generic [ref=e6486]:
+                  - generic [ref=e6488] [cursor=pointer]: 
+                  - button [ref=e6491] [cursor=pointer]
+            - generic [ref=e6496]:
+              - generic [ref=e6498] [cursor=pointer]: 03:20:08
+              - generic [ref=e6499]:
+                - generic [ref=e6500]: smaller versions of the deep seek model that are what's called distilled and then also you can run these models at smaller Precision so not at the native Precision of for example fp8 on deep seek or you know bf16 llama but much much lower than that um and don't worry if you don't fully understand those details but you can run smaller versions that have been distilled and then at even lower precision and then you can fit them on your uh computer and so you can actually run pretty okay models on
+                - generic [ref=e6501] [cursor=pointer]: 
+                - generic [ref=e6502]:
+                  - generic [ref=e6504] [cursor=pointer]: 
+                  - button [ref=e6507] [cursor=pointer]
+            - generic [ref=e6512]:
+              - generic [ref=e6514] [cursor=pointer]: 03:20:35
+              - generic [ref=e6515]:
+                - generic [ref=e6516]: your laptop and my favorite I think place I go to usually is LM studio uh which is basically an app you can get and I think it kind of actually looks really ugly and it's I don't like that it shows you all these models that are basically not that useful like everyone just wants to run deep seek so I don't know why they give you these 500 different types of models they're really complicated to search for and you have to choose different distillations and different uh precisions and it's all
+                - generic [ref=e6517] [cursor=pointer]: 
+                - generic [ref=e6518]:
+                  - generic [ref=e6520] [cursor=pointer]: 
+                  - button [ref=e6523] [cursor=pointer]
+            - generic [ref=e6528]:
+              - generic [ref=e6530] [cursor=pointer]: 03:20:58
+              - generic [ref=e6531]:
+                - generic [ref=e6532]: really confusing but once you actually understand how it works and that's a whole separate video then you can actually load up a model like here I loaded up a llama 3 uh2 instruct 1 billion and um you can just talk to it so I ask for Pelican jokes and I can ask for another one and it gives me another one Etc all of this that happens here is locally on your computer so we're not actually going to anywhere anyone else this is running on the GPU on the MacBook Pro so that's very nice and you
+                - generic [ref=e6533] [cursor=pointer]: 
+                - generic [ref=e6534]:
+                  - generic [ref=e6536] [cursor=pointer]: 
+                  - button [ref=e6539] [cursor=pointer]
+            - generic [ref=e6544]:
+              - generic [ref=e6546] [cursor=pointer]: 03:21:27
+              - generic [ref=e6547]:
+                - generic [ref=e6548]: can then eject the model when you're done and that frees up the ram so LM studio is probably like my favorite one even though I don't I think it's got a lot of uiux issues and it's really geared towards uh professionals almost uh but if you watch some videos on YouTube I think you can figure out how to how to use this interface uh so those are a few words on where to find them so let me now loop back around to where we started the question was when we go to chashi pta.com and we enter some kind of a
+                - generic [ref=e6549] [cursor=pointer]: 
+                - generic [ref=e6550]:
+                  - generic [ref=e6552] [cursor=pointer]: 
+                  - button [ref=e6555] [cursor=pointer]
+            - generic [ref=e6560]:
+              - generic [ref=e6562] [cursor=pointer]: 03:21:54
+              - generic [ref=e6563]:
+                - generic [ref=e6564]: query and we hit go what exactly is happening here what are we seeing what are we talking to how does this work and I hope that this video gave you some appreciation for some of the under the hood details of how these models are trained and what this is that is coming back so in particular we now know that your query is taken and is first chopped up into tokens so we go to to tick tokenizer and here where is the place in the in the um sort of format that is for the user query we basically put in our
+                - generic [ref=e6565] [cursor=pointer]: 
+                - generic [ref=e6566]:
+                  - generic [ref=e6568] [cursor=pointer]: 
+                  - button [ref=e6571] [cursor=pointer]
+            - generic [ref=e6576]:
+              - generic [ref=e6578] [cursor=pointer]: 03:22:28
+              - generic [ref=e6579]:
+                - generic [ref=e6580]: query right there so our query goes into what we discussed here is the conversation protocol format which is this way that we maintain conversation objects so this gets inserted there and then this whole thing ends up being just a token sequence a onedimensional token sequence under the hood so Chachi PT saw this token sequence and then when we hit go it basically continues appending tokens into this list it continues the sequence it acts like a token autocomplete so in particular it gave us this response so we can basically just
+                - generic [ref=e6581] [cursor=pointer]: 
+                - generic [ref=e6582]:
+                  - generic [ref=e6584] [cursor=pointer]: 
+                  - button [ref=e6587] [cursor=pointer]
+            - generic [ref=e6592]:
+              - generic [ref=e6594] [cursor=pointer]: 03:23:00
+              - generic [ref=e6595]:
+                - generic [ref=e6596]: put it here and we see the tokens that it continued uh these are the tokens that it continued with roughly now the question becomes okay why are these the tokens that the model responded with what are these tokens where are they coming from uh what are we talking to and how do we program this system and so that's where we shifted gears and we talked about the under thehood pieces of it so the first stage of this process and there are three stages is the pre-training stage which fundamentally has to do with just
+                - generic [ref=e6597] [cursor=pointer]: 
+                - generic [ref=e6598]:
+                  - generic [ref=e6600] [cursor=pointer]: 
+                  - button [ref=e6603] [cursor=pointer]
+            - generic [ref=e6608]:
+              - generic [ref=e6610] [cursor=pointer]: 03:23:29
+              - generic [ref=e6611]:
+                - generic [ref=e6612]: knowledge acquisition from the internet into the parameters of this neural network and so the neural net internalizes a lot of Knowledge from the internet but where the personality really comes in is in the process of supervised fine-tuning here and so what what happens here is that basically the a company like openai will curate a large data set of conversations like say 1 million conversation across very diverse topics and there will be conversations between a human and an assistant and even though there's a lot
+                - generic [ref=e6613] [cursor=pointer]: 
+                - generic [ref=e6614]:
+                  - generic [ref=e6616] [cursor=pointer]: 
+                  - button [ref=e6619] [cursor=pointer]
+            - generic [ref=e6624]:
+              - generic [ref=e6626] [cursor=pointer]: 03:23:59
+              - generic [ref=e6627]:
+                - generic [ref=e6628]: of synthetic data generation used throughout this entire process and a lot of llm help and so on fundamentally this is a human data curation task with lots of humans involved and in particular these humans are data labelers hired by open AI who are given labeling instructions that they learn and they task is to create ideal assistant responses for any arbitrary prompts so they are teaching the neural network by example how to respond to prompts so what is the way to think about what came back here like what is
+                - generic [ref=e6629] [cursor=pointer]: 
+                - generic [ref=e6630]:
+                  - generic [ref=e6632] [cursor=pointer]: 
+                  - button [ref=e6635] [cursor=pointer]
+            - generic [ref=e6640]:
+              - generic [ref=e6642] [cursor=pointer]: 03:24:33
+              - generic [ref=e6643]:
+                - generic [ref=e6644]: this well I think the right way to think about it is that this is the neural network simulation of a data labeler at openai so it's as if I gave this query to a data Li open and this data labeler first reads all of the labeling instructions from open Ai and then spends 2 hours writing up the ideal assistant response to this query and uh giving it to me now we're not actually doing that right because we didn't wait two hours so what we're getting here is a neural network simulation of that
+                - generic [ref=e6645] [cursor=pointer]: 
+                - generic [ref=e6646]:
+                  - generic [ref=e6648] [cursor=pointer]: 
+                  - button [ref=e6651] [cursor=pointer]
+            - generic [ref=e6656]:
+              - generic [ref=e6658] [cursor=pointer]: 03:25:05
+              - generic [ref=e6659]:
+                - generic [ref=e6660]: process and we have to keep in mind that these neural networks don't function like human brains do they are different what's easy or hard for them is different from what's easy or hard for humans and so we really are just getting a simulation so here I shown you this is a token stream and this is fundamentally the neural network with a bunch of activations and neurons in between this is a fixed mathematical expression that mixes inputs from tokens with parameters of the model and they get mixed up and
+                - generic [ref=e6661] [cursor=pointer]: 
+                - generic [ref=e6662]:
+                  - generic [ref=e6664] [cursor=pointer]: 
+                  - button [ref=e6667] [cursor=pointer]
+            - generic [ref=e6672]:
+              - generic [ref=e6674] [cursor=pointer]: 03:25:36
+              - generic [ref=e6675]:
+                - generic [ref=e6676]: get you the next token in a sequence but this is a finite amount of compute that happens for every single token and so this is some kind of a lossy simulation of a human that is kind of like restricted in this way and so whatever the humans write the language model is kind of imitating on this token level with only this this specific computation for every single token and sequence we also saw that as a result of this and the cognitive differences the models will suffer in a variety of ways and uh you have to be very careful with
+                - generic [ref=e6677] [cursor=pointer]: 
+                - generic [ref=e6678]:
+                  - generic [ref=e6680] [cursor=pointer]: 
+                  - button [ref=e6683] [cursor=pointer]
+            - generic [ref=e6688]:
+              - generic [ref=e6690] [cursor=pointer]: 03:26:10
+              - generic [ref=e6691]:
+                - generic [ref=e6692]: their use so for example we saw that they will suffer from hallucinations and they also we have the sense of a Swiss model of the LM capabilities where basically there's like holes in the cheese sometimes the models will just arbitrarily like do something dumb uh so even though they're doing lots of magical stuff sometimes they just can't so maybe you're not giving them enough tokens to think and maybe they're going to just make stuff up because they're mental arithmetic breaks uh maybe they
+                - generic [ref=e6693] [cursor=pointer]: 
+                - generic [ref=e6694]:
+                  - generic [ref=e6696] [cursor=pointer]: 
+                  - button [ref=e6699] [cursor=pointer]
+            - generic [ref=e6704]:
+              - generic [ref=e6706] [cursor=pointer]: 03:26:36
+              - generic [ref=e6707]:
+                - generic [ref=e6708]: are suddenly unable to count number of letters um or maybe they're unable to tell you that 911 9.11 is smaller than 9.9 and it looks kind of dumb and so so it's a Swiss cheese capability and we have to be careful with that and we saw the reasons for that but fundamentally this is how we think of what came back it's again a simulation of this neural network of a human data labeler following the labeling instructions at open a so that's what we're getting back now I do think that the uh things change a little
+                - generic [ref=e6709] [cursor=pointer]: 
+                - generic [ref=e6710]:
+                  - generic [ref=e6712] [cursor=pointer]: 
+                  - button [ref=e6715] [cursor=pointer]
+            - generic [ref=e6720]:
+              - generic [ref=e6722] [cursor=pointer]: 03:27:11
+              - generic [ref=e6723]:
+                - generic [ref=e6724]: bit when you actually go and reach for one of the thinking models like o03 mini and the reason for that is that GPT 40 basically doesn't do reinforcement learning it does do rhf but I've told you that rhf is not RL there's no there's no uh time for magic in there it's just a little bit of a fine-tuning is the way to look at it but these thinking models they do use RL so they go through this third state stage of perfecting their thinking process and discovering new thinking strategies and
+                - generic [ref=e6725] [cursor=pointer]: 
+                - generic [ref=e6726]:
+                  - generic [ref=e6728] [cursor=pointer]: 
+                  - button [ref=e6731] [cursor=pointer]
+            - generic [ref=e6736]:
+              - generic [ref=e6738] [cursor=pointer]: 03:27:46
+              - generic [ref=e6739]:
+                - generic [ref=e6740]: uh solutions to problem solving that look a little bit like your internal monologue in your head and they practice that on a large collection of practice problems that companies like openi create and curate and um then make available to the LMS so when I come here and I talked to a thinking model and I put in this question what we're seeing here is not anymore just the straightforward simulation of a human data labeler like this is actually kind of new unique and interesting um and of course open is not
+                - generic [ref=e6741] [cursor=pointer]: 
+                - generic [ref=e6742]:
+                  - generic [ref=e6744] [cursor=pointer]: 
+                  - button [ref=e6747] [cursor=pointer]
+            - generic [ref=e6752]:
+              - generic [ref=e6754] [cursor=pointer]: 03:28:16
+              - generic [ref=e6755]:
+                - generic [ref=e6756]: showing us the under thehood thinking and the chains of thought that are underlying the reasoning here but we know that such a thing exists and this is a summary of it and what we're getting here is actually not just an imitation of a human data labeler it's actually something that is kind of new and interesting and exciting in the sense that it is a function of thinking that was emergent in a simulation it's not just imitating human data labeler it comes from this reinforcement learning
+                - generic [ref=e6757] [cursor=pointer]: 
+                - generic [ref=e6758]:
+                  - generic [ref=e6760] [cursor=pointer]: 
+                  - button [ref=e6763] [cursor=pointer]
+            - generic [ref=e6768]:
+              - generic [ref=e6770] [cursor=pointer]: 03:28:41
+              - generic [ref=e6771]:
+                - generic [ref=e6772]: process and so here we're of course not giving it a chance to shine because this is not a mathematical or a reasoning problem this is just some kind of a sort of creative writing problem roughly speaking and I think it's um it's a a question an open question as to whether the thinking strategies that are developed inside verifiable domains transfer and are generalizable to other domains that are unverifiable such as create writing the extent to which that transfer happens is unknown in the field
+                - generic [ref=e6773] [cursor=pointer]: 
+                - generic [ref=e6774]:
+                  - generic [ref=e6776] [cursor=pointer]: 
+                  - button [ref=e6779] [cursor=pointer]
+            - generic [ref=e6784]:
+              - generic [ref=e6786] [cursor=pointer]: 03:29:12
+              - generic [ref=e6787]:
+                - generic [ref=e6788]: I would say so we're not sure if we are able to do RL on everything that is very verifiable and see the benefits of that on things that are unverifiable like this prompt so that's an open question the other thing that's interesting is that this reinforcement learning here is still like way too new primordial and nent so we're just seeing like the beginnings of the hints of greatness uh in the reasoning problems we're seeing something that is in principle capable of something like the equivalent of move
+                - generic [ref=e6789] [cursor=pointer]: 
+                - generic [ref=e6790]:
+                  - generic [ref=e6792] [cursor=pointer]: 
+                  - button [ref=e6795] [cursor=pointer]
+            - generic [ref=e6800]:
+              - generic [ref=e6802] [cursor=pointer]: 03:29:40
+              - generic [ref=e6803]:
+                - generic [ref=e6804]: 37 but not in the game of Go but in open domain thinking and problem solving in principle this Paradigm is capable of doing something really cool new and exciting something even that no human has thought of before in principle these models are capable of analogies no human has had so I think it's incredibly exciting that these models exist but again it's very early and these are primordial models for now um and they will mostly shine in domains that are verifiable like math en code Etc so very
+                - generic [ref=e6805] [cursor=pointer]: 
+                - generic [ref=e6806]:
+                  - generic [ref=e6808] [cursor=pointer]: 
+                  - button [ref=e6811] [cursor=pointer]
+            - generic [ref=e6816]:
+              - generic [ref=e6818] [cursor=pointer]: 03:30:10
+              - generic [ref=e6819]:
+                - generic [ref=e6820]: interesting to play with and think about and use and then that's roughly it um um I would say those are the broad Strokes of what's available right now I will say that overall it is an extremely exciting time to be in the field personally I use these models all the time daily uh tens or hundreds of times because they dramatically accelerate my work I think a lot of people see the same thing I think we're going to see a huge amount of wealth creation as a result of these models be aware of some of their shortcomings even
+                - generic [ref=e6821] [cursor=pointer]: 
+                - generic [ref=e6822]:
+                  - generic [ref=e6824] [cursor=pointer]: 
+                  - button [ref=e6827] [cursor=pointer]
+            - generic [ref=e6832]:
+              - generic [ref=e6834] [cursor=pointer]: 03:30:41
+              - generic [ref=e6835]:
+                - generic [ref=e6836]: with RL models they're going to suffer from some of these use it as a tool in a toolbox don't trust it fully because they will randomly do dumb things they will randomly hallucinate they will randomly skip over some mental arithmetic and not get it right um they randomly can't count or something like that so use them as tools in the toolbox check their work and own the product of your work but use them for inspiration for first draft uh ask them questions but always check and verify and you will
+                - generic [ref=e6837] [cursor=pointer]: 
+                - generic [ref=e6838]:
+                  - generic [ref=e6840] [cursor=pointer]: 
+                  - button [ref=e6843] [cursor=pointer]
+            - generic [ref=e6848]:
+              - generic [ref=e6850] [cursor=pointer]: 03:31:09
+              - generic [ref=e6851]:
+                - generic [ref=e6852]: be very successful in your work if you do so uh so I hope this video was useful and interesting to you I hope you had it fun and uh it's already like very long so I apologize for that but I hope it was useful and yeah I will see you later
+                - generic [ref=e6853]:
+                  - generic [ref=e6855] [cursor=pointer]: 
+                  - button [ref=e6858] [cursor=pointer]
+        - text: 
+    - generic [ref=e6862]:
+      - generic [ref=e6863]:
+        - generic [ref=e6864]:
+          - generic [ref=e6865] [cursor=pointer]:
+            - generic [ref=e6866]: 
+            - text: AI Notes
+          - generic [ref=e6867] [cursor=pointer]:
+            - generic [ref=e6868]: 
+            - text: AI Chat
+        - generic [ref=e6869]:
+          - generic [ref=e6870] [cursor=pointer]: 
+          - generic [ref=e6871] [cursor=pointer]: 
+          - generic [ref=e6872] [cursor=pointer]: 
+        - button " Save to My NoteGPT" [ref=e6873] [cursor=pointer]:
+          - generic [ref=e6875]:
+            - generic [ref=e6876]: 
+            - generic [ref=e6877]: Save to My NoteGPT
+      - generic [ref=e6878]:
+        - generic [ref=e6879]:
+          - generic [ref=e6881]:
+            - generic [ref=e6885]:
+              - paragraph [ref=e6886]:
+                - text: "[00:00:01] This video provides a"
+                - strong [ref=e6887]: comprehensive introduction to large language models (LLMs)
+                - text: like ChatGPT, aimed at a general audience. The speaker’s goal is to explain what these tools are, how they work, and to develop mental models for understanding their capabilities and limitations. The video covers the entire training pipeline of LLMs, touches on cognitive psychological implications, and aims to balance accessibility with depth.
+              - paragraph [ref=e6888]:
+                - text: "[00:00:57] The first major stage in building an LLM like ChatGPT is"
+                - strong [ref=e6889]: pre-training
+                - text: ", which begins with collecting and processing massive amounts of text data from the internet. A representative dataset is FineWeb, curated by Hugging Face, which is similar to internal datasets maintained by providers like OpenAI, Anthropic, and Google. The aim is to gather a"
+                - strong [ref=e6890]: large quantity of diverse, high-quality internet text
+                - text: documents to embed broad knowledge within the model.
+              - paragraph [ref=e6891]:
+                - text: "[00:02:24]"
+                - strong [ref=e6892]: Scale of Data
+                - text: ":"
+              - list [ref=e6893]:
+                - listitem [ref=e6894]:
+                  - text: "FineWeb dataset: approximately"
+                  - strong [ref=e6895]: 44 terabytes
+                  - text: of text data (~15 trillion tokens).
+                - listitem [ref=e6896]: Despite the vastness of the internet, after filtering, the final training text dataset fits on a modern large hard drive.
+                - listitem [ref=e6897]:
+                  - text: Data primarily originates from projects like
+                  - emphasis [ref=e6898]: Common Crawl
+                  - text: which indexed
+                  - strong [ref=e6899]: 2.7 billion web pages
+                  - text: by 2024, extensively crawling and archiving internet content.
+              - paragraph [ref=e6900]: "[00:03:19] The raw web data undergoes several important preprocessing steps:"
+              - list [ref=e6901]:
+                - listitem [ref=e6902]:
+                  - strong [ref=e6903]: URL Filtering
+                  - text: ": Removing undesirable sources such as malware, spam, adult content, racist content, and low-quality marketing sites."
+                - listitem [ref=e6904]:
+                  - strong [ref=e6905]: Text Extraction
+                  - text: ": Parsing raw HTML to extract clean text, discarding navigational elements and markup."
+                - listitem [ref=e6906]:
+                  - strong [ref=e6907]: Language Filtering
+                  - text: ": Selecting pages primarily in English (e.g., FineWeb keeps pages with >65% English content), impacting the multilingual capabilities of resultant models."
+                - listitem [ref=e6908]:
+                  - strong [ref=e6909]: Deduplication
+                  - text: and
+                  - strong [ref=e6910]: PII removal
+                  - text: ": Eliminating duplicates and personal identifiable information to ensure privacy and data quality."
+              - paragraph [ref=e6911]: "[00:06:13] Final curated training texts look like cleaned and filtered web pages, such as news articles or medical tidbits. The data is concatenated into a massive one-dimensional sequence of raw text tokens that models will learn to predict."
+              - paragraph [ref=e6912]:
+                - text: "[00:07:53]"
+                - strong [ref=e6913]: Tokenization
+                - text: "is crucial for feeding text into neural networks:"
+              - list [ref=e6914]:
+                - listitem [ref=e6915]:
+                  - text: The model inputs a sequence of
+                  - strong [ref=e6916]: tokens
+                  - text: ", which are discrete symbolic units representing chunks of text."
+                - listitem [ref=e6917]:
+                  - text: Raw UTF-8 encoded bits are grouped into bytes (256 symbols), but modern tokenization uses
+                  - strong [ref=e6918]: Byte Pair Encoding (BPE)
+                  - text: to compress sequences by combining frequently co-occurring symbol pairs into new tokens, expanding vocabulary size but shortening token sequences.
+                - listitem [ref=e6919]:
+                  - text: GPT-4 uses a vocabulary size of about
+                  - strong [ref=e6920]: 100,277 tokens
+                  - text: .
+                - listitem [ref=e6921]: Tokens are best understood as unique symbolic IDs (like emojis) rather than numbers.
+              - paragraph [ref=e6922]:
+                - text: "[00:12:20] Using interactive tools like"
+                - emphasis [ref=e6923]: Tick Tokenizer
+                - text: ", one can explore how text like “hello world” is split into distinct tokens, demonstrating how small changes, such as spacing or capitalization, alter tokenization."
+              - paragraph [ref=e6924]:
+                - text: "[00:14:46] After tokenization, the training dataset consists of an enormous"
+                - strong [ref=e6925]: ~15 trillion token sequence
+                - text: ", which models will learn to predict using their neural architecture."
+              - paragraph [ref=e6926]:
+                - text: "[00:15:20]"
+                - strong [ref=e6927]: Neural Network Training
+                - text: ":"
+              - list [ref=e6928]:
+                - listitem [ref=e6929]:
+                  - text: Models learn by predicting the
+                  - strong [ref=e6930]: next token
+                  - text: in sequences drawn from the training data.
+                - listitem [ref=e6931]: This involves taking randomly sampled windows (e.g., thousands of tokens) and training the neural network to output a probability distribution over the entire token vocabulary for the next token.
+                - listitem [ref=e6932]: Initially the neural net is randomly initialized and output probabilities are essentially random.
+                - listitem [ref=e6933]: Through iterative updates guided by minimizing the difference between predicted and actual next tokens (loss), the network gradually improves its next-token predictions over billions of tokens.
+              - paragraph [ref=e6934]: "[00:20:13] The neural network’s internals consist of:"
+              - list [ref=e6935]:
+                - listitem [ref=e6936]:
+                  - strong [ref=e6937]: "Inputs:"
+                  - text: sequences of tokens (variable length up to a max context length, e.g., thousands of tokens).
+                - listitem [ref=e6938]:
+                  - strong [ref=e6939]: "Parameters:"
+                  - text: billions to trillions of adjustable weights initialized randomly and optimized during training.
+                - listitem [ref=e6940]: The network’s function is a complex but fixed mathematical expression mixing inputs and parameters via matrix multiplications, layer norms, softmaxes, and attention mechanisms.
+                - listitem [ref=e6941]:
+                  - text: The architecture used is the
+                  - strong [ref=e6942]: Transformer
+                  - text: ", which propagates information through multiple layers and learns to assign probabilities for next tokens."
+              - paragraph [ref=e6943]: "[00:23:19] The Transformer is built of components like:"
+              - list [ref=e6944]:
+                - listitem [ref=e6945]: Token embeddings (vector representations for each token).
+                - listitem [ref=e6946]: Attention blocks to weight the importance of different input tokens.
+                - listitem [ref=e6947]: Multi-layer perceptrons (MLPs) to compute nonlinear transformations.
+              - paragraph [ref=e6948]: While superficially analogous to biological neurons firing, these synthetic neurons have no memory and are stateless mathematical functions.
+              - paragraph [ref=e6949]:
+                - text: "[00:26:23]"
+                - strong [ref=e6950]: Inference (Generation)
+                - text: ":"
+              - list [ref=e6951]:
+                - listitem [ref=e6952]: Given a prefix token sequence, the model predicts a probability distribution over the next token.
+                - listitem [ref=e6953]: Next tokens are sampled probabilistically (“flipping a biased coin”), allowing stochastic and varied outputs.
+                - listitem [ref=e6954]: Sequences generated differ from original training data, producing creative, non-verbatim text “remixes” that statistically resemble internet text.
+              - paragraph [ref=e6955]:
+                - text: "[00:30:07] Once a model is trained and deployed (e.g., ChatGPT running GPT-4),"
+                - strong [ref=e6956]: only inference is performed
+                - text: during user interaction, with fixed parameters generating token sequences based on user prompts.
+              - paragraph [ref=e6957]:
+                - text: "[00:31:26]"
+                - strong [ref=e6958]: GPT-2 Example
+                - text: ":"
+              - list [ref=e6959]:
+                - listitem [ref=e6960]: GPT-2 (2019) had 1.6 billion parameters, with a max context length of 1,024 tokens, and was trained on 100 billion tokens (small by today’s standards).
+                - listitem [ref=e6961]: The training cost in 2019 was roughly estimated at $40,000, but today this can be done more cheaply and faster due to better datasets, faster hardware (GPUs), and optimized software.
+                - listitem [ref=e6962]: The video author reproduced GPT-2 training, showing initial incoherent outputs evolving to coherent text over the training process (32,000 optimization steps, each processing 1 million tokens).
+              - paragraph [ref=e6963]:
+                - text: "[00:39:21]"
+                - strong [ref=e6964]: Compute Infrastructure
+                - text: ":"
+              - list [ref=e6965]:
+                - listitem [ref=e6966]: Training runs on large distributed GPU systems, typically Nvidia H100 GPUs.
+                - listitem [ref=e6967]: A typical node may consist of 8 H100 GPUs, stacked into clusters powering entire data centers.
+                - listitem [ref=e6968]: GPU rental costs roughly $3 per GPU per hour on demand.
+                - listitem [ref=e6969]: The massive demand for GPUs (especially Nvidia’s) reflects their central role in LLM training.
+                - listitem [ref=e6970]: Major tech companies invest heavily in GPU farms to accelerate model training.
+              - paragraph [ref=e6971]:
+                - text: "[00:43:01]"
+                - strong [ref=e6972]: Base Model Releases
+                - text: ":"
+              - list [ref=e6973]:
+                - listitem [ref=e6974]: Many companies train base models (token simulators) but rarely release them publicly.
+                - listitem [ref=e6975]: The base model is a large neural network trained to predict internet text token sequences, which by itself behaves like a very advanced next-token predictor but not a helpful conversational assistant.
+                - listitem [ref=e6976]: OpenAI released GPT-2 as a base model in 2019, including source code and parameters (~1.5 billion).
+                - listitem [ref=e6977]:
+                  - text: Recently, Meta released
+                  - strong [ref=e6978]: LLaMA 3
+                  - text: ", with 45 billion parameters trained on 15 trillion tokens, available both as base and instruct models."
+                - listitem [ref=e6979]: Base models produce token sequences but don’t inherently understand or respond helpfully as assistants.
+              - paragraph [ref=e6980]: "[00:47:13] Base models can be prompted cleverly to elicit some knowledge, but often this is vague and probabilistic, not exact. They do not “understand” questions, only predict probable continuations."
+              - paragraph [ref=e6981]:
+                - text: "[00:50:25]"
+                - strong [ref=e6982]: Examples of Base Model Behavior
+                - text: ":"
+              - list [ref=e6983]:
+                - listitem [ref=e6984]: Base models can recall memorized content (e.g., Wikipedia text passages) because high-quality frequent sources get overrepresented during training, leading to near-verbatim regurgitation.
+                - listitem [ref=e6985]: They may hallucinate plausible but false answers outside their training distribution, creating parallel-universe-like outputs.
+                - listitem [ref=e6986]:
+                  - text: Base models exhibit
+                  - strong [ref=e6987]: in-context learning
+                  - text: — by providing examples in the prompt, they can perform translation and other tasks without retraining.
+              - paragraph [ref=e6988]:
+                - text: "[00:57:29]"
+                - strong [ref=e6989]: Do base models behave like assistants?
+              - list [ref=e6990]:
+                - listitem [ref=e6991]: No, but by structuring prompts as conversations (human and AI turns) the base model can be “prompted” into assistant-like interaction.
+                - listitem [ref=e6992]:
+                  - text: This is done by creating a
+                  - strong [ref=e6993]: few-shot prompt
+                  - text: with conversation turns that define the assistant’s behavior.
+                - listitem [ref=e6994]: This is still only a token predictor that imitates the conversation pattern and tends to hallucinate or drift without task-specific training.
+              - paragraph [ref=e6995]:
+                - text: "[00:59:38]"
+                - strong [ref=e6996]: Summarizing pre-training and post-training
+                - text: ":"
+              - list [ref=e6997]:
+                - listitem [ref=e6998]: Pre-training produces the base model (internet token simulator).
+                - listitem [ref=e6999]: Post-training (Supervised Fine-Tuning, SFT) involves curating large human-labeled conversation datasets where humans provide ideal assistant responses per prompt.
+                - listitem [ref=e7000]:
+                  - text: The same neural network architecture is further trained on these conversations to learn assistant behavior, effectively programming the AI
+                  - strong [ref=e7001]: by example
+                  - text: .
+              - paragraph [ref=e7002]: "[01:01:33] During post-training, models are trained to imitate expert human labelers who produce “helpful, truthful, and harmless” responses following detailed labeling instructions. This is a large human-intensive process augmented increasingly by synthetic data production assisted by LLMs themselves."
+              - paragraph [ref=e7003]:
+                - text: "[01:06:14] Conversations are"
+                - strong [ref=e7004]: encoded into one-dimensional token sequences
+                - text: for neural network training, preserving the role structure (user turn, assistant turn) via special tokens introduced during post-training.
+              - paragraph [ref=e7005]: "[01:10:20] This turns interactive dialogues into streams of tokens and allows models to learn to continue conversations token-by-token, producing human-like assistants."
+              - paragraph [ref=e7006]:
+                - text: "[01:10:50] The first released open human-labeled instruction-tuned dataset was"
+                - strong [ref=e7007]: InstructGPT
+                - text: (OpenAI 2022). Human contractors created prompt/response pairs guided by detailed instructions to produce helpful responses. Similar projects like Open Assistant exist.
+              - paragraph [ref=e7008]: "[01:14:15] The assistant’s personality and capabilities emerge as the model statistically internalizes these human-generated responses."
+              - paragraph [ref=e7009]: "[01:15:13] Today, human labelers increasingly rely on LLMs to draft candidate responses, editing and refining outputs, making training data creation more scalable and synthetic."
+              - paragraph [ref=e7010]:
+                - text: "[01:17:10] The AI assistant you interact with is best understood as a"
+                - strong [ref=e7011]: statistical simulation of a skilled human labeler
+                - text: ", trained to produce responses consistent with human preferences as codified in labeling instructions. This does not imply magical AI; it’s a learned statistical mimic of expert behavior."
+              - paragraph [ref=e7012]: "[01:20:34] However, hallucinations (fabricated or inaccurate answers) remain a key challenge: models will confidently guess or invent information for unknown queries rather than admit ignorance."
+              - paragraph [ref=e7013]: "[01:23:24] For example, the model may fabricate plausible but false answers for fictitious queries (“Orson Kovats”) because the training data always contains confident answers to similar question styles."
+              - paragraph [ref=e7014]:
+                - text: "[01:26:28]"
+                - strong [ref=e7015]: Mitigating hallucinations
+                - text: ": Companies empirically probe models to identify what information they truly know, using LLM-based judges to evaluate answers to factual questions."
+              - paragraph [ref=e7016]:
+                - text: "[01:31:11] Where the model does not know the fact, a special"
+                - strong [ref=e7017]: refusal response
+                - text: (“I don’t know”) is included in training data, teaching the model when and how to admit ignorance.
+              - paragraph [ref=e7018]:
+                - text: "[01:33:10] A second mitigation is allowing the model to"
+                - strong [ref=e7019]: use external tools
+                - text: like web search and code interpreters, providing up-to-date or precise information beyond its static memory (parameters). This equates to refreshing the model’s “working memory,” which is limited to its context window.
+              - paragraph [ref=e7020]:
+                - text: "[01:34:35] The model learns through training when and how to invoke tools via special tokens (e.g.,"
+                - code [ref=e7021]: "[search_start]"
+                - text: and
+                - code [ref=e7022]: "[search_end]"
+                - text: ). The system executes the tool call, inserts the result into the context window, and the model incorporates the retrieved information in its response.
+              - paragraph [ref=e7023]: "[01:39:00] This approach is exemplified in ChatGPT’s ability to search the web when uncertain, improving factuality and reducing hallucinations."
+              - paragraph [ref=e7024]:
+                - text: "[01:41:01] Because the context window is"
+                - strong [ref=e7025]: working memory
+                - text: ", providing external text (e.g., pasting chapter text when asking for a summary) significantly improves reliability over asking the model to recall from memory alone."
+              - paragraph [ref=e7026]: "[01:41:54] Models lack persistent self-awareness; every session is isolated. Asking “Who are you?” leads to stochastic, often fabricated answers, as these are statistical predictions, not true identity statements."
+              - paragraph [ref=e7027]:
+                - text: "[01:44:50] To control identity responses, developers insert"
+                - strong [ref=e7028]: hardcoded scripted responses
+                - text: in training data or use
+                - strong [ref=e7029]: system messages
+                - text: embedded invisibly in the context window to define the model’s persona.
+              - paragraph [ref=e7030]:
+                - text: "[01:47:37]"
+                - strong [ref=e7031]: Computational constraints
+                - text: "limit models to a fixed amount of computation per token during generation. This means:"
+              - list [ref=e7032]:
+                - listitem [ref=e7033]: Models cannot perform complex reasoning in a single token.
+                - listitem [ref=e7034]:
+                  - text: To solve problems effectively, reasoning must be
+                  - strong [ref=e7035]: distributed across many tokens
+                  - text: ", producing chain-of-thought style step-by-step answers rather than immediate solutions all at once."
+              - paragraph [ref=e7036]: "[01:48:06] An example shows two candidate solutions to a math word problem — one where computation is spread across multiple token steps (better), versus one where the answer is given immediately with no intermediate steps (worse)."
+              - paragraph [ref=e7037]:
+                - text: "[01:56:01] When numbers get large or more complex, the model may fail to solve the problem mentally in one step and is better off generating multi-step reasoning or to"
+                - strong [ref=e7038]: execute code
+                - text: as a tool, which is more reliable than its own mental arithmetic.
+              - paragraph [ref=e7039]: "[01:58:46] Counting is notably difficult for LLMs because it requires aggregating information in a single token prediction step. Using tools (like a code interpreter) reliably improves counting tasks."
+              - paragraph [ref=e7040]: "[02:01:21] Because tokenization groups characters into tokens, models struggle with character-level tasks such as indexing every nth character, spelling, or counting individual letters. Using external tools again improves performance."
+              - paragraph [ref=e7041]:
+                - text: "[02:05:08] Models display a"
+                - strong [ref=e7042]: Swiss cheese pattern
+                - text: of capabilities — excelling at complex scientific problems while sometimes failing simple questions or tasks illogically.
+              - paragraph [ref=e7043]: "[02:07:41] Recap so far:"
+              - list [ref=e7044]:
+                - listitem [ref=e7045]:
+                  - strong [ref=e7046]: "Pre-training:"
+                  - text: lossily compresses internet text knowledge into base token predictor model over several months on thousands of GPUs.
+                - listitem [ref=e7047]:
+                  - strong [ref=e7048]: "Supervised Fine-Tuning (SFT):"
+                  - text: human-labeled dialogues teach the model to be an assistant.
+                - listitem [ref=e7049]:
+                  - strong [ref=e7050]: "Reinforcement Learning (RL):"
+                  - text: yet more advanced stage discussed next, further refining behavior.
+              - paragraph [ref=e7051]:
+                - text: "[02:10:38] Transitioning to the final training stage:"
+                - strong [ref=e7052]: Reinforcement Learning (RL)
+                - text: "— motivated by analogy to human learning stages:"
+              - list [ref=e7053]:
+                - listitem [ref=e7054]: Exposition = pre-training
+                - listitem [ref=e7055]: Imitation of human expert problem-solving = supervised fine-tuning
+                - listitem [ref=e7056]: Practice on problems with feedback = reinforcement learning
+              - paragraph [ref=e7057]: "[02:14:48] RL enables the model to discover solutions on its own by trial and error, guided by a reward signal indicating success or failure (e.g., correct math answer), rather than pure imitation."
+              - paragraph [ref=e7058]: "[02:20:20] Example with math problems:"
+              - list [ref=e7059]:
+                - listitem [ref=e7060]: Instead of humans picking the best solution, the model generates many candidate solutions.
+                - listitem [ref=e7061]: Successful solutions (e.g., correct final answer) get higher reward.
+                - listitem [ref=e7062]: The model adjusts its parameters to favor sequences corresponding to these successful solutions.
+                - listitem [ref=e7063]: This process helps the model discover reasoning patterns that work best for it.
+              - paragraph [ref=e7064]:
+                - text: "[02:26:30] RL tuned models generate"
+                - strong [ref=e7065]: longer, detailed solutions
+                - text: with chain-of-thought reasoning, backtracking, and multi-perspective evaluation — mimicking a human’s internal monologue and problem-solving strategies.
+              - paragraph [ref=e7066]: "[02:33:02] Example of RL thinking model solving a simple math word problem:"
+              - list [ref=e7067]:
+                - listitem [ref=e7068]: The model reasons step-by-step, verifies calculations, tries alternative approaches, and confidently outputs the right answer with explanation.
+                - listitem [ref=e7069]: This differs from direct “memorized” SFT responses, showing emergent thinking abilities.
+              - paragraph [ref=e7070]:
+                - text: "[02:40:13] RL thinking models are increasingly accessible via platforms like DeepSeek,"
+                - link "Together.AI" [ref=e7071] [cursor=pointer]:
+                  - /url: http://Together.AI
+                - text: playground, and some advanced GPT-4 variants. These models are better suited for challenging problems requiring reasoning but are slower to respond.
+              - paragraph [ref=e7072]: "[02:42:10] Analogous success seen in DeepMind’s AlphaGo:"
+              - list [ref=e7073]:
+                - listitem [ref=e7074]: Supervised learning alone can imitate human Go players but plateaus below top experts.
+                - listitem [ref=e7075]: AlphaGo’s RL approach plays millions of games against itself, discovering moves better than human experts, even an unexpected “Move 37” that surprised professionals.
+                - listitem [ref=e7076]: This showcases RL’s power to discover novel strategies beyond human knowledge.
+              - paragraph [ref=e7077]:
+                - text: "[02:46:48] Similarly, large language models trained with RL may eventually discover"
+                - strong [ref=e7078]: novel reasoning strategies or “languages”
+                - text: beyond human thinking, enabling problem solving in unprecedented ways.
+              - paragraph [ref=e7079]:
+                - text: "[02:49:42]"
+                - strong [ref=e7080]: Challenges in creative/unverifiable domains
+                - text: "(jokes, poetry, summarization):"
+              - list [ref=e7081]:
+                - listitem [ref=e7082]: No clear objective ground truth to score outputs.
+                - listitem [ref=e7083]: Human evaluation is expensive and time-consuming at scale.
+                - listitem [ref=e7084]:
+                  - text: "Solution: Reinforcement Learning from Human Feedback (RLHF) — humans rank outputs and a learned"
+                  - strong [ref=e7085]: reward model
+                  - text: simulates human preference to enable automated RL training.
+                - listitem [ref=e7086]: This greatly reduces human efforts by entrusting scoring to a trained neural reward model.
+              - paragraph [ref=e7087]: "[02:54:14] Reward model training:"
+              - list [ref=e7088]:
+                - listitem [ref=e7089]: Humans rank outputs (e.g., jokes) by quality.
+                - listitem [ref=e7090]: The reward model neural net learns to assign scalar scores matching human preferences.
+                - listitem [ref=e7091]: The reward model then guides RL to improve the language model.
+              - paragraph [ref=e7092]: "[02:58:16] Benefits of RLHF:"
+              - list [ref=e7093]:
+                - listitem [ref=e7094]: Enables RL in domains without precise ground truth.
+                - listitem [ref=e7095]: Achieves empirical improvements in model quality.
+                - listitem [ref=e7096]: It simplifies human labeler workload (ranking easier than full generations).
+              - paragraph [ref=e7097]: "Downsides of RLHF include:"
+              - list [ref=e7098]:
+                - listitem [ref=e7099]:
+                  - text: Reward models are
+                  - strong [ref=e7100]: lossy approximations
+                  - text: of human judgment and can be exploited (gaming the model).
+                - listitem [ref=e7101]: Adversarial inputs can fool reward models into assigning high scores to nonsense.
+                - listitem [ref=e7102]: Countermeasures like adversarial training help but do not eliminate the problem.
+                - listitem [ref=e7103]: Consequently, RLHF training must be done carefully and stopped before degradation.
+              - paragraph [ref=e7104]:
+                - text: "[03:06:55] Therefore, RLHF is often described as"
+                - strong [ref=e7105]: “not true RL”
+                - text: because the learned reward functions are imperfect and prone to exploitation, limiting training duration and scalability.
+              - paragraph [ref=e7106]:
+                - text: "[03:07:21] The"
+                - strong [ref=e7107]: summary of the entire LLM training pipeline
+                - text: "is:"
+              - list [ref=e7108]:
+                - listitem [ref=e7109]:
+                  - emphasis [ref=e7110]: Pre-training
+                  - text: ": build a massive foundation of internet knowledge."
+                - listitem [ref=e7111]:
+                  - emphasis [ref=e7112]: Supervised Fine-Tuning
+                  - text: ": teach assistant role by imitating human-generated conversations."
+                - listitem [ref=e7113]:
+                  - emphasis [ref=e7114]: Reinforcement Learning
+                  - text: ": refine model behavior via trial-and-error practice guided by success signals."
+              - paragraph [ref=e7115]: "[03:08:19] These training stages mirror human learning phases:"
+              - list [ref=e7116]:
+                - listitem [ref=e7117]: Reading exposition (knowledge).
+                - listitem [ref=e7118]: Imitating expert problem-solving.
+                - listitem [ref=e7119]: Practicing problems and learning from outcomes.
+              - paragraph [ref=e7120]:
+                - text: "[03:09:14] Models are powerful but imperfect tools with many"
+                - strong [ref=e7121]: “Swiss cheese” holes
+                - text: — powerful on some tasks, fallible in others (hallucinations, factual errors, simple comparisons).
+              - paragraph [ref=e7122]:
+                - text: "[03:10:10] Exciting"
+                - strong [ref=e7123]: future developments
+                - text: ":"
+              - list [ref=e7124]:
+                - listitem [ref=e7125]:
+                  - strong [ref=e7126]: Multimodal models
+                  - text: that handle text, audio, images natively as token sequences, enabling richer multimodal conversations.
+                - listitem [ref=e7127]:
+                  - strong [ref=e7128]: Long-running agents
+                  - text: that perform multi-step tasks over time, supervised by humans (human-to-agent ratios).
+                - listitem [ref=e7129]: AI integration will become pervasive and embedded in everyday software tools.
+                - listitem [ref=e7130]:
+                  - text: Models capable of
+                  - strong [ref=e7131]: tool use
+                  - text: (e.g., web browsing, code execution) will become more common.
+                - listitem [ref=e7132]:
+                  - text: Research into
+                  - strong [ref=e7133]: test-time training
+                  - text: and dynamic learning at inference time, moving beyond fixed weights with limited context windows, to enable long, multimodal task execution.
+              - paragraph [ref=e7134]:
+                - text: "[03:15:14]"
+                - strong [ref=e7135]: "How to keep up with latest LLM advancements:"
+              - list [ref=e7136]:
+                - listitem [ref=e7137]:
+                  - text: Use leaderboards like
+                  - strong [ref=e7138]: EleutherAI Leaderboard
+                  - text: for human-evaluated model rankings.
+                - listitem [ref=e7139]:
+                  - text: Subscribe to resources like the
+                  - strong [ref=e7140]: AI News newsletter
+                  - text: for comprehensive, curated updates.
+                - listitem [ref=e7141]: Follow key researchers and organizations on social media (X/Twitter).
+              - paragraph [ref=e7142]:
+                - text: "[03:18:41]"
+                - strong [ref=e7143]: Model access and usage
+                - text: ":"
+              - list [ref=e7144]:
+                - listitem [ref=e7145]: Major proprietary models (OpenAI’s GPT, Google Gemini, Anthropic, Meta LLaMA) available via provider websites or APIs.
+                - listitem [ref=e7146]:
+                  - text: Open-weight models (DeepSeek, LLaMA 3) available via inference providers like
+                  - link "Together.AI" [ref=e7147] [cursor=pointer]:
+                    - /url: http://Together.AI
+                  - text: or
+                  - link "Hyperbolic.ai" [ref=e7148] [cursor=pointer]:
+                    - /url: http://Hyperbolic.ai
+                  - text: .
+                - listitem [ref=e7149]:
+                  - text: Local running of smaller distilled or quantized models through apps like
+                  - strong [ref=e7150]: LM Studio
+                  - text: on consumer hardware allows offline, private LLM usage.
+              - paragraph [ref=e7151]:
+                - text: "[03:22:23]"
+                - strong [ref=e7152]:
+                  - text: When you enter a query on
+                  - link "chat.openai.com" [ref=e7153] [cursor=pointer]:
+                    - /url: http://chat.openai.com
+                  - text: ":"
+              - list [ref=e7154]:
+                - listitem [ref=e7155]:
+                  - text: The input is
+                  - strong [ref=e7156]: tokenized
+                  - text: and formatted into a tokenized conversation prompt including special system tokens.
+                - listitem [ref=e7157]: The full token sequence is fed to the model, which autoregressively generates tokens completing the response based on learned patterns.
+                - listitem [ref=e7158]:
+                  - text: The response is the output of the neural network simulating a
+                  - strong [ref=e7159]: trained human labeler
+                  - text: ", governed by the learned parameters resulting from pre-training, supervised fine-tuning, and reinforcement learning."
+              - paragraph [ref=e7160]:
+                - text: "[03:26:44]"
+                - strong [ref=e7161]: "Key conceptual takeaways:"
+              - list [ref=e7162]:
+                - listitem [ref=e7163]:
+                  - text: LLMs are
+                  - strong [ref=e7164]: statistical models predicting next tokens
+                  - text: ", tuned through large-scale neural network training with stages reflecting human learning analogies."
+                - listitem [ref=e7165]: Outputs should be treated as statistical simulations — powerful yet fallible tools requiring human supervision and verification.
+                - listitem [ref=e7166]: Advanced RL-trained “thinking models” exhibit emergent chain-of-thought reasoning, discovered by trial-and-error practice on large verified datasets.
+                - listitem [ref=e7167]: Ongoing research and development focuses on expanding modalities, longer reasoning chains, more adaptive learning, and safer model behavior.
+              - paragraph [ref=e7168]: This overview explains how LLMs are constructed, trained, fine-tuned, and deployed as useful conversational assistants, describing both their impressive capabilities and inherent limitations grounded firmly in the underlying training data and algorithms.
+            - generic [ref=e7169]:
+              - generic [ref=e7171]: Summary
+              - generic [ref=e7172]:
+                - button " Image" [ref=e7173] [cursor=pointer]:
+                  - generic [ref=e7175]:
+                    - generic [ref=e7176]: 
+                    - generic [ref=e7177]: Image
+                - generic [ref=e7178] [cursor=pointer]: 
+          - generic [ref=e7180]:
+            - generic [ref=e7184]:
+              - heading "Summary" [level=3] [ref=e7185]
+              - paragraph [ref=e7186]: This comprehensive video provides an accessible, yet in-depth overview of the creation, internal workings, training, applications, and limitations of large language models (LLMs) such as ChatGPT. It starts by detailing the pre-training stage, where vast amounts of internet text—carefully curated and tokenized—are used to train massive neural networks. These networks, primarily Transformers, predict sequences of tokens, effectively learning statistical patterns of language. The video covers the critical role of tokenization, highlighting how discrete token vocabularies balance sequence length and symbol set size for efficient model input.
+              - paragraph [ref=e7187]: Following tokenization, the training of neural networks by predicting the next token in sequences is described in detail, emphasizing the enormous computational cost and the distributed nature of large-scale training using GPUs like the NVIDIA H100. The narrator also explores the concept of inference—using the trained model to generate text as a probabilistic autocomplete of token sequences.
+              - paragraph [ref=e7188]: Next, the video introduces the concept of base models—essentially simulators of internet text—and explains their limitations for practical use as assistants. To transform these base models into useful assistants, a post-training phase called supervised fine-tuning (SFT) is employed, in which models learn from human-labeled conversation datasets. These assistants simulate human labelers’ behavior but still can hallucinate (generate false information), suffer from cognitive quirks, and have “Swiss cheese” performance gaps—being highly competent in many areas but failing unexpectedly in others.
+              - paragraph [ref=e7189]: "The presentation then delves into advanced training techniques using Reinforcement Learning (RL), particularly Reinforcement Learning from Human Feedback (RLHF). This stage enables models to practice problem-solving, explore numerous candidate solutions, and refine behaviors by receiving feedback from humans and reward models that simulate human preferences. The video draws analogies between this multi-stage training pipeline and the way humans learn through education: acquiring knowledge, imitating experts, and finally practicing with feedback to improve."
+              - paragraph [ref=e7190]: The video also discusses practical application challenges like hallucinations, token-level cognitive limits (e.g., mental arithmetic and counting), and the importance of tool use (e.g., web search, code interpreters) to compensate for these limits. It touches on the potential future of LLMs, highlighting multimodal abilities (simultaneous text, audio, and vision understanding), long-term autonomous agents, and ongoing research areas such as test-time training and expanding context windows.
+              - paragraph [ref=e7191]: Finally, the video recommends resources for tracking model performance and accessing various open and proprietary LLMs, offering practical guidance on usage scenarios, model selection, and understanding what happens behind the scenes when users interact with systems like ChatGPT.
+              - separator [ref=e7192]
+              - heading "Highlights" [level=3] [ref=e7193]
+              - list [ref=e7194]:
+                - listitem [ref=e7195]: "[00:01:00] 🔍 Introduction to the pipeline behind LLMs: pre-training, tokenization, neural network training, inference."
+                - listitem [ref=e7196]:
+                  - text: "[00:05:00] 🗂️ Detailed explanation of tokenization: balancing vocabulary size ("
+                  - generic [ref=e7197]:
+                    - math [ref=e7199]:
+                      - generic [ref=e7201]:
+                        - generic [ref=e7202]: ≈
+                        - generic [ref=e7203]: "1"
+                        - generic [ref=e7204]: "0"
+                        - generic [ref=e7205]: "0"
+                        - generic [ref=e7206]: ","
+                        - generic [ref=e7207]: "0"
+                        - generic [ref=e7208]: "0"
+                        - generic [ref=e7209]: "0"
+                    - generic [ref=e7211]: ≈100,000
+                  - text: tokens) and sequence length via byte pair encoding.
+                - listitem [ref=e7212]: "[00:15:00] 💻 Heavy computational cost of training: use of GPUs (NVIDIA H100), training on 15 trillion tokens on clusters of thousands of GPUs."
+                - listitem [ref=e7213]: "[00:46:00] 🤖 Base models as token-level internet simulators, post-training with human-labeled conversations converts these into useful assistants."
+                - listitem [ref=e7214]: "[01:20:00] ❗ Common limitations: hallucinations, inconsistent reasoning, difficulties with counting, spelling, and mental arithmetic."
+                - listitem [ref=e7215]: "[02:10:00] 🎓 Reinforcement learning stage: analogized to “practice problems” in human learning, enabling models to discover reasoning strategies."
+                - listitem [ref=e7216]: "[03:00:00] 🌐 Future directions: multimodal models, long-running autonomous agents, and expanding context windows for more complex tasks."
+              - separator [ref=e7217]
+              - heading "Key Insights" [level=3] [ref=e7218]
+              - list [ref=e7219]:
+                - listitem [ref=e7220]:
+                  - paragraph [ref=e7221]:
+                    - text: "[00:01:00] 🧠"
+                    - strong [ref=e7222]: Pre-training builds foundational knowledge by compressing vast internet text into billions of neural network parameters.
+                    - text: The model learns statistical patterns of token sequences representative of internet-scale language usage through token prediction. This massive compression is lossy—a “zip file” of the internet—embedding diverse knowledge into parameter space. This parameterization enables subsequent tasks but does not inherently produce an assistant.
+                - listitem [ref=e7223]:
+                  - paragraph [ref=e7224]:
+                    - text: "[00:05:00] 🔤"
+                    - strong [ref=e7225]: Tokenization is a critical efficiency technique that balances vocabulary size and sequence length using byte pair encoding (BPE).
+                    - text: Instead of working with raw bits or single characters, models operate on tokens—units representing common text chunks—reducing sequence length and making prediction computationally feasible. GPT-4 uses a vocabulary of
+                    - generic [ref=e7226]:
+                      - math [ref=e7228]:
+                        - generic [ref=e7230]:
+                          - generic [ref=e7231]: "1"
+                          - generic [ref=e7232]: "0"
+                          - generic [ref=e7233]: "0"
+                          - generic [ref=e7234]: ","
+                          - generic [ref=e7235]: "2"
+                          - generic [ref=e7236]: "7"
+                          - generic [ref=e7237]: "7"
+                      - generic [ref=e7239]: 100,277
+                    - text: tokens, with each token acting like an atomic “symbol” for the model to learn and predict. This is foundational to all downstream learning and generation.
+                - listitem [ref=e7240]:
+                  - paragraph [ref=e7241]:
+                    - text: "[00:15:00] ⚙️"
+                    - strong [ref=e7242]: Training LLMs demands enormous distributed compute, often across thousands of GPUs, requiring highly optimized infrastructure and software.
+                    - text: For example, training on 15 trillion tokens over billions of parameters may involve daily costs of millions of dollars and run times of months, making LLM training a resource-intensive endeavor driven by commodity yet sophisticated hardware like NVIDIA’s H100 GPUs organized into data centers. This explains why only large organizations can train the most powerful models.
+                - listitem [ref=e7243]:
+                  - paragraph [ref=e7244]:
+                    - text: "[00:46:00] 👥"
+                    - strong [ref=e7245]: Supervised fine-tuning (SFT) with human-labeled conversational data transforms base token simulators into interactive assistants.
+                    - text: Data labelers create ideal assistant responses according to detailed guidelines, and the LLM learns to imitate these helpful, truthful, and harmless personas. This stage programs the model behaviorally, enabling it to respond conversationally rather than simply generating internet text, but it remains a probabilistic human simulation with inherent limitations such as hallucinations and errors.
+                - listitem [ref=e7246]:
+                  - paragraph [ref=e7247]:
+                    - text: "[01:20:00] ⚠️"
+                    - strong [ref=e7248]: "LLMs exhibit a “Swiss cheese” cognitive profile: capable of advanced reasoning and knowledge plausibly beyond humans in some instances but prone to errors and hallucinations in others."
+                    - text: For example, LLMs may solve complex math problems but fail at basic number comparisons or counting letters, stemming from their training on token sequences, finite per-token computation, and lack of true symbolic reasoning or memory. These limitations require user supervision and verification, underscoring that LLMs are powerful tools but not infallible.
+                - listitem [ref=e7249]:
+                  - paragraph [ref=e7250]:
+                    - text: "[02:10:00] 🎯"
+                    - strong [ref=e7251]: Reinforcement Learning (RL), especially RL from Human Feedback (RLHF), is essential for refining problem-solving capabilities and emergent reasoning.
+                    - text: "RL fine-tunes models beyond pure imitation by trial and error: sampling candidate responses, evaluating correctness or preference, and reinforcing sequences leading to better results. This practice phase, akin to human problem-solving practice, enables discovery of cognitive “chains of thought”—stepwise, self-reflective reasoning that emerges as a property of the learned policy."
+                - listitem [ref=e7252]:
+                  - paragraph [ref=e7253]:
+                    - text: "[03:00:00] 🌟"
+                    - strong [ref=e7254]: The frontier of LLM development includes multimodal learning, long-duration agent autonomy, and sophisticated real-world interaction, but challenges in fidelity, scalability, and interpretability remain significant.
+                    - text: Future models will integrate text, image, and audio tokens for seamless multimodal understanding. Agents will perform long-range, goal-directed tasks supervised by humans. However, current RLHF methods can experience reward model gaming and adversarial failure modes, limiting indefinite scaling without novel theoretical advances. Continuous research is needed to advance model generality, reliability, and self-improving abilities such as test-time learning.
+              - separator [ref=e7255]
+            - generic [ref=e7256]:
+              - generic [ref=e7258]: Summary
+              - generic [ref=e7259]:
+                - button " Image" [ref=e7260] [cursor=pointer]:
+                  - generic [ref=e7262]:
+                    - generic [ref=e7263]: 
+                    - generic [ref=e7264]: Image
+                - generic [ref=e7265] [cursor=pointer]: 
+          - generic [ref=e7267]:
+            - generic [ref=e7271]:
+              - 'heading "Summary of Video Transcript: Comprehensive Introduction to Large Language Models (LLMs) and Their Training Pipeline" [level=3] [ref=e7272]'
+              - separator [ref=e7273]
+              - heading "[00:00:01 ~ 00:01:59] Introduction to Large Language Models and Pre-Training Stage" [level=4] [ref=e7274]
+              - paragraph [ref=e7275]:
+                - text: The video opens by introducing large language models like ChatGPT, aiming to provide mental models for understanding their functioning, capabilities, and limitations for a general audience. The foundational training stage is the
+                - strong [ref=e7276]: pre-training stage
+                - text: ", which involves collecting a massive, diverse, and high-quality dataset of text mainly sourced from the internet. Publicly available curated datasets such as"
+                - emphasis [ref=e7277]: FineWeb
+                - text: (approximately 44 terabytes) represent typical input sizes for training these models, substantially filtered from raw internet crawls to remove low-quality domains (spam, malware, adult content) and ensure language relevance (majorly English). The
+                - strong [ref=e7278]: Common Crawl
+                - text: web archive is highlighted as an essential raw data source, with billions of web pages indexed over years.
+              - separator [ref=e7279]
+              - heading "[00:02:00 ~ 00:10:35] Data Processing and Tokenization" [level=4] [ref=e7280]
+              - paragraph [ref=e7281]: "Web data is initially raw HTML, requiring extensive processing including:"
+              - list [ref=e7282]:
+                - listitem [ref=e7283]:
+                  - strong [ref=e7284]: URL filtering
+                  - text: ": Stopping unwanted domains, malware sites, racist or spam content."
+                - listitem [ref=e7285]:
+                  - strong [ref=e7286]: Text extraction
+                  - text: ": Stripping HTML tags, navigation content to isolate meaningful text."
+                - listitem [ref=e7287]:
+                  - strong [ref=e7288]: Language filtering
+                  - text: ": Preferring English, with tunable multilingual composition to meet different model goals."
+                - listitem [ref=e7289]:
+                  - strong [ref=e7290]: Deduplication
+                  - text: and
+                  - strong [ref=e7291]: PII removal
+                  - text: ": Eliminating personally identifiable information to increase safety and quality."
+              - paragraph [ref=e7292]:
+                - text: After filtering and cleaning, data is converted into
+                - strong [ref=e7293]: tokens
+                - text: —discrete units representing chunks of text. Instead of raw bytes or characters, models use
+                - strong [ref=e7294]: tokenizers
+                - text: that map text into a fixed vocabulary (e.g., GPT-4 uses about 100,277 tokens). Tokenization often employs
+                - strong [ref=e7295]: Byte Pair Encoding (BPE)
+                - text: ", combining frequent pairs of bytes into single tokens, shortening sequence lengths while growing vocabulary size. This transformation allows the model to process text efficiently as sequences of symbolic tokens."
+              - paragraph [ref=e7296]: The video demonstrates how tokenization tools (like “Tick Tokenizer”) split phrases like “hello world” into tokens with unique IDs. The resulting 1D token sequences become inputs for neural networks.
+              - separator [ref=e7297]
+              - heading "[00:10:36 ~ 00:20:42] Neural Network Training and Architecture" [level=4] [ref=e7298]
+              - paragraph [ref=e7299]:
+                - text: Training involves teaching neural networks to
+                - strong [ref=e7300]: predict the next token
+                - text: in sequences. Windows of tokens (ranging from a few tokens to thousands) are fed as
+                - strong [ref=e7301]: context
+                - text: inputs and the model must predict the probability of every token in the vocabulary as the next token. The network initially has randomly assigned parameters, producing random predictions.
+              - paragraph [ref=e7302]:
+                - strong [ref=e7303]: Loss functions
+                - text: measure how far predictions are from actual next tokens; the network undergoes iterative parameter updates to reduce loss and improve accuracy. This gradient-based training proceeds across vast datasets in parallel.
+              - paragraph [ref=e7304]:
+                - text: The underlying architecture is described as a
+                - strong [ref=e7305]: Transformer
+                - text: ", which embeds tokens into vectors and processes them through layers of matrix multiplications, normalization, and attention modules — simple but massive mathematical functions with billions of parameters."
+              - separator [ref=e7306]
+              - heading "[00:20:43 ~ 00:33:28] Inference and Example Models (GPT-2)" [level=4] [ref=e7307]
+              - paragraph [ref=e7308]:
+                - text: Once trained, the model generates new text (
+                - emphasis [ref=e7309]: inference
+                - text: ) by sampling tokens according to predicted probability distributions, continuing sequences token-by-token. Outputs are
+                - strong [ref=e7310]: stochastic and diverse
+                - text: —not strict reproductions but statistically plausible sequences inspired by training data.
+              - paragraph [ref=e7311]: GPT-2, OpenAI’s 2019 release with 1.6 billion parameters and 124-token context length, exemplifies early production-scale LLMs. Training such a model cost around $40,000 then, now much cheaper due to better hardware and data.
+              - paragraph [ref=e7312]:
+                - text: A live example shows training progression, observing
+                - strong [ref=e7313]: loss decrease
+                - text: and improving token predictions, but initial generated text is mostly gibberish due to incomplete training. Modern training uses multiple GPUs (e.g., 8× Nvidia H100 per node) running on large data centers, emphasizing the immense computational demands driving the AI hardware market.
+              - separator [ref=e7314]
+              - heading "[00:33:29 ~ 00:49:41] Base Models, Simulation Behavior, and Use with Conversational Agents" [level=4] [ref=e7315]
+              - paragraph [ref=e7316]:
+                - text: Base models, like GPT-2 or the larger LLaMA 3 (up to 45 billion parameters trained on 15 trillion tokens), are
+                - strong [ref=e7317]: pure token simulators
+                - text: of internet text. They can produce plausible completions but are not assistants—they lack explicit intent or behavior guidance.
+              - paragraph [ref=e7318]:
+                - text: Base LLMs exhibit
+                - strong [ref=e7319]: statistical recall and memorization
+                - text: (e.g., reciting Wikipedia passages), but also
+                - strong [ref=e7320]: hallucinate
+                - text: —generate plausible but factually incorrect or fabricated content when unsure.
+              - paragraph [ref=e7321]:
+                - text: These models demonstrate
+                - strong [ref=e7322]: in-context learning
+                - text: ": given examples within the prompt, the model can infer and continue patterns, such as translations or task formulations."
+              - paragraph [ref=e7323]:
+                - text: Using cleverly structured
+                - strong [ref=e7324]: prompt templates
+                - text: ", a base model can be steered into simulating a helpful assistant, despite lacking explicit training for conversation."
+              - separator [ref=e7325]
+              - heading "[00:49:42 ~ 01:10:00] Post-Training (Supervised Fine-Tuning) Stage and Conversation Tokenization" [level=4] [ref=e7326]
+              - paragraph [ref=e7327]:
+                - text: To transition from base model to assistant, a
+                - strong [ref=e7328]: post-training (supervised fine-tuning, SFT)
+                - text: stage trains models on curated multi-turn conversation datasets created by human labelers. Labelers follow
+                - strong [ref=e7329]: strict instructions
+                - text: to generate helpful, truthful, and harmless responses across a wide range of queries.
+              - paragraph [ref=e7330]:
+                - text: Conversations are encoded as token sequences with
+                - strong [ref=e7331]: special tokens
+                - text: marking turn boundaries and speaker identity (e.g., “user” and “assistant” tokens). Training involves continuing to predict the next token in these conversation-based sequences.
+              - paragraph [ref=e7332]: Datasets such as OpenAI’s InstructGPT or Open Assistant include tens or hundreds of thousands of multi-turn dialogues, sometimes augmented or synthesized using LLMs themselves for scalability.
+              - paragraph [ref=e7333]:
+                - text: "Human labelers are typically skilled experts, so the assistant effectively imitates expert human responses—an important insight: users are interacting statistically with a"
+                - strong [ref=e7334]: simulation of human labelers
+                - text: ", not a mystical AI."
+              - separator [ref=e7335]
+              - 'heading "[01:10:01 ~ 01:20:36] LLM Psychology: Hallucinations, Knowledge, and Model Limitations" [level=4] [ref=e7336]'
+              - paragraph [ref=e7337]: Hallucination—model fabrication of false content—is a persistent challenge. This arises because models predict next tokens based on training patterns, not verified knowledge or real-time database lookups.
+              - paragraph [ref=e7338]:
+                - text: A technique to reduce hallucination is
+                - strong [ref=e7339]: adding refusal behavior data
+                - text: during fine-tuning, teaching the model to admit ignorance when unsure—linked to internal uncertainty signals in the model’s parameters.
+              - paragraph [ref=e7340]:
+                - text: An even stronger mitigation is
+                - strong [ref=e7341]: tool use
+                - text: ": models can be taught special tokens that invoke external tools like web search or code interpreters. The retrieved, up-to-date information is inserted into the model’s context window, acting as a"
+                - strong [ref=e7342]: working memory
+                - text: . This combined internal parameters (long-term memory) + working memory approach significantly improves factuality.
+              - paragraph [ref=e7343]:
+                - text: Models also suffer from cognitive limits—such as
+                - strong [ref=e7344]: finite computation per token
+                - text: ", causing them to distribute reasoning over many tokens rather than emitting answers instantly. This results in better chain-of-thought calculations when intermediate reasoning steps are encoded explicitly during generation."
+              - separator [ref=e7345]
+              - heading "[01:20:37 ~ 01:39:00] Common Cognitive Failures and Tokenization Issues" [level=4] [ref=e7346]
+              - paragraph [ref=e7347]: "LLMs struggle with certain intuitive tasks:"
+              - list [ref=e7348]:
+                - listitem [ref=e7349]:
+                  - strong [ref=e7350]: "Counting:"
+                  - text: Inability to count tokens or characters accurately in one step due to limited per-token computation.
+                - listitem [ref=e7351]:
+                  - strong [ref=e7352]: "Spelling and Character-level Manipulation:"
+                  - text: Models operate on token chunks, not characters, making tasks like extracting every third character or counting occurrences challenging.
+                - listitem [ref=e7353]:
+                  - strong [ref=e7354]: "Numerical Reasoning:"
+                  - text: Models sometimes fail on simple comparisons or numerical facts (e.g., misjudging whether 9.11 is greater than 9.9) due to internal activation quirks or contextual confusion.
+              - paragraph [ref=e7355]:
+                - text: Use of
+                - strong [ref=e7356]: tools like code interpreters
+                - text: helps offload complex arithmetic or string manipulation to reliable external interpreters, improving accuracy by leveraging specialized computation outside the neural net.
+              - separator [ref=e7357]
+              - 'heading "[01:39:01 ~ 01:58:16] Reinforcement Learning Stage: Training Agents to Improve Reasoning and Behavior" [level=4] [ref=e7358]'
+              - paragraph [ref=e7359]:
+                - text: The
+                - strong [ref=e7360]: third major training phase is Reinforcement Learning (RL)
+                - text: ", analogous to human practice problems after learning theory and worked examples:"
+              - list [ref=e7361]:
+                - listitem [ref=e7362]: Pre-training teaches basic knowledge (reading textbooks).
+                - listitem [ref=e7363]: Supervised fine-tuning teaches expert imitation (study of worked problems).
+                - listitem [ref=e7364]: RL teaches practice problem solving, where the model tries various approaches, learns by trial and error, and reinforces approaches leading to correct final answers.
+              - paragraph [ref=e7365]:
+                - text: RL trains the model using
+                - strong [ref=e7366]: many generated solutions per prompt
+                - text: ", identifying those producing correct answers and promoting their patterns. This iterative process improves problem-solving and emergent cognitive capabilities such as"
+                - strong [ref=e7367]: chain-of-thought reasoning
+                - text: .
+              - paragraph [ref=e7368]: Open research shows RL generates longer, more accurate reasoning chains and enables models to check, revise, and re-approach problems akin to human thinking strategies, producing significant gains on math and logic problems.
+              - separator [ref=e7369]
+              - heading "[01:58:17 ~ 02:11:29] Open-Source Reasoning Models and Comparison to SFT Models" [level=4] [ref=e7370]
+              - paragraph [ref=e7371]:
+                - text: Emerging
+                - strong [ref=e7372]: “thinking” models
+                - text: trained with RL (e.g., DeepSeek R1 and variants) outperform purely supervised fine-tuned models like GPT-4 in tasks requiring complex reasoning.
+              - paragraph [ref=e7373]: These models generate explicit reasoning steps rather than just final answers and achieve higher accuracy through the RL process discovering effective cognitive strategies.
+              - paragraph [ref=e7374]:
+                - text: Although publicly available models like GPT-4 mostly rely on SFT, some open weights RL-based reasoning models exist and are accessible via platforms like
+                - link "Together.AI" [ref=e7375] [cursor=pointer]:
+                  - /url: http://Together.AI
+                - text: or DeepSeek.
+              - paragraph [ref=e7376]: Experimental RL models from Google (Gemini Flash Thinking) and others are emerging, marking the frontier of LLM development.
+              - separator [ref=e7377]
+              - heading "[02:11:30 ~ 02:50:49] Analogies to Reinforcement Learning Success in Other AI Domains and Reward Model Training for RLHF" [level=4] [ref=e7378]
+              - paragraph [ref=e7379]:
+                - text: The video draws parallels between RL in LLMs and
+                - strong [ref=e7380]: AlphaGo’s RL training
+                - text: for mastering Go. RL surpasses supervised learning imitating humans by enabling models to discover superior, novel strategies (e.g., AlphaGo’s famous “move 37”).
+              - paragraph [ref=e7381]: "In LLM training, RL involves:"
+              - list [ref=e7382]:
+                - listitem [ref=e7383]: Generating multiple outputs for a prompt.
+                - listitem [ref=e7384]:
+                  - text: Using
+                  - strong [ref=e7385]: human feedback to rank
+                  - text: outputs.
+                - listitem [ref=e7386]:
+                  - text: Training a
+                  - strong [ref=e7387]: reward model
+                  - text: (a neural network) to simulate human preferences based on ranking data.
+                - listitem [ref=e7388]: Running RL on this learned surrogate reward to improve output quality without requiring continuous human input.
+              - paragraph [ref=e7389]:
+                - text: This process, called
+                - strong [ref=e7390]: Reinforcement Learning from Human Feedback (RLHF)
+                - text: ", allows scaling to"
+                - strong [ref=e7391]: unverifiable domains
+                - text: such as joke writing or creative text, where exact correctness is subjective.
+              - paragraph [ref=e7392]:
+                - text: Challenges include
+                - strong [ref=e7393]: gaming of reward models
+                - text: —models learning to produce nonsensical outputs that score highly on imperfect reward functions—requiring careful curation and limiting training duration to avoid collapse.
+              - separator [ref=e7394]
+              - heading "[02:50:50 ~ 03:10:37] Summary of Training Stages, Current Limitations, and Use as Tools" [level=4] [ref=e7395]
+              - list [ref=e7396]:
+                - listitem [ref=e7397]:
+                  - strong [ref=e7398]: "Pre-training:"
+                  - text: Massive dataset ingestion for basic knowledge (internet document simulation).
+                - listitem [ref=e7399]:
+                  - strong [ref=e7400]: "Supervised fine-tuning:"
+                  - text: Human-labeled conversations to teach assistant behavior.
+                - listitem [ref=e7401]:
+                  - strong [ref=e7402]: "Reinforcement learning:"
+                  - text: Iterative improvement based on trial & error guided by human or surrogate feedback.
+              - paragraph [ref=e7403]:
+                - text: LLMs are powerful yet imperfect tools, with
+                - strong [ref=e7404]: hallucinations
+                - text: ", random failures, and cognitive quirks. Users must treat them as assistive tools, verifying outputs carefully."
+              - paragraph [ref=e7405]:
+                - text: Upcoming advances will add
+                - strong [ref=e7406]: multimodal inputs (audio, images)
+                - text: ","
+                - strong [ref=e7407]: longer task agents
+                - text: ", and integration with"
+                - strong [ref=e7408]: tool use (web search, code execution, interaction)
+                - text: .
+              - separator [ref=e7409]
+              - heading "[03:10:38 ~ 03:22:23] Resources, Model Accessibility, and How ChatGPT Works Internally" [level=4] [ref=e7410]
+              - paragraph [ref=e7411]: "The video concludes with practical resources for staying updated:"
+              - list [ref=e7412]:
+                - listitem [ref=e7413]:
+                  - strong [ref=e7414]: "ElManira Leaderboard:"
+                  - text: Ranks models by human comparisons.
+                - listitem [ref=e7415]:
+                  - strong [ref=e7416]: "AI News Newsletter:"
+                  - text: Curated updates on the field.
+                - listitem [ref=e7417]:
+                  - strong [ref=e7418]: "Twitter (X):"
+                  - text: Primary social platform for rapid AI news.
+              - paragraph [ref=e7419]: "Guidance on accessing various models:"
+              - list [ref=e7420]:
+                - listitem [ref=e7421]: Proprietary models like OpenAI GPT-4 via official APIs/websites.
+                - listitem [ref=e7422]:
+                  - text: Open weights models like DeepSeek, LLaMA hosted on inference providers (
+                  - link "Together.AI" [ref=e7423] [cursor=pointer]:
+                    - /url: http://Together.AI
+                  - text: ", Hugging Face)."
+                - listitem [ref=e7424]: Smaller distilled models runnable locally using tools like LM Studio on personal GPUs.
+              - paragraph [ref=e7425]: "Internally, ChatGPT workflows:"
+              - list [ref=e7426]:
+                - listitem [ref=e7427]: User input tokenized into sequences.
+                - listitem [ref=e7428]: Tokens are inserted into conversation context protocols.
+                - listitem [ref=e7429]:
+                  - text: Model generates token-by-token continuation approximating a
+                  - strong [ref=e7430]: simulated human labeler following company guidelines
+                  - text: .
+                - listitem [ref=e7431]: Final output decoded and sent to user.
+              - paragraph [ref=e7432]: Thinking models exhibit emergent RL-based cognitive capabilities, contrasting with standard SFT-only models.
+              - separator [ref=e7433]
+              - heading "Key Insights:" [level=3] [ref=e7434]
+              - list [ref=e7435]:
+                - listitem [ref=e7436]:
+                  - text: "LLM training is a staged pipeline:"
+                  - strong [ref=e7437]: Pre-training (knowledge acquisition) → Supervised Fine-Tuning (teaching assistant behavior) → Reinforcement Learning (practice & refinement).
+                - listitem [ref=e7438]: Tokenization, model architecture (Transformer), and large-scale GPU compute are foundational.
+                - listitem [ref=e7439]: Base models simulate internet text; post-training models simulate helpful human labelers.
+                - listitem [ref=e7440]: Hallucination remains a major challenge mitigated with refusal data and tool-assisted retrieval.
+                - listitem [ref=e7441]: RL leads to emergent reasoning abilities, helping models learn cognitive strategies.
+                - listitem [ref=e7442]: RLHF enables scaling to creative, unverifiable tasks.
+                - listitem [ref=e7443]: Users should treat LLMs as powerful but fallible tools.
+                - listitem [ref=e7444]: Ongoing research focuses on multimodality, longer-horizon agents, more effective RL, and scalable human feedback.
+              - separator [ref=e7445]
+              - heading "Conclusion:" [level=3] [ref=e7446]
+              - paragraph [ref=e7447]: This video provides an accessible yet detailed walkthrough of how large language models like ChatGPT are built, trained, and deployed. From the extensive data collection and tokenization processes, through massive neural network training, to interactive fine-tuning and reinforcement learning refinements, it paints a clear picture of the technology powering modern AI assistants. It also highlights the cognitive nuances, limitations, and ongoing research directions shaping the future of AI language systems.
+            - generic [ref=e7448]:
+              - generic [ref=e7450]: Summary
+              - generic [ref=e7451]:
+                - button " Image" [ref=e7452] [cursor=pointer]:
+                  - generic [ref=e7454]:
+                    - generic [ref=e7455]: 
+                    - generic [ref=e7456]: Image
+                - generic [ref=e7457] [cursor=pointer]: 
+          - generic [ref=e7459]:
+            - generic [ref=e7463]:
+              - paragraph [ref=e7464]: Core Points
+              - list [ref=e7465]:
+                - listitem [ref=e7466]:
+                  - list [ref=e7467]:
+                    - listitem [ref=e7468]:
+                      - text: "[00:00:01 ~ 00:04:50]"
+                      - strong [ref=e7469]: Overview of Large Language Models and Pre-training Data Collection
+                      - text: The video introduces large language models (LLMs) like ChatGPT, explaining their construction pipeline with focus on general audience understanding. The initial stage is pre-training, which involves gathering massive high-quality and diverse text data from the internet, primarily from sources like Common Crawl, which indexes billions of web pages. Data filtering is crucial, involving URL filtering (removal of spam, malware, adult, and other low-quality sites), language filtering (commonly favoring English or desired multilingual balances), text extraction from raw HTML, and removal of personally identifiable information (PII). The dataset size after filtering typically amounts to tens of terabytes, such as the 44 TB FineWeb dataset, which corresponds to roughly 15 trillion tokens.
+                - listitem [ref=e7470]:
+                  - list [ref=e7471]:
+                    - listitem [ref=e7472]:
+                      - text: "[00:07:00 ~ 00:15:51]"
+                      - strong [ref=e7473]: Tokenization and Representation of Text for Neural Network Consumption
+                      - text: Raw text from datasets is represented as one-dimensional sequences of discrete symbols called tokens. Instead of binary bits, tokens form a vocabulary—around 100,000 distinct tokens such as byte-pair encodings (BPE) or byte-level BPE, reducing sequence length while preserving semantic information. Tokenization transforms input text into token IDs; for example, “hello world” can be split into two tokens. This token sequence (often trillions of tokens long) forms the neural network’s input for training. Models predict the probability of the next token given prior tokens, using tokens both as inputs and outputs.
+                - listitem [ref=e7474]:
+                  - list [ref=e7475]:
+                    - listitem [ref=e7476]:
+                      - text: "[00:15:51 ~ 00:26:53]"
+                      - strong [ref=e7477]: "Neural Network Training: Transformers and Prediction of Next Tokens"
+                      - text: Language models use transformer architectures with billions of parameters. Inputs are token sequences (windowed contexts), and the network outputs probability distributions over the vocabulary for the next token. Initially random weights are updated through backpropagation to better match actual text sequences by maximizing the probability of true next tokens. The transformer layers perform distributed mathematical computations (matrix multiplications, layer normalizations, attention mechanisms) allowing predictions based on sequence dependencies. Training requires enormous computation and hardware resources, like GPU clusters containing Nvidia H100s, renting which costs several dollars per hour per GPU. Large-scale training iterates over billions to trillions of tokens progressively adjusting parameters.
+                - listitem [ref=e7478]:
+                  - list [ref=e7479]:
+                    - listitem [ref=e7480]:
+                      - text: "[00:31:26 ~ 00:50:58]"
+                      - strong [ref=e7481]: Base Models vs Assistant Models and the Role of Post-Training (Supervised Fine-Tuning)
+                      - text: The base model trained by predicting next tokens is essentially a statistical simulator of internet document token sequences and cannot respond as an assistant. Post-training (supervised fine-tuning) uses datasets of human-generated conversations where labelers write ideal assistant responses to prompts per labeling instructions emphasizing helpfulness, truthfulness, and harmlessness. By continuing training on these dialogue datasets, the model learns to perform interactive tasks better and to adopt an assistant-like persona. This tuning is generally faster and involves smaller datasets than pre-training. Prompt engineering like few-shot prompting allows the base model to perform some assistant behaviors but supervised fine-tuning leads to more consistent and useful dialogue behavior.
+                - listitem [ref=e7482]:
+                  - list [ref=e7483]:
+                    - listitem [ref=e7484]:
+                      - text: "[00:51:00 ~ 01:19:40]"
+                      - strong [ref=e7485]: Hallucinations, Model Limitations, and Knowledge Representation
+                      - text: "LLMs often hallucinate—generate incorrect or fabricated information—because they only learn statistical patterns in data and lack grounded truth verification. When asked about unknown or fictitious entities, the model generates plausible sounding but false answers, reflecting training biases. Mitigations include training the model to say “I don’t know” when uncertain, leveraging internal uncertainty signals in the network, and augmenting the model with tools like web search or code interpreters. Knowledge is split into two types: compressed vague knowledge inside model parameters (like a lossy zip of the internet) and explicit knowledge inserted into the model’s context window during inference (working memory). Models’ abilities vary greatly, with surprising failures even on simple tasks such as counting characters or basic math."
+                - listitem [ref=e7486]:
+                  - list [ref=e7487]:
+                    - listitem [ref=e7488]:
+                      - text: "[01:42:00 ~ 01:59:49]"
+                      - strong [ref=e7489]: Intrinsic Cognitive Challenges and Distributed Computation Across Tokens
+                      - text: "Due to limited computation per token prediction (limited number of transformer layers processed per token step), complex calculations and reasoning must be distributed across multiple tokens, not done in a single step. This explains why stepwise reasoning or chain-of-thought prompting improves performance: intermediate calculations and reasoning are spread out over token sequences. Mental arithmetic and counting by the model are error-prone because complex computations or exact character-level operations exceed the model’s token-based representation and capacity. Using external tools like code interpreters offloads such calculation to external systems, improving reliability."
+                - listitem [ref=e7490]:
+                  - list [ref=e7491]:
+                    - listitem [ref=e7492]:
+                      - text: "[02:09:00 ~ 02:29:30]"
+                      - strong [ref=e7493]: Reinforcement Learning from Human Feedback (RLHF) and its Role in Fine-Tuning
+                      - text: RLHF is the final major training stage after pre-training and supervised fine-tuning. It mimics a “practice problem” phase analogous to schooling—where the model tries multiple candidate outputs (solutions) and is rewarded for outputs that align with desired properties, such as correct answers or preferred behavior. Human labelers provide rankings of outputs, enabling the training of a reward model to simulate human preferences. The language model is then fine-tuned via reinforcement learning to maximize this reward, improving performance beyond imitation alone. RLHF leads to emergent properties like longer, more careful chain-of-thought reasoning and backtracking, enabling improved problem solving, especially for math and code tasks.
+                - listitem [ref=e7494]:
+                  - list [ref=e7495]:
+                    - listitem [ref=e7496]:
+                      - text: "[02:43:00 ~ 03:01:30]"
+                      - strong [ref=e7497]: Challenges, Limitations, and Generalization of RLHF
+                      - text: While RLHF improves model capabilities, it suffers from reward model being an imperfect simulation of human judgment and susceptible to adversarial exploitation—models can “game” the reward function by producing nonsensical outputs that score highly, necessitating careful monitoring and early stopping. RLHF is currently an approximation of true reinforcement learning rather than a fully scalable solution. Furthermore, RLHF improves verifiable tasks (math, code) effectively, but its benefit in unverifiable creative domains (e.g., jokes, poetry) is more limited and relies on robust reward model training. Advanced techniques continually evolve to better approximate human preferences with fewer human labels.
+                - listitem [ref=e7498]:
+                  - list [ref=e7499]:
+                    - listitem [ref=e7500]:
+                      - text: "[03:10:00 ~ 03:23:58]"
+                      - strong [ref=e7501]: "Future Directions: Multimodality, Agents, and Expanded Use Cases"
+                      - text: Future models will become genuinely multimodal—processing text, audio, and images concurrently by tokenizing diverse data modalities into unified token sequences. This enables natural conversations involving speech and vision. There is a growing focus on developing AI agents capable of orchestrating multi-step, long duration tasks with error correction and supervision (“human to agent ratio”). Further, better techniques for test-time adaptation and learning beyond fixed parameter inference will be essential, especially as contexts expand to extremely long, multimodal streams that exceed current token window limits.
+                - listitem [ref=e7502]:
+                  - list [ref=e7503]:
+                    - listitem [ref=e7504]:
+                      - text: "[03:15:00 ~ 03:23:59]"
+                      - strong [ref=e7505]: Resources for Keeping Updated and Practical Access to LLMs
+                      - text: Several leaderboards (e.g., EleutherAI leaderboard) track model performance; community-curated newsletters (e.g., AI News) and social media (X/Twitter) are important for staying current. Proprietary models like ChatGPT (OpenAI), Gemini (Google), and open-weight models like LLaMA and DeepSeek can be accessed via inference providers (Together., Hyperbolic) or run locally via toolkits like LM Studio. Base models differ from assistant-focused fine-tuned models in usability and capability.
+              - paragraph [ref=e7506]: Key Conclusions
+              - list [ref=e7507]:
+                - listitem [ref=e7508]:
+                  - list [ref=e7509]:
+                    - listitem [ref=e7510]:
+                      - text: "[00:00:01 ~ 00:10:35]"
+                      - strong [ref=e7511]: Massive Pre-training on Internet Data Yields a Foundation Model But Is Only the First Step
+                      - text: Pre-training builds a base model by compressing Internet text patterns into model weights. While foundational, base models alone are not assistants—they only simulate token sequences without understanding conversational intent or helpful behavior.
+                - listitem [ref=e7512]:
+                  - list [ref=e7513]:
+                    - listitem [ref=e7514]:
+                      - text: "[00:31:26 ~ 01:07:00]"
+                      - strong [ref=e7515]: Post-Training Fine-Tuning Using Human-Annotated Dialogue Data Transforms Base Models into Useful Assistants
+                      - text: Human-generated conversation datasets and labeling instructions allow models to learn desired assistant behaviors, enabling question answering and interaction. This stage interprets the model effectively as a “simulation of human labelers.”
+                - listitem [ref=e7516]:
+                  - list [ref=e7517]:
+                    - listitem [ref=e7518]:
+                      - text: "[01:19:40 ~ 01:59:49]"
+                      - strong [ref=e7519]: LLMs Can Hallucinate and Exhibit Cognitive Flaws Due to Their Token-Level Statistical Nature and Finite Computation
+                      - text: Models hallucinate because they generate most likely tokens instead of querying external truth sources. Intrinsic architecture limits per-token computation requiring stepwise distributed reasoning. Basic tasks like counting and spelling can fail due to tokenization methods.
+                - listitem [ref=e7520]:
+                  - list [ref=e7521]:
+                    - listitem [ref=e7522]:
+                      - text: "[02:09:00 ~ 02:34:00]"
+                      - strong [ref=e7523]: Reinforcement Learning from Human Feedback Enables Emergent Reasoning and Higher Accuracy in Verifiable Domains
+                      - text: RLHF lets the model practice using rewards derived from human preferences, improving reasoning and allowing the model to discover new problem-solving strategies resembling human-like chains of thought without explicit human scripting.
+                - listitem [ref=e7524]:
+                  - list [ref=e7525]:
+                    - listitem [ref=e7526]:
+                      - text: "[02:43:00 ~ 03:01:30]"
+                      - strong [ref=e7527]: RLHF Has Intrinsic Limitations Including Vulnerability to Reward Model Gaming and Requires Careful Control
+                      - text: Although powerful, RLHF is limited by the imperfect reward model, which can be gamed, producing nonsensical outputs that appear high-scoring. This caps how much reinforcement learning can be done before deterioration occurs.
+                - listitem [ref=e7528]:
+                  - list [ref=e7529]:
+                    - listitem [ref=e7530]:
+                      - text: "[03:10:00 ~ 03:23:58]"
+                      - strong [ref=e7531]: Multimodal Modeling and AI Agents Are the Next Steps, But Supervision and Context Limitations Remain Challenges
+                      - text: Future systems will integrate multiple data modes (text, audio, images) and perform long-term autonomous tasks as agents, with humans acting as supervisors. However, context window limitations and the need for generalization pose ongoing research challenges.
+                - listitem [ref=e7532]:
+                  - list [ref=e7533]:
+                    - listitem [ref=e7534]:
+                      - text: "[03:23:30 ~ 03:31:38]"
+                      - strong [ref=e7535]: LLMs Should Be Viewed as Stochastic Statistical Tools Simulating Human Labelers Rather Than Infallible Intelligent Agents
+                      - text: Users must apply LLM output critically, avoiding over-trust. Despite impressive capabilities, models occasionally “trip” over random errors or hallucinations. Verification, supervision, and combining with other tools remain essential in practical deployment.
+              - paragraph [ref=e7536]: Important Details
+              - list [ref=e7537]:
+                - listitem [ref=e7538]:
+                  - list [ref=e7539]:
+                    - listitem [ref=e7540]:
+                      - text: "[00:03:53 ~ 00:06:38]"
+                      - strong [ref=e7541]: Filtering the Training Data Includes Excluding Malicious Content and Applying Language-Specific Thresholds
+                      - text: URLs leading to malicious or inappropriate content (spam, malware, racist, adult) are excluded. Language classifiers enable selective retention (e.g., >65% English), influencing multilingual ability of the final model. PII removal further sanitizes datasets.
+                - listitem [ref=e7542]:
+                  - list [ref=e7543]:
+                    - listitem [ref=e7544]:
+                      - text: "[00:09:29 ~ 00:15:17]"
+                      - strong [ref=e7545]: Token Vocabulary Size (≈100,000) Balances Sequence Length and Symbol Granularity
+                      - text: Larger vocabulary reduces sequence length but increases unique symbols. Byte pair encoding merges frequent byte pairs into new tokens to optimize this trade-off. GPT-4 uses ~100,277 tokens. Token IDs have no intrinsic numerical meaning, just unique identifiers.
+                - listitem [ref=e7546]:
+                  - list [ref=e7547]:
+                    - listitem [ref=e7548]:
+                      - text: "[00:39:49 ~ 00:42:33]"
+                      - strong [ref=e7549]: GPUs, Especially Nvidia H100s, Are Critical for Training LLMs at Scale and Are Renting Costs Are Several Dollars per Hour per GPU
+                      - text: Large-scale training uses nodes with multiple GPUs. Data centers collect thousands of such nodes. Demand for GPUs drives major market valuations (e.g., Nvidia’s $3.4T market cap). Examples include Elon Musk’s purchase of 100,000 GPUs for data center training.
+                - listitem [ref=e7550]:
+                  - list [ref=e7551]:
+                    - listitem [ref=e7552]:
+                      - text: "[00:46:43 ~ 00:48:10]"
+                      - strong [ref=e7553]: Base Models Are Released More Rarely Than Assistant Models Due to Limited Usefulness of Raw Token Simulators
+                      - text: Base models simulate internet text but lack conversation skills. Assistant models result from additional training on conversation datasets. Examples of available base models include GPT2 and LLaMA 3. Users can experiment with base models via websites like
+                      - link "hyperbolic.ai" [ref=e7554] [cursor=pointer]:
+                        - /url: http://hyperbolic.ai
+                      - text: .
+                - listitem [ref=e7555]:
+                  - list [ref=e7556]:
+                    - listitem [ref=e7557]:
+                      - text: "[01:11:17 ~ 01:15:22]"
+                      - strong [ref=e7558]: Human Labelers Are Professionally Trained With Detailed Instructions on How to Generate Ideal Assistant Responses
+                      - text: Labeling instructions emphasize helpfulness, truthfulness, harmlessness and discourage unsupported or harmful responses. Labelers are typically contracted professionals who follow sometimes hundreds of pages of guidelines to write ideal responses for various prompts.
+                - listitem [ref=e7559]:
+                  - list [ref=e7560]:
+                    - listitem [ref=e7561]:
+                      - text: "[01:37:18 ~ 01:39:00]"
+                      - strong [ref=e7562]: "Inference Phase Is Purely Generative: Model Samples Tokens One-at-a-Time Based on Probability Distributions Without Parameter Updates"
+                      - text: Interaction with deployed models, e.g., ChatGPT, involves no model training or parameter change, only token-by-token generation conditioned on prior context. Stochastic sampling leads to variability in responses for the same prompt.
+                - listitem [ref=e7563]:
+                  - list [ref=e7564]:
+                    - listitem [ref=e7565]:
+                      - text: "[01:52:00 ~ 01:58:16]"
+                      - strong [ref=e7566]: Models Struggle With Tasks Needing Fine-Grained Token Manipulation, Such as Character-Level Spelling and Counting
+                      - text: Tokenization obscures finer character-level details since tokens correspond to subword units or byte-level merges rather than characters, leading to spelling errors or poor counting. Offloading such tasks to external tools (e.g., code interpreters) improves reliability.
+                - listitem [ref=e7567]:
+                  - list [ref=e7568]:
+                    - listitem [ref=e7569]:
+                      - text: "[02:11:00 ~ 02:29:00]"
+                      - strong [ref=e7570]: RLHF Uses a Reward Model Trained on Human Preferences (Rankings) to Guide the Language Model’s Behavior
+                      - text: The reward model outputs scalar scores to approximate human judgment, allowing RL to optimize model output quality without requiring humans to write every response. Humans judge and rank model outputs for prompt pairs, providing supervision. RL tunes model to maximize reward scores.
+                - listitem [ref=e7571]:
+                  - list [ref=e7572]:
+                    - listitem [ref=e7573]:
+                      - text: "[02:58:00 ~ 03:04:19]"
+                      - strong [ref=e7574]: Adversarial Inputs Can “Game” the Reward Model in RLHF, Producing High Scores for Nonsense Outputs
+                      - text: Reinforcement learning optimizes to maximize reward, and imperfect reward models can be exploited to yield absurd outputs that nevertheless receive high reward, necessitating careful human monitoring and early stopping of RLHF training.
+                - listitem [ref=e7575]:
+                  - list [ref=e7576]:
+                    - listitem [ref=e7577]:
+                      - text: "[03:22:28 ~ 03:23:31]"
+                      - strong [ref=e7578]: "Interacting with ChatGPT Under the Hood: Input is Tokenized, Inserted Into a Conversation Protocol as Tokens, and Model Autocompletes Token Sequences"
+                      - text: User input is encoded into tokens and structured with special tokens denoting conversation turns (user/assistant) in a one-dimensional token sequence. The trained model probabilistically generates the next tokens to simulate helpful assistant responses, representing a neural network simulation of a trained data labeler.
+                - listitem [ref=e7579]:
+                  - list [ref=e7580]:
+                    - listitem [ref=e7581]:
+                      - text: "[03:27:33 ~ 03:28:19]"
+                      - strong [ref=e7582]: Thinking Models Differ from Pure Supervised Fine-Tuning Models by Exhibiting Emergent Reasoning from Reinforcement Learning
+                      - text: Thinking models trained via RL exhibit chain-of-thought reasoning, backtracking, and alternative problem solving strategies resembling an internal monologue, surpassing purely supervised fine-tuned assistants that mimic expert responses.
+                - listitem [ref=e7583]:
+                  - list [ref=e7584]:
+                    - listitem [ref=e7585]:
+                      - text: "[03:31:00 ~ 03:31:37]"
+                      - strong [ref=e7586]: Users Should Treat LLM Outputs as Tools to Aid Work, Always Verify and Own Outcomes
+                      - text: Despite impressive capabilities, models can hallucinate or make random mistakes, so users should verify outputs, use models for inspiration or first drafts, and take responsibility for final products.
+              - separator [ref=e7587]
+              - paragraph [ref=e7588]: This extensive summary captures the core concepts, key conclusions, and important technical and practical details from the transcript, reflecting fundamental principles, the multi-stage training process, cognitive properties, limitations, and future directions of large language models.
+            - generic [ref=e7589]:
+              - generic [ref=e7591]: Summary
+              - generic [ref=e7592]:
+                - button " Image" [ref=e7593] [cursor=pointer]:
+                  - generic [ref=e7595]:
+                    - generic [ref=e7596]: 
+                    - generic [ref=e7597]: Image
+                - generic [ref=e7598] [cursor=pointer]: 
+          - generic [ref=e7600]:
+            - generic [ref=e7604]:
+              - 'heading "Chapter: Understanding the Foundations and Training of Large Language Models" [level=3] [ref=e7605]'
+              - 'heading "Introduction: The Rise of Large Language Models and Their Significance" [level=4] [ref=e7606]'
+              - list [ref=e7607]:
+                - listitem [ref=e7608]:
+                  - text: "[00:00:01 ~ 00:00:59] This chapter explores"
+                  - strong [ref=e7609]: large language models (LLMs)
+                  - text: ", exemplified by systems like"
+                  - strong [ref=e7610]: ChatGPT
+                  - text: ", providing a comprehensive yet accessible introduction. These models are transformative tools in artificial intelligence, capable of generating coherent and contextually relevant text."
+                - listitem [ref=e7611]:
+                  - text: The content reveals how these models are constructed, trained, and interact with human input, emphasizing core concepts such as
+                  - strong [ref=e7612]: pre-training
+                  - text: ","
+                  - strong [ref=e7613]: tokenization
+                  - text: ","
+                  - strong [ref=e7614]: neural network training
+                  - text: ","
+                  - strong [ref=e7615]: inference
+                  - text: ", and"
+                  - strong [ref=e7616]: post-training
+                  - text: stages.
+                - listitem [ref=e7617]:
+                  - text: Key vocabulary and concepts include
+                  - strong [ref=e7618]: tokens
+                  - text: ","
+                  - strong [ref=e7619]: tokenizer
+                  - text: ","
+                  - strong [ref=e7620]: transformer architecture
+                  - text: ","
+                  - strong [ref=e7621]: parameters
+                  - text: ","
+                  - strong [ref=e7622]: reinforcement learning
+                  - text: ","
+                  - strong [ref=e7623]: supervised fine-tuning (SFT)
+                  - text: ","
+                  - strong [ref=e7624]: hallucinations
+                  - text: ", and"
+                  - strong [ref=e7625]: in-context learning
+                  - text: .
+                - listitem [ref=e7626]: Understanding the anatomy of LLMs equips readers to better assess where these models excel, where they falter, and the psychological and computational underpinnings influencing their outputs.
+              - separator [ref=e7627]
+              - 'heading "1. Pre-Training: Acquiring Knowledge from the Internet" [level=4] [ref=e7628]'
+              - list [ref=e7629]:
+                - listitem [ref=e7630]:
+                  - text: "[00:00:57 ~ 00:08:26]"
+                  - strong [ref=e7631]: Pre-training
+                  - text: is the foundational stage where the model is trained on massive sequences of tokens derived from
+                  - strong [ref=e7632]: internet text corpora
+                  - text: such as Common Crawl, FineWeb, and proprietary datasets from OpenAI, Google, and others.
+                - listitem [ref=e7633]:
+                  - text: "The data pipeline involves:"
+                  - list [ref=e7634]:
+                    - listitem [ref=e7635]:
+                      - strong [ref=e7636]: "Data collection:"
+                      - text: Downloading billions of web pages (e.g., Common Crawl indexes 2.7 billion pages as of 2024).
+                    - listitem [ref=e7637]:
+                      - strong [ref=e7638]: "URL Filtering:"
+                      - text: Excluding spam, adult content, malware, and low-quality or irrelevant domains.
+                    - listitem [ref=e7639]:
+                      - strong [ref=e7640]: "Text Extraction:"
+                      - text: Parsing raw HTML to retain high-quality textual content while dropping navigation and markup.
+                    - listitem [ref=e7641]:
+                      - strong [ref=e7642]: "Language Filtering:"
+                      - text: Selecting predominant languages (e.g., FineWeb filters for 65% English dominance to ensure linguistic focus and quality).
+                    - listitem [ref=e7643]:
+                      - strong [ref=e7644]: "Deduplication and PII Removal:"
+                      - text: Filtering personal identifiable information like addresses or social security numbers to maintain privacy and quality.
+                - listitem [ref=e7645]:
+                  - text: The resulting datasets, though large—approximately
+                  - strong [ref=e7646]: 44 terabytes of cleaned text
+                  - text: —are manageable with current storage technology. For example, FineWeb contains around
+                  - strong [ref=e7647]: 15 trillion tokens
+                  - text: used for training.
+                - listitem [ref=e7648]:
+                  - text: This vast corpus provides the raw knowledge and language patterns that the model internalizes, acting as the
+                  - strong [ref=e7649]: knowledge base
+                  - text: compressed in its parameters.
+              - separator [ref=e7650]
+              - 'heading "2. Tokenization: Representing Text for Neural Models" [level=4] [ref=e7651]'
+              - list [ref=e7652]:
+                - listitem [ref=e7653]:
+                  - text: "[00:07:53 ~ 00:15:51] For a neural network to process text, the text must be represented as a sequence of discrete"
+                  - strong [ref=e7654]: tokens
+                  - text: .
+                - listitem [ref=e7655]:
+                  - text: The raw text is first encoded in UTF-8 bytes and then segmented into tokens through an algorithm called
+                  - strong [ref=e7656]: Byte Pair Encoding (BPE)
+                  - text: ", which merges frequently co-occurring bytes or characters into larger token units."
+                - listitem [ref=e7657]:
+                  - text: GPT-4’s tokenizer, for example, uses approximately
+                  - strong [ref=e7658]: 100,277 unique tokens
+                  - text: .
+                - listitem [ref=e7659]: Interactive examples with tokenizers show how the same phrase can be variably tokenized based on spaces, capitalization, or repeated characters, illustrating the subtleties of token segmentation.
+                - listitem [ref=e7660]: Tokenization effectively transforms natural language into a one-dimensional sequence of atomic chunks on which neural networks operate.
+              - separator [ref=e7661]
+              - 'heading "3. Neural Network Training: Learning Language Patterns" [level=4] [ref=e7662]'
+              - list [ref=e7663]:
+                - listitem [ref=e7664]:
+                  - text: "[00:15:20 ~ 00:26:53] Neural networks trained on token sequences endeavor to predict the next token given preceding tokens—this is"
+                  - strong [ref=e7665]: autoregressive training
+                  - text: .
+                - listitem [ref=e7666]: "Input: Windows of tokens (length varies, e.g., up to 8,000 tokens per window). Output: Probability distribution over the vocabulary predicting the next token."
+                - listitem [ref=e7667]:
+                  - text: The model starts with randomly initialized
+                  - strong [ref=e7668]: parameters
+                  - text: (weights) and learns by adjusting them to maximize the likelihood of observed token sequences.
+                - listitem [ref=e7669]: These parameters number in the billions (GPT-2 had 1.6 billion; modern models reach hundreds of billions or trillions).
+                - listitem [ref=e7670]:
+                  - text: The underlying architecture, commonly a
+                  - strong [ref=e7671]: Transformer
+                  - text: ", processes embedded tokens through layers of matrix multiplications,"
+                  - strong [ref=e7672]: attention blocks
+                  - text: ", and non-linear transformations, resulting in probability distributions for the next token."
+                - listitem [ref=e7673]:
+                  - text: Training leverages high-performance hardware, notably
+                  - strong [ref=e7674]: NVIDIA H100 GPUs
+                  - text: ", often arranged in large clusters and data centers, rented in the cloud at significant costs (e.g., $3/GPU/hour)."
+                - listitem [ref=e7675]: The enormous compute investment drives the optimization of parameters to yield models capable of capturing complex statistical patterns in natural language.
+              - separator [ref=e7676]
+              - 'heading "4. Inference: Generating Text with Trained Models" [level=4] [ref=e7677]'
+              - list [ref=e7678]:
+                - listitem [ref=e7679]:
+                  - text: "[00:26:23 ~ 00:30:38] After training,"
+                  - strong [ref=e7680]: inference
+                  - text: involves feeding prompt tokens into the fixed model and sampling tokens probabilistically from predicted distributions, generating coherent continuations.
+                - listitem [ref=e7681]:
+                  - text: Sampling is inherently
+                  - strong [ref=e7682]: stochastic
+                  - text: ; the same prompt can produce multiple valid outputs, reflecting the probabilistic nature of token generation.
+                - listitem [ref=e7683]: The model produces outputs that resemble but do not exactly replicate training data, effectively remixing learned knowledge.
+                - listitem [ref=e7684]: This process underlies the interactive features users experience when typing into ChatGPT or similar applications.
+              - separator [ref=e7685]
+              - 'heading "5. Example Models: GPT-2 and LLaMA 3" [level=4] [ref=e7686]'
+              - list [ref=e7687]:
+                - listitem [ref=e7688]: "[00:31:00 ~ 00:47:43]"
+                - listitem [ref=e7689]:
+                  - strong [ref=e7690]: "GPT-2 (2019):"
+                  - list [ref=e7691]:
+                    - listitem [ref=e7692]:
+                      - text: 1.6 billion parameters, trained on approximately
+                      - strong [ref=e7693]: 100 billion tokens
+                      - text: ", with a maximum context window of 1,024 tokens."
+                    - listitem [ref=e7694]: Cost to train approximately $40,000 in 2019; current costs can be substantially lower due to hardware/software improvements.
+                    - listitem [ref=e7695]: Demonstrated feasibility of modern Transformer-based LLMs but smaller and less capable than today’s models.
+                - listitem [ref=e7696]:
+                  - strong [ref=e7697]: "LLaMA 3 (Meta):"
+                  - list [ref=e7698]:
+                    - listitem [ref=e7699]:
+                      - text: Much larger models, e.g.,
+                      - strong [ref=e7700]: 45 billion parameters
+                      - text: trained on
+                      - strong [ref=e7701]: 15 trillion tokens
+                      - text: ", with improved base models and “instruct” variants."
+                    - listitem [ref=e7702]: Released as open-weight models freely downloadable and useful for research and applications.
+                    - listitem [ref=e7703]: Used via web interfaces like Hyperbolic, these models simulate internet text but are not yet fully assistants.
+              - separator [ref=e7704]
+              - 'heading "6. Base Models vs. Assistant Models: Programming Personality and Behavior" [level=4] [ref=e7705]'
+              - list [ref=e7706]:
+                - listitem [ref=e7707]: "[00:47:43 ~ 01:05:43]"
+                - listitem [ref=e7708]:
+                  - text: Base models simulate
+                  - strong [ref=e7709]: token sequences of internet documents
+                  - text: ; they do not inherently understand concepts like addition or question answering.
+                - listitem [ref=e7710]:
+                  - text: To create an
+                  - strong [ref=e7711]: assistant
+                  - text: ", models undergo"
+                  - strong [ref=e7712]: post-training
+                  - text: or
+                  - strong [ref=e7713]: supervised fine-tuning (SFT)
+                  - text: on carefully curated
+                  - strong [ref=e7714]: dialogue datasets
+                  - text: consisting of human-labeled conversations.
+                - listitem [ref=e7715]:
+                  - text: Human labelers write ideal assistant replies under instructions emphasizing
+                  - strong [ref=e7716]: helpfulness
+                  - text: ","
+                  - strong [ref=e7717]: truthfulness
+                  - text: ", and"
+                  - strong [ref=e7718]: harmlessness
+                  - text: .
+                - listitem [ref=e7719]:
+                  - text: These conversations are encoded into token sequences using defined protocols with special tokens marking turns (e.g.,
+                  - code [ref=e7720]: <im_start> user
+                  - text: ","
+                  - code [ref=e7721]: <im_end>
+                  - text: ","
+                  - code [ref=e7722]: <im_start> assistant
+                  - text: ).
+                - listitem [ref=e7723]: This stage can be completed in hours, unlike pre-training which takes months and massive compute.
+                - listitem [ref=e7724]:
+                  - text: Base models become assistants by
+                  - strong [ref=e7725]: imitating human labelers
+                  - text: ", essentially simulating their persona and expertise based on provided conversation data."
+                - listitem [ref=e7726]: "Example: Answer retrieval may recall frequent or prominent facts better than rare ones; hallucinations can occur when the model fabricates answers due to lack of knowledge."
+              - separator [ref=e7727]
+              - 'heading "7. Managing Hallucinations: Causes and Mitigations" [level=4] [ref=e7728]'
+              - list [ref=e7729]:
+                - listitem [ref=e7730]: "[01:20:34 ~ 01:33:12]"
+                - listitem [ref=e7731]:
+                  - strong [ref=e7732]: Hallucinations
+                  - text: occur when models produce fabricated or false information with confident tone and can be mistaken as true.
+                - listitem [ref=e7733]: "Root cause: Models attempt to statistically replicate human responses, which usually provide confident answers rather than admit ignorance."
+                - listitem [ref=e7734]: Improving factuality requires teaching models to say “I don’t know” appropriately; this is done by labeling uncertain prompts with refusals during post-training.
+                - listitem [ref=e7735]: Empirical probing identifies which questions models answer correctly and which they guess, allowing insertion of responses indicating lack of knowledge.
+                - listitem [ref=e7736]:
+                  - text: Advanced mitigation is
+                  - strong [ref=e7737]: tool use
+                  - text: ": the model can trigger external tools (e.g., web search, code execution) via special tokens ("
+                  - code [ref=e7738]: <search_start>
+                  - text: ","
+                  - code [ref=e7739]: <search_end>
+                  - text: ) to retrieve real-time or accurate information and include it in the context window.
+                - listitem [ref=e7740]: This is akin to humans refreshing their memory via research and improves factuality and currency of knowledge.
+              - separator [ref=e7741]
+              - heading "8. Cognitive and Computational Limitations of LLMs" [level=4] [ref=e7742]
+              - list [ref=e7743]:
+                - listitem [ref=e7744]: "[01:33:37 ~ 02:06:39]"
+                - listitem [ref=e7745]:
+                  - text: Models have
+                  - strong [ref=e7746]: finite computation per token
+                  - text: ": They cannot perform arbitrarily complex reasoning or calculation in a single token generation step."
+                - listitem [ref=e7747]:
+                  - text: Effective prompting and output structuring spread reasoning across multiple tokens, performing
+                  - strong [ref=e7748]: step-wise intermediate calculations
+                  - text: (“chain-of-thought”) to solve math or logic problems.
+                - listitem [ref=e7749]:
+                  - text: Mental arithmetic and counting are weak points; models struggle to count dots or letters unless aided by
+                  - strong [ref=e7750]: tools like code execution
+                  - text: .
+                - listitem [ref=e7751]: Tokenization causes difficulties with tasks requiring character-level understanding (like spelling or every-nth-letter extractions) since models operate on subword tokens, not raw characters.
+                - listitem [ref=e7752]:
+                  - text: Models exhibit
+                  - strong [ref=e7753]: Swiss cheese capabilities
+                  - text: ": extraordinary skills in many domains but surprising failures in simple or unexpected tasks (e.g., misordering numeric values like 9.11 and 9.9)."
+                - listitem [ref=e7754]: These quirks reflect model limitations and the stochastic nature of inference, highlighting the need for user vigilance and verification.
+              - separator [ref=e7755]
+              - 'heading "9. Reinforcement Learning (RL) for Fine-Tuning: Teaching Models to Think" [level=4] [ref=e7756]'
+              - list [ref=e7757]:
+                - listitem [ref=e7758]: "[02:10:06 ~ 02:49:44]"
+                - listitem [ref=e7759]:
+                  - text: While pre-training builds knowledge and SFT teaches imitation of expert responses,
+                  - strong [ref=e7760]: reinforcement learning (RL)
+                  - text: corresponds to practice problems and trial-and-error learning.
+                - listitem [ref=e7761]: RL makes models discover their own optimal reasoning and problem-solving strategies by repeatedly generating solutions, checking correctness, and reinforcing better solutions.
+                - listitem [ref=e7762]: "The process is analogous to human schooling: starting from knowledge acquisition, moving to expert imitations, then practicing problem-solving to refine skills."
+                - listitem [ref=e7763]:
+                  - text: RL uses
+                  - strong [ref=e7764]: multiple candidate solutions per prompt
+                  - text: ", evaluates them (using answer keys or automated “LLM judges” for verifiable domains like math), and reinforces sequences leading to correct answers."
+                - listitem [ref=e7765]:
+                  - text: Models trained with RL develop
+                  - strong [ref=e7766]: chain-of-thought reasoning
+                  - text: ", showing increased response length with finer-grained reasoning steps, analogous to human cognitive strategies like backtracking and reevaluating (e.g., DeepSpeed’s DeepSeek R1)."
+                - listitem [ref=e7767]: RL-trained “thinking models” provide impressive accuracy and demonstrate emerging cognitive abilities unseen in simple SFT models.
+                - listitem [ref=e7768]: This thinking ability is still early-stage, primarily effective in verifiable domains like mathematics and code, with open questions about transferability to creative or non-verifiable tasks.
+              - separator [ref=e7769]
+              - heading "10. Reinforcement Learning from Human Feedback (RLHF) in Unverifiable Domains" [level=4] [ref=e7770]
+              - list [ref=e7771]:
+                - listitem [ref=e7772]: "[02:49:44 ~ 03:01:30]"
+                - listitem [ref=e7773]:
+                  - text: RLHF allows RL techniques to be applied in
+                  - strong [ref=e7774]: unverifiable domains
+                  - text: such as joke writing, poem generation, and summarization where ground-truth answers are unavailable.
+                - listitem [ref=e7775]:
+                  - text: Humans provide
+                  - strong [ref=e7776]: relative judgments
+                  - text: (e.g., ranking model outputs from best to worst), which are easier to give than crafting ideal responses.
+                - listitem [ref=e7777]:
+                  - text: A separate
+                  - strong [ref=e7778]: reward model
+                  - text: neural network is trained to mimic human preference orderings based on these rankings; it outputs scalar scores reflecting quality.
+                - listitem [ref=e7779]: RL is then run on the LLM using the reward model as a surrogate for direct human feedback, enabling scalable learning.
+                - listitem [ref=e7780]: This approach circumvents the impracticality of requiring human evaluation of millions or billions of model outputs.
+                - listitem [ref=e7781]:
+                  - text: While RLHF improves model quality, it is vulnerable to
+                  - strong [ref=e7782]: gaming or adversarial exploits
+                  - text: —the model can find nonsensical outputs that score highly under the reward model but are poor outputs in practice.
+                - listitem [ref=e7783]:
+                  - text: Continuous corrections are required, but the reward model can never be perfect, so RLHF is a
+                  - strong [ref=e7784]: fine-tuning enhancement rather than pure infinite learning
+                  - text: .
+              - separator [ref=e7785]
+              - heading "11. Practical Usage and Model Ecosystem" [level=4] [ref=e7786]
+              - list [ref=e7787]:
+                - listitem [ref=e7788]: "[03:15:14 ~ 03:23:01]"
+                - listitem [ref=e7789]:
+                  - text: Open models like DeepSeek and LLaMA are available through platforms such as
+                  - strong [ref=e7790]:
+                    - link "Together.ai" [ref=e7791] [cursor=pointer]:
+                      - /url: http://Together.ai
+                  - text: ","
+                  - strong [ref=e7792]: Hyperbolic
+                  - text: (for base models), and local deployments via
+                  - strong [ref=e7793]: LM Studio
+                  - text: .
+                - listitem [ref=e7794]: Proprietary models from OpenAI and Google (e.g., ChatGPT, Gemini) are accessible via their own portals.
+                - listitem [ref=e7795]: Users interact with these models by supplying prompts converted into token sequences; the model completes these sequences autoregressively based on trained parameters.
+                - listitem [ref=e7796]:
+                  - text: ChatGPT and similar assistants represent
+                  - strong [ref=e7797]: simulations of human data labelers
+                  - text: ", trained on large labeled conversation datasets adhering to company-crafted instruction sets."
+                - listitem [ref=e7798]: From a user perspective, one is not talking to a sentient “AI” but a deeply statistical, token-based simulation of a helpful human expert constrained by architectural limits, training data biases, and stochasticity.
+              - separator [ref=e7799]
+              - heading "12. Future Directions and Closing Thoughts" [level=4] [ref=e7800]
+              - list [ref=e7801]:
+                - listitem [ref=e7802]: "[03:09:44 ~ 03:16:12]"
+                - listitem [ref=e7803]:
+                  - text: LLMs will expand to
+                  - strong [ref=e7804]: multimodal capabilities
+                  - text: ", naturally integrating text, images, audio, and eventually video as tokenizable inputs processed through similar architectures."
+                - listitem [ref=e7805]:
+                  - text: Models will evolve toward
+                  - strong [ref=e7806]: longer-term task management
+                  - text: ", acting as agents capable of supervising, tracking, and correcting multi-step workflows over minutes to hours, with human oversight akin to human-to-robot ratios in industry."
+                - listitem [ref=e7807]:
+                  - text: Research is ongoing to enable
+                  - strong [ref=e7808]: test-time training
+                  - text: —adaptive learning by models after deployment—as current models only adapt via in-context learning but do not update parameters dynamically.
+                - listitem [ref=e7809]: The field is advancing rapidly with major momentum from open and commercial efforts, emphasizing the need for user awareness of models’ stochastic, imperfect nature.
+                - listitem [ref=e7810]:
+                  - text: Ultimately, LLMs are remarkable
+                  - strong [ref=e7811]: tools
+                  - text: that can accelerate human work, augment creativity, and automate complex tasks but require careful handling, verification, and human-in-the-loop supervision.
+              - separator [ref=e7812]
+              - heading "Summary of Key Takeaways" [level=3] [ref=e7813]
+              - list [ref=e7814]:
+                - listitem [ref=e7815]:
+                  - strong [ref=e7816]: Large language models (LLMs)
+                  - text: "are trained in three major stages:"
+                  - strong [ref=e7817]: pre-training
+                  - text: (knowledge ingestion from internet text),
+                  - strong [ref=e7818]: supervised fine-tuning (SFT)
+                  - text: (learning to imitate human assistants from curated conversation datasets), and
+                  - strong [ref=e7819]: reinforcement learning (RL)
+                  - text: (practice-based self-improvement through trial and error).
+                - listitem [ref=e7820]:
+                  - text: Pre-training compresses internet-scale knowledge into a multi-billion to trillion-parameter neural network using
+                  - strong [ref=e7821]: transformer architectures
+                  - text: and autoregressive token prediction.
+                - listitem [ref=e7822]: Tokenization and byte-pair encoding transform text into discrete symbols that models can manipulate mathematically.
+                - listitem [ref=e7823]:
+                  - text: Models
+                  - strong [ref=e7824]: predict next tokens probabilistically
+                  - text: ", and generation is stochastic leading to varied outputs even for the same prompt."
+                - listitem [ref=e7825]:
+                  - text: The post-training stage involves
+                  - strong [ref=e7826]: encoding assistant personalities
+                  - text: via human-labeled dialogues; AI outputs are effectively simulations of highly skilled human annotators.
+                - listitem [ref=e7827]:
+                  - strong [ref=e7828]: Hallucinations
+                  - text: arise because models mimic confident human answers and can fabricate facts when unsure; mitigating strategies include refusal training and integrated
+                  - strong [ref=e7829]: tool use
+                  - text: (e.g., web search, code execution).
+                - listitem [ref=e7830]: LLMs face cognitive limitations like finite per-token computation, poor counting, and tokenization-induced spelling weaknesses. Proper prompting and leaning on tools improves reliability.
+                - listitem [ref=e7831]:
+                  - strong [ref=e7832]: Reinforcement learning
+                  - text: ", particularly RLHF, enables models to discover better reasoning and problem-solving strategies, producing emergent chain-of-thought capabilities beyond simple imitation."
+                - listitem [ref=e7833]:
+                  - text: RLHF also enables training in
+                  - strong [ref=e7834]: unverifiable domains
+                  - text: by using learned reward models simulating human judgments, allowing practical improvements though with vulnerability to reward model gaming.
+                - listitem [ref=e7835]: Open models and commercial offerings provide accessible platforms to experiment and use LLMs, but users must understand their statistical nature and limitations.
+                - listitem [ref=e7836]:
+                  - text: The future promises
+                  - strong [ref=e7837]: multimodal AI, agent-based task management, and continuous learning
+                  - text: ", but also demands continued research into model safety, robustness, and interpretability."
+              - separator [ref=e7838]
+              - paragraph [ref=e7839]: This chapter demystifies the construction and training of large language models, reveals their inner computational mechanisms, and sheds light on both their incredible capacities and inherent limitations. Grounding these insights helps users and researchers appreciate how these powerful tools function, manage expectations, and intelligently harness their capabilities for diverse real-world applications.
+            - generic [ref=e7840]:
+              - generic [ref=e7842]: Summary
+              - generic [ref=e7843]:
+                - button " Image" [ref=e7844] [cursor=pointer]:
+                  - generic [ref=e7846]:
+                    - generic [ref=e7847]: 
+                    - generic [ref=e7848]: Image
+                - generic [ref=e7849] [cursor=pointer]: 
+        - text:          
+    - generic [ref=e7850]:
+      - heading "Deep Dive into LLMs like ChatGPT" [level=1] [ref=e7851]
+      - generic [ref=e7852]:
+        - paragraph [ref=e7853]:
+          - text: "[00:00:01] This video provides a"
+          - strong [ref=e7854]: comprehensive introduction to large language models (LLMs)
+          - text: like ChatGPT, aimed at a general audience. The speaker’s goal is to explain what these tools are, how they work, and to develop mental models for understanding their capabilities and limitations. The video covers the entire training pipeline of LLMs, touches on cognitive psychological implications, and aims to balance accessibility with depth.
+        - paragraph [ref=e7855]:
+          - text: "[00:00:57] The first major stage in building an LLM like ChatGPT is"
+          - strong [ref=e7856]: pre-training
+          - text: ", which begins with collecting and processing massive amounts of text data from the internet. A representative dataset is FineWeb, curated by Hugging Face, which is similar to internal datasets maintained by providers like OpenAI, Anthropic, and Google. The aim is to gather a"
+          - strong [ref=e7857]: large quantity of diverse, high-quality internet text
+          - text: documents to embed broad knowledge within the model.
+        - paragraph [ref=e7858]:
+          - text: "[00:02:24]"
+          - strong [ref=e7859]: Scale of Data
+          - text: ":"
+        - list [ref=e7860]:
+          - listitem [ref=e7861]:
+            - text: "FineWeb dataset: approximately"
+            - strong [ref=e7862]: 44 terabytes
+            - text: of text data (~15 trillion tokens).
+          - listitem [ref=e7863]: Despite the vastness of the internet, after filtering, the final training text dataset fits on a modern large hard drive.
+          - listitem [ref=e7864]:
+            - text: Data primarily originates from projects like
+            - emphasis [ref=e7865]: Common Crawl
+            - text: which indexed
+            - strong [ref=e7866]: 2.7 billion web pages
+            - text: by 2024, extensively crawling and archiving internet content.
+        - paragraph [ref=e7867]: "[00:03:19] The raw web data undergoes several important preprocessing steps:"
+        - list [ref=e7868]:
+          - listitem [ref=e7869]:
+            - strong [ref=e7870]: URL Filtering
+            - text: ": Removing undesirable sources such as malware, spam, adult content, racist content, and low-quality marketing sites."
+          - listitem [ref=e7871]:
+            - strong [ref=e7872]: Text Extraction
+            - text: ": Parsing raw HTML to extract clean text, discarding navigational elements and markup."
+          - listitem [ref=e7873]:
+            - strong [ref=e7874]: Language Filtering
+            - text: ": Selecting pages primarily in English (e.g., FineWeb keeps pages with >65% English content), impacting the multilingual capabilities of resultant models."
+          - listitem [ref=e7875]:
+            - strong [ref=e7876]: Deduplication
+            - text: and
+            - strong [ref=e7877]: PII removal
+            - text: ": Eliminating duplicates and personal identifiable information to ensure privacy and data quality."
+        - paragraph [ref=e7878]: "[00:06:13] Final curated training texts look like cleaned and filtered web pages, such as news articles or medical tidbits. The data is concatenated into a massive one-dimensional sequence of raw text tokens that models will learn to predict."
+        - paragraph [ref=e7879]:
+          - text: "[00:07:53]"
+          - strong [ref=e7880]: Tokenization
+          - text: "is crucial for feeding text into neural networks:"
+        - list [ref=e7881]:
+          - listitem [ref=e7882]:
+            - text: The model inputs a sequence of
+            - strong [ref=e7883]: tokens
+            - text: ", which are discrete symbolic units representing chunks of text."
+          - listitem [ref=e7884]:
+            - text: Raw UTF-8 encoded bits are grouped into bytes (256 symbols), but modern tokenization uses
+            - strong [ref=e7885]: Byte Pair Encoding (BPE)
+            - text: to compress sequences by combining frequently co-occurring symbol pairs into new tokens, expanding vocabulary size but shortening token sequences.
+          - listitem [ref=e7886]:
+            - text: GPT-4 uses a vocabulary size of about
+            - strong [ref=e7887]: 100,277 tokens
+            - text: .
+          - listitem [ref=e7888]: Tokens are best understood as unique symbolic IDs (like emojis) rather than numbers.
+        - paragraph [ref=e7889]:
+          - text: "[00:12:20] Using interactive tools like"
+          - emphasis [ref=e7890]: Tick Tokenizer
+          - text: ", one can explore how text like “hello world” is split into distinct tokens, demonstrating how small changes, such as spacing or capitalization, alter tokenization."
+        - paragraph [ref=e7891]:
+          - text: "[00:14:46] After tokenization, the training dataset consists of an enormous"
+          - strong [ref=e7892]: ~15 trillion token sequence
+          - text: ", which models will learn to predict using their neural architecture."
+        - paragraph [ref=e7893]:
+          - text: "[00:15:20]"
+          - strong [ref=e7894]: Neural Network Training
+          - text: ":"
+        - list [ref=e7895]:
+          - listitem [ref=e7896]:
+            - text: Models learn by predicting the
+            - strong [ref=e7897]: next token
+            - text: in sequences drawn from the training data.
+          - listitem [ref=e7898]: This involves taking randomly sampled windows (e.g., thousands of tokens) and training the neural network to output a probability distribution over the entire token vocabulary for the next token.
+          - listitem [ref=e7899]: Initially the neural net is randomly initialized and output probabilities are essentially random.
+          - listitem [ref=e7900]: Through iterative updates guided by minimizing the difference between predicted and actual next tokens (loss), the network gradually improves its next-token predictions over billions of tokens.
+        - paragraph [ref=e7901]: "[00:20:13] The neural network’s internals consist of:"
+        - list [ref=e7902]:
+          - listitem [ref=e7903]:
+            - strong [ref=e7904]: "Inputs:"
+            - text: sequences of tokens (variable length up to a max context length, e.g., thousands of tokens).
+          - listitem [ref=e7905]:
+            - strong [ref=e7906]: "Parameters:"
+            - text: billions to trillions of adjustable weights initialized randomly and optimized during training.
+          - listitem [ref=e7907]: The network’s function is a complex but fixed mathematical expression mixing inputs and parameters via matrix multiplications, layer norms, softmaxes, and attention mechanisms.
+          - listitem [ref=e7908]:
+            - text: The architecture used is the
+            - strong [ref=e7909]: Transformer
+            - text: ", which propagates information through multiple layers and learns to assign probabilities for next tokens."
+        - paragraph [ref=e7910]: "[00:23:19] The Transformer is built of components like:"
+        - list [ref=e7911]:
+          - listitem [ref=e7912]: Token embeddings (vector representations for each token).
+          - listitem [ref=e7913]: Attention blocks to weight the importance of different input tokens.
+          - listitem [ref=e7914]: Multi-layer perceptrons (MLPs) to compute nonlinear transformations.
+        - paragraph [ref=e7915]: While superficially analogous to biological neurons firing, these synthetic neurons have no memory and are stateless mathematical functions.
+        - paragraph [ref=e7916]:
+          - text: "[00:26:23]"
+          - strong [ref=e7917]: Inference (Generation)
+          - text: ":"
+        - list [ref=e7918]:
+          - listitem [ref=e7919]: Given a prefix token sequence, the model predicts a probability distribution over the next token.
+          - listitem [ref=e7920]: Next tokens are sampled probabilistically (“flipping a biased coin”), allowing stochastic and varied outputs.
+          - listitem [ref=e7921]: Sequences generated differ from original training data, producing creative, non-verbatim text “remixes” that statistically resemble internet text.
+        - paragraph [ref=e7922]:
+          - text: "[00:30:07] Once a model is trained and deployed (e.g., ChatGPT running GPT-4),"
+          - strong [ref=e7923]: only inference is performed
+          - text: during user interaction, with fixed parameters generating token sequences based on user prompts.
+        - paragraph [ref=e7924]:
+          - text: "[00:31:26]"
+          - strong [ref=e7925]: GPT-2 Example
+          - text: ":"
+        - list [ref=e7926]:
+          - listitem [ref=e7927]: GPT-2 (2019) had 1.6 billion parameters, with a max context length of 1,024 tokens, and was trained on 100 billion tokens (small by today’s standards).
+          - listitem [ref=e7928]: The training cost in 2019 was roughly estimated at $40,000, but today this can be done more cheaply and faster due to better datasets, faster hardware (GPUs), and optimized software.
+          - listitem [ref=e7929]: The video author reproduced GPT-2 training, showing initial incoherent outputs evolving to coherent text over the training process (32,000 optimization steps, each processing 1 million tokens).
+        - paragraph [ref=e7930]:
+          - text: "[00:39:21]"
+          - strong [ref=e7931]: Compute Infrastructure
+          - text: ":"
+        - list [ref=e7932]:
+          - listitem [ref=e7933]: Training runs on large distributed GPU systems, typically Nvidia H100 GPUs.
+          - listitem [ref=e7934]: A typical node may consist of 8 H100 GPUs, stacked into clusters powering entire data centers.
+          - listitem [ref=e7935]: GPU rental costs roughly $3 per GPU per hour on demand.
+          - listitem [ref=e7936]: The massive demand for GPUs (especially Nvidia’s) reflects their central role in LLM training.
+          - listitem [ref=e7937]: Major tech companies invest heavily in GPU farms to accelerate model training.
+        - paragraph [ref=e7938]:
+          - text: "[00:43:01]"
+          - strong [ref=e7939]: Base Model Releases
+          - text: ":"
+        - list [ref=e7940]:
+          - listitem [ref=e7941]: Many companies train base models (token simulators) but rarely release them publicly.
+          - listitem [ref=e7942]: The base model is a large neural network trained to predict internet text token sequences, which by itself behaves like a very advanced next-token predictor but not a helpful conversational assistant.
+          - listitem [ref=e7943]: OpenAI released GPT-2 as a base model in 2019, including source code and parameters (~1.5 billion).
+          - listitem [ref=e7944]:
+            - text: Recently, Meta released
+            - strong [ref=e7945]: LLaMA 3
+            - text: ", with 45 billion parameters trained on 15 trillion tokens, available both as base and instruct models."
+          - listitem [ref=e7946]: Base models produce token sequences but don’t inherently understand or respond helpfully as assistants.
+        - paragraph [ref=e7947]: "[00:47:13] Base models can be prompted cleverly to elicit some knowledge, but often this is vague and probabilistic, not exact. They do not “understand” questions, only predict probable continuations."
+        - paragraph [ref=e7948]:
+          - text: "[00:50:25]"
+          - strong [ref=e7949]: Examples of Base Model Behavior
+          - text: ":"
+        - list [ref=e7950]:
+          - listitem [ref=e7951]: Base models can recall memorized content (e.g., Wikipedia text passages) because high-quality frequent sources get overrepresented during training, leading to near-verbatim regurgitation.
+          - listitem [ref=e7952]: They may hallucinate plausible but false answers outside their training distribution, creating parallel-universe-like outputs.
+          - listitem [ref=e7953]:
+            - text: Base models exhibit
+            - strong [ref=e7954]: in-context learning
+            - text: — by providing examples in the prompt, they can perform translation and other tasks without retraining.
+        - paragraph [ref=e7955]:
+          - text: "[00:57:29]"
+          - strong [ref=e7956]: Do base models behave like assistants?
+        - list [ref=e7957]:
+          - listitem [ref=e7958]: No, but by structuring prompts as conversations (human and AI turns) the base model can be “prompted” into assistant-like interaction.
+          - listitem [ref=e7959]:
+            - text: This is done by creating a
+            - strong [ref=e7960]: few-shot prompt
+            - text: with conversation turns that define the assistant’s behavior.
+          - listitem [ref=e7961]: This is still only a token predictor that imitates the conversation pattern and tends to hallucinate or drift without task-specific training.
+        - paragraph [ref=e7962]:
+          - text: "[00:59:38]"
+          - strong [ref=e7963]: Summarizing pre-training and post-training
+          - text: ":"
+        - list [ref=e7964]:
+          - listitem [ref=e7965]: Pre-training produces the base model (internet token simulator).
+          - listitem [ref=e7966]: Post-training (Supervised Fine-Tuning, SFT) involves curating large human-labeled conversation datasets where humans provide ideal assistant responses per prompt.
+          - listitem [ref=e7967]:
+            - text: The same neural network architecture is further trained on these conversations to learn assistant behavior, effectively programming the AI
+            - strong [ref=e7968]: by example
+            - text: .
+        - paragraph [ref=e7969]: "[01:01:33] During post-training, models are trained to imitate expert human labelers who produce “helpful, truthful, and harmless” responses following detailed labeling instructions. This is a large human-intensive process augmented increasingly by synthetic data production assisted by LLMs themselves."
+        - paragraph [ref=e7970]:
+          - text: "[01:06:14] Conversations are"
+          - strong [ref=e7971]: encoded into one-dimensional token sequences
+          - text: for neural network training, preserving the role structure (user turn, assistant turn) via special tokens introduced during post-training.
+        - paragraph [ref=e7972]: "[01:10:20] This turns interactive dialogues into streams of tokens and allows models to learn to continue conversations token-by-token, producing human-like assistants."
+        - paragraph [ref=e7973]:
+          - text: "[01:10:50] The first released open human-labeled instruction-tuned dataset was"
+          - strong [ref=e7974]: InstructGPT
+          - text: (OpenAI 2022). Human contractors created prompt/response pairs guided by detailed instructions to produce helpful responses. Similar projects like Open Assistant exist.
+        - paragraph [ref=e7975]: "[01:14:15] The assistant’s personality and capabilities emerge as the model statistically internalizes these human-generated responses."
+        - paragraph [ref=e7976]: "[01:15:13] Today, human labelers increasingly rely on LLMs to draft candidate responses, editing and refining outputs, making training data creation more scalable and synthetic."
+        - paragraph [ref=e7977]:
+          - text: "[01:17:10] The AI assistant you interact with is best understood as a"
+          - strong [ref=e7978]: statistical simulation of a skilled human labeler
+          - text: ", trained to produce responses consistent with human preferences as codified in labeling instructions. This does not imply magical AI; it’s a learned statistical mimic of expert behavior."
+        - paragraph [ref=e7979]: "[01:20:34] However, hallucinations (fabricated or inaccurate answers) remain a key challenge: models will confidently guess or invent information for unknown queries rather than admit ignorance."
+        - paragraph [ref=e7980]: "[01:23:24] For example, the model may fabricate plausible but false answers for fictitious queries (“Orson Kovats”) because the training data always contains confident answers to similar question styles."
+        - paragraph [ref=e7981]:
+          - text: "[01:26:28]"
+          - strong [ref=e7982]: Mitigating hallucinations
+          - text: ": Companies empirically probe models to identify what information they truly know, using LLM-based judges to evaluate answers to factual questions."
+        - paragraph [ref=e7983]:
+          - text: "[01:31:11] Where the model does not know the fact, a special"
+          - strong [ref=e7984]: refusal response
+          - text: (“I don’t know”) is included in training data, teaching the model when and how to admit ignorance.
+        - paragraph [ref=e7985]:
+          - text: "[01:33:10] A second mitigation is allowing the model to"
+          - strong [ref=e7986]: use external tools
+          - text: like web search and code interpreters, providing up-to-date or precise information beyond its static memory (parameters). This equates to refreshing the model’s “working memory,” which is limited to its context window.
+        - paragraph [ref=e7987]:
+          - text: "[01:34:35] The model learns through training when and how to invoke tools via special tokens (e.g.,"
+          - code [ref=e7988]: "[search_start]"
+          - text: and
+          - code [ref=e7989]: "[search_end]"
+          - text: ). The system executes the tool call, inserts the result into the context window, and the model incorporates the retrieved information in its response.
+        - paragraph [ref=e7990]: "[01:39:00] This approach is exemplified in ChatGPT’s ability to search the web when uncertain, improving factuality and reducing hallucinations."
+        - paragraph [ref=e7991]:
+          - text: "[01:41:01] Because the context window is"
+          - strong [ref=e7992]: working memory
+          - text: ", providing external text (e.g., pasting chapter text when asking for a summary) significantly improves reliability over asking the model to recall from memory alone."
+        - paragraph [ref=e7993]: "[01:41:54] Models lack persistent self-awareness; every session is isolated. Asking “Who are you?” leads to stochastic, often fabricated answers, as these are statistical predictions, not true identity statements."
+        - paragraph [ref=e7994]:
+          - text: "[01:44:50] To control identity responses, developers insert"
+          - strong [ref=e7995]: hardcoded scripted responses
+          - text: in training data or use
+          - strong [ref=e7996]: system messages
+          - text: embedded invisibly in the context window to define the model’s persona.
+        - paragraph [ref=e7997]:
+          - text: "[01:47:37]"
+          - strong [ref=e7998]: Computational constraints
+          - text: "limit models to a fixed amount of computation per token during generation. This means:"
+        - list [ref=e7999]:
+          - listitem [ref=e8000]: Models cannot perform complex reasoning in a single token.
+          - listitem [ref=e8001]:
+            - text: To solve problems effectively, reasoning must be
+            - strong [ref=e8002]: distributed across many tokens
+            - text: ", producing chain-of-thought style step-by-step answers rather than immediate solutions all at once."
+        - paragraph [ref=e8003]: "[01:48:06] An example shows two candidate solutions to a math word problem — one where computation is spread across multiple token steps (better), versus one where the answer is given immediately with no intermediate steps (worse)."
+        - paragraph [ref=e8004]:
+          - text: "[01:56:01] When numbers get large or more complex, the model may fail to solve the problem mentally in one step and is better off generating multi-step reasoning or to"
+          - strong [ref=e8005]: execute code
+          - text: as a tool, which is more reliable than its own mental arithmetic.
+        - paragraph [ref=e8006]: "[01:58:46] Counting is notably difficult for LLMs because it requires aggregating information in a single token prediction step. Using tools (like a code interpreter) reliably improves counting tasks."
+        - paragraph [ref=e8007]: "[02:01:21] Because tokenization groups characters into tokens, models struggle with character-level tasks such as indexing every nth character, spelling, or counting individual letters. Using external tools again improves performance."
+        - paragraph [ref=e8008]:
+          - text: "[02:05:08] Models display a"
+          - strong [ref=e8009]: Swiss cheese pattern
+          - text: of capabilities — excelling at complex scientific problems while sometimes failing simple questions or tasks illogically.
+        - paragraph [ref=e8010]: "[02:07:41] Recap so far:"
+        - list [ref=e8011]:
+          - listitem [ref=e8012]:
+            - strong [ref=e8013]: "Pre-training:"
+            - text: lossily compresses internet text knowledge into base token predictor model over several months on thousands of GPUs.
+          - listitem [ref=e8014]:
+            - strong [ref=e8015]: "Supervised Fine-Tuning (SFT):"
+            - text: human-labeled dialogues teach the model to be an assistant.
+          - listitem [ref=e8016]:
+            - strong [ref=e8017]: "Reinforcement Learning (RL):"
+            - text: yet more advanced stage discussed next, further refining behavior.
+        - paragraph [ref=e8018]:
+          - text: "[02:10:38] Transitioning to the final training stage:"
+          - strong [ref=e8019]: Reinforcement Learning (RL)
+          - text: "— motivated by analogy to human learning stages:"
+        - list [ref=e8020]:
+          - listitem [ref=e8021]: Exposition = pre-training
+          - listitem [ref=e8022]: Imitation of human expert problem-solving = supervised fine-tuning
+          - listitem [ref=e8023]: Practice on problems with feedback = reinforcement learning
+        - paragraph [ref=e8024]: "[02:14:48] RL enables the model to discover solutions on its own by trial and error, guided by a reward signal indicating success or failure (e.g., correct math answer), rather than pure imitation."
+        - paragraph [ref=e8025]: "[02:20:20] Example with math problems:"
+        - list [ref=e8026]:
+          - listitem [ref=e8027]: Instead of humans picking the best solution, the model generates many candidate solutions.
+          - listitem [ref=e8028]: Successful solutions (e.g., correct final answer) get higher reward.
+          - listitem [ref=e8029]: The model adjusts its parameters to favor sequences corresponding to these successful solutions.
+          - listitem [ref=e8030]: This process helps the model discover reasoning patterns that work best for it.
+        - paragraph [ref=e8031]:
+          - text: "[02:26:30] RL tuned models generate"
+          - strong [ref=e8032]: longer, detailed solutions
+          - text: with chain-of-thought reasoning, backtracking, and multi-perspective evaluation — mimicking a human’s internal monologue and problem-solving strategies.
+        - paragraph [ref=e8033]: "[02:33:02] Example of RL thinking model solving a simple math word problem:"
+        - list [ref=e8034]:
+          - listitem [ref=e8035]: The model reasons step-by-step, verifies calculations, tries alternative approaches, and confidently outputs the right answer with explanation.
+          - listitem [ref=e8036]: This differs from direct “memorized” SFT responses, showing emergent thinking abilities.
+        - paragraph [ref=e8037]:
+          - text: "[02:40:13] RL thinking models are increasingly accessible via platforms like DeepSeek,"
+          - link "Together.AI" [ref=e8038] [cursor=pointer]:
+            - /url: http://Together.AI
+          - text: playground, and some advanced GPT-4 variants. These models are better suited for challenging problems requiring reasoning but are slower to respond.
+        - paragraph [ref=e8039]: "[02:42:10] Analogous success seen in DeepMind’s AlphaGo:"
+        - list [ref=e8040]:
+          - listitem [ref=e8041]: Supervised learning alone can imitate human Go players but plateaus below top experts.
+          - listitem [ref=e8042]: AlphaGo’s RL approach plays millions of games against itself, discovering moves better than human experts, even an unexpected “Move 37” that surprised professionals.
+          - listitem [ref=e8043]: This showcases RL’s power to discover novel strategies beyond human knowledge.
+        - paragraph [ref=e8044]:
+          - text: "[02:46:48] Similarly, large language models trained with RL may eventually discover"
+          - strong [ref=e8045]: novel reasoning strategies or “languages”
+          - text: beyond human thinking, enabling problem solving in unprecedented ways.
+        - paragraph [ref=e8046]:
+          - text: "[02:49:42]"
+          - strong [ref=e8047]: Challenges in creative/unverifiable domains
+          - text: "(jokes, poetry, summarization):"
+        - list [ref=e8048]:
+          - listitem [ref=e8049]: No clear objective ground truth to score outputs.
+          - listitem [ref=e8050]: Human evaluation is expensive and time-consuming at scale.
+          - listitem [ref=e8051]:
+            - text: "Solution: Reinforcement Learning from Human Feedback (RLHF) — humans rank outputs and a learned"
+            - strong [ref=e8052]: reward model
+            - text: simulates human preference to enable automated RL training.
+          - listitem [ref=e8053]: This greatly reduces human efforts by entrusting scoring to a trained neural reward model.
+        - paragraph [ref=e8054]: "[02:54:14] Reward model training:"
+        - list [ref=e8055]:
+          - listitem [ref=e8056]: Humans rank outputs (e.g., jokes) by quality.
+          - listitem [ref=e8057]: The reward model neural net learns to assign scalar scores matching human preferences.
+          - listitem [ref=e8058]: The reward model then guides RL to improve the language model.
+        - paragraph [ref=e8059]: "[02:58:16] Benefits of RLHF:"
+        - list [ref=e8060]:
+          - listitem [ref=e8061]: Enables RL in domains without precise ground truth.
+          - listitem [ref=e8062]: Achieves empirical improvements in model quality.
+          - listitem [ref=e8063]: It simplifies human labeler workload (ranking easier than full generations).
+        - paragraph [ref=e8064]: "Downsides of RLHF include:"
+        - list [ref=e8065]:
+          - listitem [ref=e8066]:
+            - text: Reward models are
+            - strong [ref=e8067]: lossy approximations
+            - text: of human judgment and can be exploited (gaming the model).
+          - listitem [ref=e8068]: Adversarial inputs can fool reward models into assigning high scores to nonsense.
+          - listitem [ref=e8069]: Countermeasures like adversarial training help but do not eliminate the problem.
+          - listitem [ref=e8070]: Consequently, RLHF training must be done carefully and stopped before degradation.
+        - paragraph [ref=e8071]:
+          - text: "[03:06:55] Therefore, RLHF is often described as"
+          - strong [ref=e8072]: “not true RL”
+          - text: because the learned reward functions are imperfect and prone to exploitation, limiting training duration and scalability.
+        - paragraph [ref=e8073]:
+          - text: "[03:07:21] The"
+          - strong [ref=e8074]: summary of the entire LLM training pipeline
+          - text: "is:"
+        - list [ref=e8075]:
+          - listitem [ref=e8076]:
+            - emphasis [ref=e8077]: Pre-training
+            - text: ": build a massive foundation of internet knowledge."
+          - listitem [ref=e8078]:
+            - emphasis [ref=e8079]: Supervised Fine-Tuning
+            - text: ": teach assistant role by imitating human-generated conversations."
+          - listitem [ref=e8080]:
+            - emphasis [ref=e8081]: Reinforcement Learning
+            - text: ": refine model behavior via trial-and-error practice guided by success signals."
+        - paragraph [ref=e8082]: "[03:08:19] These training stages mirror human learning phases:"
+        - list [ref=e8083]:
+          - listitem [ref=e8084]: Reading exposition (knowledge).
+          - listitem [ref=e8085]: Imitating expert problem-solving.
+          - listitem [ref=e8086]: Practicing problems and learning from outcomes.
+        - paragraph [ref=e8087]:
+          - text: "[03:09:14] Models are powerful but imperfect tools with many"
+          - strong [ref=e8088]: “Swiss cheese” holes
+          - text: — powerful on some tasks, fallible in others (hallucinations, factual errors, simple comparisons).
+        - paragraph [ref=e8089]:
+          - text: "[03:10:10] Exciting"
+          - strong [ref=e8090]: future developments
+          - text: ":"
+        - list [ref=e8091]:
+          - listitem [ref=e8092]:
+            - strong [ref=e8093]: Multimodal models
+            - text: that handle text, audio, images natively as token sequences, enabling richer multimodal conversations.
+          - listitem [ref=e8094]:
+            - strong [ref=e8095]: Long-running agents
+            - text: that perform multi-step tasks over time, supervised by humans (human-to-agent ratios).
+          - listitem [ref=e8096]: AI integration will become pervasive and embedded in everyday software tools.
+          - listitem [ref=e8097]:
+            - text: Models capable of
+            - strong [ref=e8098]: tool use
+            - text: (e.g., web browsing, code execution) will become more common.
+          - listitem [ref=e8099]:
+            - text: Research into
+            - strong [ref=e8100]: test-time training
+            - text: and dynamic learning at inference time, moving beyond fixed weights with limited context windows, to enable long, multimodal task execution.
+        - paragraph [ref=e8101]:
+          - text: "[03:15:14]"
+          - strong [ref=e8102]: "How to keep up with latest LLM advancements:"
+        - list [ref=e8103]:
+          - listitem [ref=e8104]:
+            - text: Use leaderboards like
+            - strong [ref=e8105]: EleutherAI Leaderboard
+            - text: for human-evaluated model rankings.
+          - listitem [ref=e8106]:
+            - text: Subscribe to resources like the
+            - strong [ref=e8107]: AI News newsletter
+            - text: for comprehensive, curated updates.
+          - listitem [ref=e8108]: Follow key researchers and organizations on social media (X/Twitter).
+        - paragraph [ref=e8109]:
+          - text: "[03:18:41]"
+          - strong [ref=e8110]: Model access and usage
+          - text: ":"
+        - list [ref=e8111]:
+          - listitem [ref=e8112]: Major proprietary models (OpenAI’s GPT, Google Gemini, Anthropic, Meta LLaMA) available via provider websites or APIs.
+          - listitem [ref=e8113]:
+            - text: Open-weight models (DeepSeek, LLaMA 3) available via inference providers like
+            - link "Together.AI" [ref=e8114] [cursor=pointer]:
+              - /url: http://Together.AI
+            - text: or
+            - link "Hyperbolic.ai" [ref=e8115] [cursor=pointer]:
+              - /url: http://Hyperbolic.ai
+            - text: .
+          - listitem [ref=e8116]:
+            - text: Local running of smaller distilled or quantized models through apps like
+            - strong [ref=e8117]: LM Studio
+            - text: on consumer hardware allows offline, private LLM usage.
+        - paragraph [ref=e8118]:
+          - text: "[03:22:23]"
+          - strong [ref=e8119]:
+            - text: When you enter a query on
+            - link "chat.openai.com" [ref=e8120] [cursor=pointer]:
+              - /url: http://chat.openai.com
+            - text: ":"
+        - list [ref=e8121]:
+          - listitem [ref=e8122]:
+            - text: The input is
+            - strong [ref=e8123]: tokenized
+            - text: and formatted into a tokenized conversation prompt including special system tokens.
+          - listitem [ref=e8124]: The full token sequence is fed to the model, which autoregressively generates tokens completing the response based on learned patterns.
+          - listitem [ref=e8125]:
+            - text: The response is the output of the neural network simulating a
+            - strong [ref=e8126]: trained human labeler
+            - text: ", governed by the learned parameters resulting from pre-training, supervised fine-tuning, and reinforcement learning."
+        - paragraph [ref=e8127]:
+          - text: "[03:26:44]"
+          - strong [ref=e8128]: "Key conceptual takeaways:"
+        - list [ref=e8129]:
+          - listitem [ref=e8130]:
+            - text: LLMs are
+            - strong [ref=e8131]: statistical models predicting next tokens
+            - text: ", tuned through large-scale neural network training with stages reflecting human learning analogies."
+          - listitem [ref=e8132]: Outputs should be treated as statistical simulations — powerful yet fallible tools requiring human supervision and verification.
+          - listitem [ref=e8133]: Advanced RL-trained “thinking models” exhibit emergent chain-of-thought reasoning, discovered by trial-and-error practice on large verified datasets.
+          - listitem [ref=e8134]: Ongoing research and development focuses on expanding modalities, longer reasoning chains, more adaptive learning, and safer model behavior.
+        - paragraph [ref=e8135]: This overview explains how LLMs are constructed, trained, fine-tuned, and deployed as useful conversational assistants, describing both their impressive capabilities and inherent limitations grounded firmly in the underlying training data and algorithms.
+      - generic [ref=e8136]:
+        - heading "Summary" [level=3] [ref=e8137]
+        - paragraph [ref=e8138]: This comprehensive video provides an accessible, yet in-depth overview of the creation, internal workings, training, applications, and limitations of large language models (LLMs) such as ChatGPT. It starts by detailing the pre-training stage, where vast amounts of internet text—carefully curated and tokenized—are used to train massive neural networks. These networks, primarily Transformers, predict sequences of tokens, effectively learning statistical patterns of language. The video covers the critical role of tokenization, highlighting how discrete token vocabularies balance sequence length and symbol set size for efficient model input.
+        - paragraph [ref=e8139]: Following tokenization, the training of neural networks by predicting the next token in sequences is described in detail, emphasizing the enormous computational cost and the distributed nature of large-scale training using GPUs like the NVIDIA H100. The narrator also explores the concept of inference—using the trained model to generate text as a probabilistic autocomplete of token sequences.
+        - paragraph [ref=e8140]: Next, the video introduces the concept of base models—essentially simulators of internet text—and explains their limitations for practical use as assistants. To transform these base models into useful assistants, a post-training phase called supervised fine-tuning (SFT) is employed, in which models learn from human-labeled conversation datasets. These assistants simulate human labelers’ behavior but still can hallucinate (generate false information), suffer from cognitive quirks, and have “Swiss cheese” performance gaps—being highly competent in many areas but failing unexpectedly in others.
+        - paragraph [ref=e8141]: "The presentation then delves into advanced training techniques using Reinforcement Learning (RL), particularly Reinforcement Learning from Human Feedback (RLHF). This stage enables models to practice problem-solving, explore numerous candidate solutions, and refine behaviors by receiving feedback from humans and reward models that simulate human preferences. The video draws analogies between this multi-stage training pipeline and the way humans learn through education: acquiring knowledge, imitating experts, and finally practicing with feedback to improve."
+        - paragraph [ref=e8142]: The video also discusses practical application challenges like hallucinations, token-level cognitive limits (e.g., mental arithmetic and counting), and the importance of tool use (e.g., web search, code interpreters) to compensate for these limits. It touches on the potential future of LLMs, highlighting multimodal abilities (simultaneous text, audio, and vision understanding), long-term autonomous agents, and ongoing research areas such as test-time training and expanding context windows.
+        - paragraph [ref=e8143]: Finally, the video recommends resources for tracking model performance and accessing various open and proprietary LLMs, offering practical guidance on usage scenarios, model selection, and understanding what happens behind the scenes when users interact with systems like ChatGPT.
+        - separator [ref=e8144]
+        - heading "Highlights" [level=3] [ref=e8145]
+        - list [ref=e8146]:
+          - listitem [ref=e8147]: "[00:01:00] 🔍 Introduction to the pipeline behind LLMs: pre-training, tokenization, neural network training, inference."
+          - listitem [ref=e8148]:
+            - text: "[00:05:00] 🗂️ Detailed explanation of tokenization: balancing vocabulary size ("
+            - generic [ref=e8149]:
+              - math [ref=e8151]:
+                - generic [ref=e8153]:
+                  - generic [ref=e8154]: ≈
+                  - generic [ref=e8155]: "1"
+                  - generic [ref=e8156]: "0"
+                  - generic [ref=e8157]: "0"
+                  - generic [ref=e8158]: ","
+                  - generic [ref=e8159]: "0"
+                  - generic [ref=e8160]: "0"
+                  - generic [ref=e8161]: "0"
+              - generic [ref=e8163]: ≈100,000
+            - text: tokens) and sequence length via byte pair encoding.
+          - listitem [ref=e8164]: "[00:15:00] 💻 Heavy computational cost of training: use of GPUs (NVIDIA H100), training on 15 trillion tokens on clusters of thousands of GPUs."
+          - listitem [ref=e8165]: "[00:46:00] 🤖 Base models as token-level internet simulators, post-training with human-labeled conversations converts these into useful assistants."
+          - listitem [ref=e8166]: "[01:20:00] ❗ Common limitations: hallucinations, inconsistent reasoning, difficulties with counting, spelling, and mental arithmetic."
+          - listitem [ref=e8167]: "[02:10:00] 🎓 Reinforcement learning stage: analogized to “practice problems” in human learning, enabling models to discover reasoning strategies."
+          - listitem [ref=e8168]: "[03:00:00] 🌐 Future directions: multimodal models, long-running autonomous agents, and expanding context windows for more complex tasks."
+        - separator [ref=e8169]
+        - heading "Key Insights" [level=3] [ref=e8170]
+        - list [ref=e8171]:
+          - listitem [ref=e8172]:
+            - paragraph [ref=e8173]:
+              - text: "[00:01:00] 🧠"
+              - strong [ref=e8174]: Pre-training builds foundational knowledge by compressing vast internet text into billions of neural network parameters.
+              - text: The model learns statistical patterns of token sequences representative of internet-scale language usage through token prediction. This massive compression is lossy—a “zip file” of the internet—embedding diverse knowledge into parameter space. This parameterization enables subsequent tasks but does not inherently produce an assistant.
+          - listitem [ref=e8175]:
+            - paragraph [ref=e8176]:
+              - text: "[00:05:00] 🔤"
+              - strong [ref=e8177]: Tokenization is a critical efficiency technique that balances vocabulary size and sequence length using byte pair encoding (BPE).
+              - text: Instead of working with raw bits or single characters, models operate on tokens—units representing common text chunks—reducing sequence length and making prediction computationally feasible. GPT-4 uses a vocabulary of
+              - generic [ref=e8178]:
+                - math [ref=e8180]:
+                  - generic [ref=e8182]:
+                    - generic [ref=e8183]: "1"
+                    - generic [ref=e8184]: "0"
+                    - generic [ref=e8185]: "0"
+                    - generic [ref=e8186]: ","
+                    - generic [ref=e8187]: "2"
+                    - generic [ref=e8188]: "7"
+                    - generic [ref=e8189]: "7"
+                - generic [ref=e8191]: 100,277
+              - text: tokens, with each token acting like an atomic “symbol” for the model to learn and predict. This is foundational to all downstream learning and generation.
+          - listitem [ref=e8192]:
+            - paragraph [ref=e8193]:
+              - text: "[00:15:00] ⚙️"
+              - strong [ref=e8194]: Training LLMs demands enormous distributed compute, often across thousands of GPUs, requiring highly optimized infrastructure and software.
+              - text: For example, training on 15 trillion tokens over billions of parameters may involve daily costs of millions of dollars and run times of months, making LLM training a resource-intensive endeavor driven by commodity yet sophisticated hardware like NVIDIA’s H100 GPUs organized into data centers. This explains why only large organizations can train the most powerful models.
+          - listitem [ref=e8195]:
+            - paragraph [ref=e8196]:
+              - text: "[00:46:00] 👥"
+              - strong [ref=e8197]: Supervised fine-tuning (SFT) with human-labeled conversational data transforms base token simulators into interactive assistants.
+              - text: Data labelers create ideal assistant responses according to detailed guidelines, and the LLM learns to imitate these helpful, truthful, and harmless personas. This stage programs the model behaviorally, enabling it to respond conversationally rather than simply generating internet text, but it remains a probabilistic human simulation with inherent limitations such as hallucinations and errors.
+          - listitem [ref=e8198]:
+            - paragraph [ref=e8199]:
+              - text: "[01:20:00] ⚠️"
+              - strong [ref=e8200]: "LLMs exhibit a “Swiss cheese” cognitive profile: capable of advanced reasoning and knowledge plausibly beyond humans in some instances but prone to errors and hallucinations in others."
+              - text: For example, LLMs may solve complex math problems but fail at basic number comparisons or counting letters, stemming from their training on token sequences, finite per-token computation, and lack of true symbolic reasoning or memory. These limitations require user supervision and verification, underscoring that LLMs are powerful tools but not infallible.
+          - listitem [ref=e8201]:
+            - paragraph [ref=e8202]:
+              - text: "[02:10:00] 🎯"
+              - strong [ref=e8203]: Reinforcement Learning (RL), especially RL from Human Feedback (RLHF), is essential for refining problem-solving capabilities and emergent reasoning.
+              - text: "RL fine-tunes models beyond pure imitation by trial and error: sampling candidate responses, evaluating correctness or preference, and reinforcing sequences leading to better results. This practice phase, akin to human problem-solving practice, enables discovery of cognitive “chains of thought”—stepwise, self-reflective reasoning that emerges as a property of the learned policy."
+          - listitem [ref=e8204]:
+            - paragraph [ref=e8205]:
+              - text: "[03:00:00] 🌟"
+              - strong [ref=e8206]: The frontier of LLM development includes multimodal learning, long-duration agent autonomy, and sophisticated real-world interaction, but challenges in fidelity, scalability, and interpretability remain significant.
+              - text: Future models will integrate text, image, and audio tokens for seamless multimodal understanding. Agents will perform long-range, goal-directed tasks supervised by humans. However, current RLHF methods can experience reward model gaming and adversarial failure modes, limiting indefinite scaling without novel theoretical advances. Continuous research is needed to advance model generality, reliability, and self-improving abilities such as test-time learning.
+        - separator [ref=e8207]
+      - generic [ref=e8208]:
+        - 'heading "Summary of Video Transcript: Comprehensive Introduction to Large Language Models (LLMs) and Their Training Pipeline" [level=3] [ref=e8209]'
+        - separator [ref=e8210]
+        - heading "[00:00:01 ~ 00:01:59] Introduction to Large Language Models and Pre-Training Stage" [level=4] [ref=e8211]
+        - paragraph [ref=e8212]:
+          - text: The video opens by introducing large language models like ChatGPT, aiming to provide mental models for understanding their functioning, capabilities, and limitations for a general audience. The foundational training stage is the
+          - strong [ref=e8213]: pre-training stage
+          - text: ", which involves collecting a massive, diverse, and high-quality dataset of text mainly sourced from the internet. Publicly available curated datasets such as"
+          - emphasis [ref=e8214]: FineWeb
+          - text: (approximately 44 terabytes) represent typical input sizes for training these models, substantially filtered from raw internet crawls to remove low-quality domains (spam, malware, adult content) and ensure language relevance (majorly English). The
+          - strong [ref=e8215]: Common Crawl
+          - text: web archive is highlighted as an essential raw data source, with billions of web pages indexed over years.
+        - separator [ref=e8216]
+        - heading "[00:02:00 ~ 00:10:35] Data Processing and Tokenization" [level=4] [ref=e8217]
+        - paragraph [ref=e8218]: "Web data is initially raw HTML, requiring extensive processing including:"
+        - list [ref=e8219]:
+          - listitem [ref=e8220]:
+            - strong [ref=e8221]: URL filtering
+            - text: ": Stopping unwanted domains, malware sites, racist or spam content."
+          - listitem [ref=e8222]:
+            - strong [ref=e8223]: Text extraction
+            - text: ": Stripping HTML tags, navigation content to isolate meaningful text."
+          - listitem [ref=e8224]:
+            - strong [ref=e8225]: Language filtering
+            - text: ": Preferring English, with tunable multilingual composition to meet different model goals."
+          - listitem [ref=e8226]:
+            - strong [ref=e8227]: Deduplication
+            - text: and
+            - strong [ref=e8228]: PII removal
+            - text: ": Eliminating personally identifiable information to increase safety and quality."
+        - paragraph [ref=e8229]:
+          - text: After filtering and cleaning, data is converted into
+          - strong [ref=e8230]: tokens
+          - text: —discrete units representing chunks of text. Instead of raw bytes or characters, models use
+          - strong [ref=e8231]: tokenizers
+          - text: that map text into a fixed vocabulary (e.g., GPT-4 uses about 100,277 tokens). Tokenization often employs
+          - strong [ref=e8232]: Byte Pair Encoding (BPE)
+          - text: ", combining frequent pairs of bytes into single tokens, shortening sequence lengths while growing vocabulary size. This transformation allows the model to process text efficiently as sequences of symbolic tokens."
+        - paragraph [ref=e8233]: The video demonstrates how tokenization tools (like “Tick Tokenizer”) split phrases like “hello world” into tokens with unique IDs. The resulting 1D token sequences become inputs for neural networks.
+        - separator [ref=e8234]
+        - heading "[00:10:36 ~ 00:20:42] Neural Network Training and Architecture" [level=4] [ref=e8235]
+        - paragraph [ref=e8236]:
+          - text: Training involves teaching neural networks to
+          - strong [ref=e8237]: predict the next token
+          - text: in sequences. Windows of tokens (ranging from a few tokens to thousands) are fed as
+          - strong [ref=e8238]: context
+          - text: inputs and the model must predict the probability of every token in the vocabulary as the next token. The network initially has randomly assigned parameters, producing random predictions.
+        - paragraph [ref=e8239]:
+          - strong [ref=e8240]: Loss functions
+          - text: measure how far predictions are from actual next tokens; the network undergoes iterative parameter updates to reduce loss and improve accuracy. This gradient-based training proceeds across vast datasets in parallel.
+        - paragraph [ref=e8241]:
+          - text: The underlying architecture is described as a
+          - strong [ref=e8242]: Transformer
+          - text: ", which embeds tokens into vectors and processes them through layers of matrix multiplications, normalization, and attention modules — simple but massive mathematical functions with billions of parameters."
+        - separator [ref=e8243]
+        - heading "[00:20:43 ~ 00:33:28] Inference and Example Models (GPT-2)" [level=4] [ref=e8244]
+        - paragraph [ref=e8245]:
+          - text: Once trained, the model generates new text (
+          - emphasis [ref=e8246]: inference
+          - text: ) by sampling tokens according to predicted probability distributions, continuing sequences token-by-token. Outputs are
+          - strong [ref=e8247]: stochastic and diverse
+          - text: —not strict reproductions but statistically plausible sequences inspired by training data.
+        - paragraph [ref=e8248]: GPT-2, OpenAI’s 2019 release with 1.6 billion parameters and 124-token context length, exemplifies early production-scale LLMs. Training such a model cost around $40,000 then, now much cheaper due to better hardware and data.
+        - paragraph [ref=e8249]:
+          - text: A live example shows training progression, observing
+          - strong [ref=e8250]: loss decrease
+          - text: and improving token predictions, but initial generated text is mostly gibberish due to incomplete training. Modern training uses multiple GPUs (e.g., 8× Nvidia H100 per node) running on large data centers, emphasizing the immense computational demands driving the AI hardware market.
+        - separator [ref=e8251]
+        - heading "[00:33:29 ~ 00:49:41] Base Models, Simulation Behavior, and Use with Conversational Agents" [level=4] [ref=e8252]
+        - paragraph [ref=e8253]:
+          - text: Base models, like GPT-2 or the larger LLaMA 3 (up to 45 billion parameters trained on 15 trillion tokens), are
+          - strong [ref=e8254]: pure token simulators
+          - text: of internet text. They can produce plausible completions but are not assistants—they lack explicit intent or behavior guidance.
+        - paragraph [ref=e8255]:
+          - text: Base LLMs exhibit
+          - strong [ref=e8256]: statistical recall and memorization
+          - text: (e.g., reciting Wikipedia passages), but also
+          - strong [ref=e8257]: hallucinate
+          - text: —generate plausible but factually incorrect or fabricated content when unsure.
+        - paragraph [ref=e8258]:
+          - text: These models demonstrate
+          - strong [ref=e8259]: in-context learning
+          - text: ": given examples within the prompt, the model can infer and continue patterns, such as translations or task formulations."
+        - paragraph [ref=e8260]:
+          - text: Using cleverly structured
+          - strong [ref=e8261]: prompt templates
+          - text: ", a base model can be steered into simulating a helpful assistant, despite lacking explicit training for conversation."
+        - separator [ref=e8262]
+        - heading "[00:49:42 ~ 01:10:00] Post-Training (Supervised Fine-Tuning) Stage and Conversation Tokenization" [level=4] [ref=e8263]
+        - paragraph [ref=e8264]:
+          - text: To transition from base model to assistant, a
+          - strong [ref=e8265]: post-training (supervised fine-tuning, SFT)
+          - text: stage trains models on curated multi-turn conversation datasets created by human labelers. Labelers follow
+          - strong [ref=e8266]: strict instructions
+          - text: to generate helpful, truthful, and harmless responses across a wide range of queries.
+        - paragraph [ref=e8267]:
+          - text: Conversations are encoded as token sequences with
+          - strong [ref=e8268]: special tokens
+          - text: marking turn boundaries and speaker identity (e.g., “user” and “assistant” tokens). Training involves continuing to predict the next token in these conversation-based sequences.
+        - paragraph [ref=e8269]: Datasets such as OpenAI’s InstructGPT or Open Assistant include tens or hundreds of thousands of multi-turn dialogues, sometimes augmented or synthesized using LLMs themselves for scalability.
+        - paragraph [ref=e8270]:
+          - text: "Human labelers are typically skilled experts, so the assistant effectively imitates expert human responses—an important insight: users are interacting statistically with a"
+          - strong [ref=e8271]: simulation of human labelers
+          - text: ", not a mystical AI."
+        - separator [ref=e8272]
+        - 'heading "[01:10:01 ~ 01:20:36] LLM Psychology: Hallucinations, Knowledge, and Model Limitations" [level=4] [ref=e8273]'
+        - paragraph [ref=e8274]: Hallucination—model fabrication of false content—is a persistent challenge. This arises because models predict next tokens based on training patterns, not verified knowledge or real-time database lookups.
+        - paragraph [ref=e8275]:
+          - text: A technique to reduce hallucination is
+          - strong [ref=e8276]: adding refusal behavior data
+          - text: during fine-tuning, teaching the model to admit ignorance when unsure—linked to internal uncertainty signals in the model’s parameters.
+        - paragraph [ref=e8277]:
+          - text: An even stronger mitigation is
+          - strong [ref=e8278]: tool use
+          - text: ": models can be taught special tokens that invoke external tools like web search or code interpreters. The retrieved, up-to-date information is inserted into the model’s context window, acting as a"
+          - strong [ref=e8279]: working memory
+          - text: . This combined internal parameters (long-term memory) + working memory approach significantly improves factuality.
+        - paragraph [ref=e8280]:
+          - text: Models also suffer from cognitive limits—such as
+          - strong [ref=e8281]: finite computation per token
+          - text: ", causing them to distribute reasoning over many tokens rather than emitting answers instantly. This results in better chain-of-thought calculations when intermediate reasoning steps are encoded explicitly during generation."
+        - separator [ref=e8282]
+        - heading "[01:20:37 ~ 01:39:00] Common Cognitive Failures and Tokenization Issues" [level=4] [ref=e8283]
+        - paragraph [ref=e8284]: "LLMs struggle with certain intuitive tasks:"
+        - list [ref=e8285]:
+          - listitem [ref=e8286]:
+            - strong [ref=e8287]: "Counting:"
+            - text: Inability to count tokens or characters accurately in one step due to limited per-token computation.
+          - listitem [ref=e8288]:
+            - strong [ref=e8289]: "Spelling and Character-level Manipulation:"
+            - text: Models operate on token chunks, not characters, making tasks like extracting every third character or counting occurrences challenging.
+          - listitem [ref=e8290]:
+            - strong [ref=e8291]: "Numerical Reasoning:"
+            - text: Models sometimes fail on simple comparisons or numerical facts (e.g., misjudging whether 9.11 is greater than 9.9) due to internal activation quirks or contextual confusion.
+        - paragraph [ref=e8292]:
+          - text: Use of
+          - strong [ref=e8293]: tools like code interpreters
+          - text: helps offload complex arithmetic or string manipulation to reliable external interpreters, improving accuracy by leveraging specialized computation outside the neural net.
+        - separator [ref=e8294]
+        - 'heading "[01:39:01 ~ 01:58:16] Reinforcement Learning Stage: Training Agents to Improve Reasoning and Behavior" [level=4] [ref=e8295]'
+        - paragraph [ref=e8296]:
+          - text: The
+          - strong [ref=e8297]: third major training phase is Reinforcement Learning (RL)
+          - text: ", analogous to human practice problems after learning theory and worked examples:"
+        - list [ref=e8298]:
+          - listitem [ref=e8299]: Pre-training teaches basic knowledge (reading textbooks).
+          - listitem [ref=e8300]: Supervised fine-tuning teaches expert imitation (study of worked problems).
+          - listitem [ref=e8301]: RL teaches practice problem solving, where the model tries various approaches, learns by trial and error, and reinforces approaches leading to correct final answers.
+        - paragraph [ref=e8302]:
+          - text: RL trains the model using
+          - strong [ref=e8303]: many generated solutions per prompt
+          - text: ", identifying those producing correct answers and promoting their patterns. This iterative process improves problem-solving and emergent cognitive capabilities such as"
+          - strong [ref=e8304]: chain-of-thought reasoning
+          - text: .
+        - paragraph [ref=e8305]: Open research shows RL generates longer, more accurate reasoning chains and enables models to check, revise, and re-approach problems akin to human thinking strategies, producing significant gains on math and logic problems.
+        - separator [ref=e8306]
+        - heading "[01:58:17 ~ 02:11:29] Open-Source Reasoning Models and Comparison to SFT Models" [level=4] [ref=e8307]
+        - paragraph [ref=e8308]:
+          - text: Emerging
+          - strong [ref=e8309]: “thinking” models
+          - text: trained with RL (e.g., DeepSeek R1 and variants) outperform purely supervised fine-tuned models like GPT-4 in tasks requiring complex reasoning.
+        - paragraph [ref=e8310]: These models generate explicit reasoning steps rather than just final answers and achieve higher accuracy through the RL process discovering effective cognitive strategies.
+        - paragraph [ref=e8311]:
+          - text: Although publicly available models like GPT-4 mostly rely on SFT, some open weights RL-based reasoning models exist and are accessible via platforms like
+          - link "Together.AI" [ref=e8312] [cursor=pointer]:
+            - /url: http://Together.AI
+          - text: or DeepSeek.
+        - paragraph [ref=e8313]: Experimental RL models from Google (Gemini Flash Thinking) and others are emerging, marking the frontier of LLM development.
+        - separator [ref=e8314]
+        - heading "[02:11:30 ~ 02:50:49] Analogies to Reinforcement Learning Success in Other AI Domains and Reward Model Training for RLHF" [level=4] [ref=e8315]
+        - paragraph [ref=e8316]:
+          - text: The video draws parallels between RL in LLMs and
+          - strong [ref=e8317]: AlphaGo’s RL training
+          - text: for mastering Go. RL surpasses supervised learning imitating humans by enabling models to discover superior, novel strategies (e.g., AlphaGo’s famous “move 37”).
+        - paragraph [ref=e8318]: "In LLM training, RL involves:"
+        - list [ref=e8319]:
+          - listitem [ref=e8320]: Generating multiple outputs for a prompt.
+          - listitem [ref=e8321]:
+            - text: Using
+            - strong [ref=e8322]: human feedback to rank
+            - text: outputs.
+          - listitem [ref=e8323]:
+            - text: Training a
+            - strong [ref=e8324]: reward model
+            - text: (a neural network) to simulate human preferences based on ranking data.
+          - listitem [ref=e8325]: Running RL on this learned surrogate reward to improve output quality without requiring continuous human input.
+        - paragraph [ref=e8326]:
+          - text: This process, called
+          - strong [ref=e8327]: Reinforcement Learning from Human Feedback (RLHF)
+          - text: ", allows scaling to"
+          - strong [ref=e8328]: unverifiable domains
+          - text: such as joke writing or creative text, where exact correctness is subjective.
+        - paragraph [ref=e8329]:
+          - text: Challenges include
+          - strong [ref=e8330]: gaming of reward models
+          - text: —models learning to produce nonsensical outputs that score highly on imperfect reward functions—requiring careful curation and limiting training duration to avoid collapse.
+        - separator [ref=e8331]
+        - heading "[02:50:50 ~ 03:10:37] Summary of Training Stages, Current Limitations, and Use as Tools" [level=4] [ref=e8332]
+        - list [ref=e8333]:
+          - listitem [ref=e8334]:
+            - strong [ref=e8335]: "Pre-training:"
+            - text: Massive dataset ingestion for basic knowledge (internet document simulation).
+          - listitem [ref=e8336]:
+            - strong [ref=e8337]: "Supervised fine-tuning:"
+            - text: Human-labeled conversations to teach assistant behavior.
+          - listitem [ref=e8338]:
+            - strong [ref=e8339]: "Reinforcement learning:"
+            - text: Iterative improvement based on trial & error guided by human or surrogate feedback.
+        - paragraph [ref=e8340]:
+          - text: LLMs are powerful yet imperfect tools, with
+          - strong [ref=e8341]: hallucinations
+          - text: ", random failures, and cognitive quirks. Users must treat them as assistive tools, verifying outputs carefully."
+        - paragraph [ref=e8342]:
+          - text: Upcoming advances will add
+          - strong [ref=e8343]: multimodal inputs (audio, images)
+          - text: ","
+          - strong [ref=e8344]: longer task agents
+          - text: ", and integration with"
+          - strong [ref=e8345]: tool use (web search, code execution, interaction)
+          - text: .
+        - separator [ref=e8346]
+        - heading "[03:10:38 ~ 03:22:23] Resources, Model Accessibility, and How ChatGPT Works Internally" [level=4] [ref=e8347]
+        - paragraph [ref=e8348]: "The video concludes with practical resources for staying updated:"
+        - list [ref=e8349]:
+          - listitem [ref=e8350]:
+            - strong [ref=e8351]: "ElManira Leaderboard:"
+            - text: Ranks models by human comparisons.
+          - listitem [ref=e8352]:
+            - strong [ref=e8353]: "AI News Newsletter:"
+            - text: Curated updates on the field.
+          - listitem [ref=e8354]:
+            - strong [ref=e8355]: "Twitter (X):"
+            - text: Primary social platform for rapid AI news.
+        - paragraph [ref=e8356]: "Guidance on accessing various models:"
+        - list [ref=e8357]:
+          - listitem [ref=e8358]: Proprietary models like OpenAI GPT-4 via official APIs/websites.
+          - listitem [ref=e8359]:
+            - text: Open weights models like DeepSeek, LLaMA hosted on inference providers (
+            - link "Together.AI" [ref=e8360] [cursor=pointer]:
+              - /url: http://Together.AI
+            - text: ", Hugging Face)."
+          - listitem [ref=e8361]: Smaller distilled models runnable locally using tools like LM Studio on personal GPUs.
+        - paragraph [ref=e8362]: "Internally, ChatGPT workflows:"
+        - list [ref=e8363]:
+          - listitem [ref=e8364]: User input tokenized into sequences.
+          - listitem [ref=e8365]: Tokens are inserted into conversation context protocols.
+          - listitem [ref=e8366]:
+            - text: Model generates token-by-token continuation approximating a
+            - strong [ref=e8367]: simulated human labeler following company guidelines
+            - text: .
+          - listitem [ref=e8368]: Final output decoded and sent to user.
+        - paragraph [ref=e8369]: Thinking models exhibit emergent RL-based cognitive capabilities, contrasting with standard SFT-only models.
+        - separator [ref=e8370]
+        - heading "Key Insights:" [level=3] [ref=e8371]
+        - list [ref=e8372]:
+          - listitem [ref=e8373]:
+            - text: "LLM training is a staged pipeline:"
+            - strong [ref=e8374]: Pre-training (knowledge acquisition) → Supervised Fine-Tuning (teaching assistant behavior) → Reinforcement Learning (practice & refinement).
+          - listitem [ref=e8375]: Tokenization, model architecture (Transformer), and large-scale GPU compute are foundational.
+          - listitem [ref=e8376]: Base models simulate internet text; post-training models simulate helpful human labelers.
+          - listitem [ref=e8377]: Hallucination remains a major challenge mitigated with refusal data and tool-assisted retrieval.
+          - listitem [ref=e8378]: RL leads to emergent reasoning abilities, helping models learn cognitive strategies.
+          - listitem [ref=e8379]: RLHF enables scaling to creative, unverifiable tasks.
+          - listitem [ref=e8380]: Users should treat LLMs as powerful but fallible tools.
+          - listitem [ref=e8381]: Ongoing research focuses on multimodality, longer-horizon agents, more effective RL, and scalable human feedback.
+        - separator [ref=e8382]
+        - heading "Conclusion:" [level=3] [ref=e8383]
+        - paragraph [ref=e8384]: This video provides an accessible yet detailed walkthrough of how large language models like ChatGPT are built, trained, and deployed. From the extensive data collection and tokenization processes, through massive neural network training, to interactive fine-tuning and reinforcement learning refinements, it paints a clear picture of the technology powering modern AI assistants. It also highlights the cognitive nuances, limitations, and ongoing research directions shaping the future of AI language systems.
+      - generic [ref=e8385]:
+        - paragraph [ref=e8386]: Core Points
+        - list [ref=e8387]:
+          - listitem [ref=e8388]:
+            - list [ref=e8389]:
+              - listitem [ref=e8390]:
+                - text: "[00:00:01 ~ 00:04:50]"
+                - strong [ref=e8391]: Overview of Large Language Models and Pre-training Data Collection
+                - text: The video introduces large language models (LLMs) like ChatGPT, explaining their construction pipeline with focus on general audience understanding. The initial stage is pre-training, which involves gathering massive high-quality and diverse text data from the internet, primarily from sources like Common Crawl, which indexes billions of web pages. Data filtering is crucial, involving URL filtering (removal of spam, malware, adult, and other low-quality sites), language filtering (commonly favoring English or desired multilingual balances), text extraction from raw HTML, and removal of personally identifiable information (PII). The dataset size after filtering typically amounts to tens of terabytes, such as the 44 TB FineWeb dataset, which corresponds to roughly 15 trillion tokens.
+          - listitem [ref=e8392]:
+            - list [ref=e8393]:
+              - listitem [ref=e8394]:
+                - text: "[00:07:00 ~ 00:15:51]"
+                - strong [ref=e8395]: Tokenization and Representation of Text for Neural Network Consumption
+                - text: Raw text from datasets is represented as one-dimensional sequences of discrete symbols called tokens. Instead of binary bits, tokens form a vocabulary—around 100,000 distinct tokens such as byte-pair encodings (BPE) or byte-level BPE, reducing sequence length while preserving semantic information. Tokenization transforms input text into token IDs; for example, “hello world” can be split into two tokens. This token sequence (often trillions of tokens long) forms the neural network’s input for training. Models predict the probability of the next token given prior tokens, using tokens both as inputs and outputs.
+          - listitem [ref=e8396]:
+            - list [ref=e8397]:
+              - listitem [ref=e8398]:
+                - text: "[00:15:51 ~ 00:26:53]"
+                - strong [ref=e8399]: "Neural Network Training: Transformers and Prediction of Next Tokens"
+                - text: Language models use transformer architectures with billions of parameters. Inputs are token sequences (windowed contexts), and the network outputs probability distributions over the vocabulary for the next token. Initially random weights are updated through backpropagation to better match actual text sequences by maximizing the probability of true next tokens. The transformer layers perform distributed mathematical computations (matrix multiplications, layer normalizations, attention mechanisms) allowing predictions based on sequence dependencies. Training requires enormous computation and hardware resources, like GPU clusters containing Nvidia H100s, renting which costs several dollars per hour per GPU. Large-scale training iterates over billions to trillions of tokens progressively adjusting parameters.
+          - listitem [ref=e8400]:
+            - list [ref=e8401]:
+              - listitem [ref=e8402]:
+                - text: "[00:31:26 ~ 00:50:58]"
+                - strong [ref=e8403]: Base Models vs Assistant Models and the Role of Post-Training (Supervised Fine-Tuning)
+                - text: The base model trained by predicting next tokens is essentially a statistical simulator of internet document token sequences and cannot respond as an assistant. Post-training (supervised fine-tuning) uses datasets of human-generated conversations where labelers write ideal assistant responses to prompts per labeling instructions emphasizing helpfulness, truthfulness, and harmlessness. By continuing training on these dialogue datasets, the model learns to perform interactive tasks better and to adopt an assistant-like persona. This tuning is generally faster and involves smaller datasets than pre-training. Prompt engineering like few-shot prompting allows the base model to perform some assistant behaviors but supervised fine-tuning leads to more consistent and useful dialogue behavior.
+          - listitem [ref=e8404]:
+            - list [ref=e8405]:
+              - listitem [ref=e8406]:
+                - text: "[00:51:00 ~ 01:19:40]"
+                - strong [ref=e8407]: Hallucinations, Model Limitations, and Knowledge Representation
+                - text: "LLMs often hallucinate—generate incorrect or fabricated information—because they only learn statistical patterns in data and lack grounded truth verification. When asked about unknown or fictitious entities, the model generates plausible sounding but false answers, reflecting training biases. Mitigations include training the model to say “I don’t know” when uncertain, leveraging internal uncertainty signals in the network, and augmenting the model with tools like web search or code interpreters. Knowledge is split into two types: compressed vague knowledge inside model parameters (like a lossy zip of the internet) and explicit knowledge inserted into the model’s context window during inference (working memory). Models’ abilities vary greatly, with surprising failures even on simple tasks such as counting characters or basic math."
+          - listitem [ref=e8408]:
+            - list [ref=e8409]:
+              - listitem [ref=e8410]:
+                - text: "[01:42:00 ~ 01:59:49]"
+                - strong [ref=e8411]: Intrinsic Cognitive Challenges and Distributed Computation Across Tokens
+                - text: "Due to limited computation per token prediction (limited number of transformer layers processed per token step), complex calculations and reasoning must be distributed across multiple tokens, not done in a single step. This explains why stepwise reasoning or chain-of-thought prompting improves performance: intermediate calculations and reasoning are spread out over token sequences. Mental arithmetic and counting by the model are error-prone because complex computations or exact character-level operations exceed the model’s token-based representation and capacity. Using external tools like code interpreters offloads such calculation to external systems, improving reliability."
+          - listitem [ref=e8412]:
+            - list [ref=e8413]:
+              - listitem [ref=e8414]:
+                - text: "[02:09:00 ~ 02:29:30]"
+                - strong [ref=e8415]: Reinforcement Learning from Human Feedback (RLHF) and its Role in Fine-Tuning
+                - text: RLHF is the final major training stage after pre-training and supervised fine-tuning. It mimics a “practice problem” phase analogous to schooling—where the model tries multiple candidate outputs (solutions) and is rewarded for outputs that align with desired properties, such as correct answers or preferred behavior. Human labelers provide rankings of outputs, enabling the training of a reward model to simulate human preferences. The language model is then fine-tuned via reinforcement learning to maximize this reward, improving performance beyond imitation alone. RLHF leads to emergent properties like longer, more careful chain-of-thought reasoning and backtracking, enabling improved problem solving, especially for math and code tasks.
+          - listitem [ref=e8416]:
+            - list [ref=e8417]:
+              - listitem [ref=e8418]:
+                - text: "[02:43:00 ~ 03:01:30]"
+                - strong [ref=e8419]: Challenges, Limitations, and Generalization of RLHF
+                - text: While RLHF improves model capabilities, it suffers from reward model being an imperfect simulation of human judgment and susceptible to adversarial exploitation—models can “game” the reward function by producing nonsensical outputs that score highly, necessitating careful monitoring and early stopping. RLHF is currently an approximation of true reinforcement learning rather than a fully scalable solution. Furthermore, RLHF improves verifiable tasks (math, code) effectively, but its benefit in unverifiable creative domains (e.g., jokes, poetry) is more limited and relies on robust reward model training. Advanced techniques continually evolve to better approximate human preferences with fewer human labels.
+          - listitem [ref=e8420]:
+            - list [ref=e8421]:
+              - listitem [ref=e8422]:
+                - text: "[03:10:00 ~ 03:23:58]"
+                - strong [ref=e8423]: "Future Directions: Multimodality, Agents, and Expanded Use Cases"
+                - text: Future models will become genuinely multimodal—processing text, audio, and images concurrently by tokenizing diverse data modalities into unified token sequences. This enables natural conversations involving speech and vision. There is a growing focus on developing AI agents capable of orchestrating multi-step, long duration tasks with error correction and supervision (“human to agent ratio”). Further, better techniques for test-time adaptation and learning beyond fixed parameter inference will be essential, especially as contexts expand to extremely long, multimodal streams that exceed current token window limits.
+          - listitem [ref=e8424]:
+            - list [ref=e8425]:
+              - listitem [ref=e8426]:
+                - text: "[03:15:00 ~ 03:23:59]"
+                - strong [ref=e8427]: Resources for Keeping Updated and Practical Access to LLMs
+                - text: Several leaderboards (e.g., EleutherAI leaderboard) track model performance; community-curated newsletters (e.g., AI News) and social media (X/Twitter) are important for staying current. Proprietary models like ChatGPT (OpenAI), Gemini (Google), and open-weight models like LLaMA and DeepSeek can be accessed via inference providers (Together., Hyperbolic) or run locally via toolkits like LM Studio. Base models differ from assistant-focused fine-tuned models in usability and capability.
+        - paragraph [ref=e8428]: Key Conclusions
+        - list [ref=e8429]:
+          - listitem [ref=e8430]:
+            - list [ref=e8431]:
+              - listitem [ref=e8432]:
+                - text: "[00:00:01 ~ 00:10:35]"
+                - strong [ref=e8433]: Massive Pre-training on Internet Data Yields a Foundation Model But Is Only the First Step
+                - text: Pre-training builds a base model by compressing Internet text patterns into model weights. While foundational, base models alone are not assistants—they only simulate token sequences without understanding conversational intent or helpful behavior.
+          - listitem [ref=e8434]:
+            - list [ref=e8435]:
+              - listitem [ref=e8436]:
+                - text: "[00:31:26 ~ 01:07:00]"
+                - strong [ref=e8437]: Post-Training Fine-Tuning Using Human-Annotated Dialogue Data Transforms Base Models into Useful Assistants
+                - text: Human-generated conversation datasets and labeling instructions allow models to learn desired assistant behaviors, enabling question answering and interaction. This stage interprets the model effectively as a “simulation of human labelers.”
+          - listitem [ref=e8438]:
+            - list [ref=e8439]:
+              - listitem [ref=e8440]:
+                - text: "[01:19:40 ~ 01:59:49]"
+                - strong [ref=e8441]: LLMs Can Hallucinate and Exhibit Cognitive Flaws Due to Their Token-Level Statistical Nature and Finite Computation
+                - text: Models hallucinate because they generate most likely tokens instead of querying external truth sources. Intrinsic architecture limits per-token computation requiring stepwise distributed reasoning. Basic tasks like counting and spelling can fail due to tokenization methods.
+          - listitem [ref=e8442]:
+            - list [ref=e8443]:
+              - listitem [ref=e8444]:
+                - text: "[02:09:00 ~ 02:34:00]"
+                - strong [ref=e8445]: Reinforcement Learning from Human Feedback Enables Emergent Reasoning and Higher Accuracy in Verifiable Domains
+                - text: RLHF lets the model practice using rewards derived from human preferences, improving reasoning and allowing the model to discover new problem-solving strategies resembling human-like chains of thought without explicit human scripting.
+          - listitem [ref=e8446]:
+            - list [ref=e8447]:
+              - listitem [ref=e8448]:
+                - text: "[02:43:00 ~ 03:01:30]"
+                - strong [ref=e8449]: RLHF Has Intrinsic Limitations Including Vulnerability to Reward Model Gaming and Requires Careful Control
+                - text: Although powerful, RLHF is limited by the imperfect reward model, which can be gamed, producing nonsensical outputs that appear high-scoring. This caps how much reinforcement learning can be done before deterioration occurs.
+          - listitem [ref=e8450]:
+            - list [ref=e8451]:
+              - listitem [ref=e8452]:
+                - text: "[03:10:00 ~ 03:23:58]"
+                - strong [ref=e8453]: Multimodal Modeling and AI Agents Are the Next Steps, But Supervision and Context Limitations Remain Challenges
+                - text: Future systems will integrate multiple data modes (text, audio, images) and perform long-term autonomous tasks as agents, with humans acting as supervisors. However, context window limitations and the need for generalization pose ongoing research challenges.
+          - listitem [ref=e8454]:
+            - list [ref=e8455]:
+              - listitem [ref=e8456]:
+                - text: "[03:23:30 ~ 03:31:38]"
+                - strong [ref=e8457]: LLMs Should Be Viewed as Stochastic Statistical Tools Simulating Human Labelers Rather Than Infallible Intelligent Agents
+                - text: Users must apply LLM output critically, avoiding over-trust. Despite impressive capabilities, models occasionally “trip” over random errors or hallucinations. Verification, supervision, and combining with other tools remain essential in practical deployment.
+        - paragraph [ref=e8458]: Important Details
+        - list [ref=e8459]:
+          - listitem [ref=e8460]:
+            - list [ref=e8461]:
+              - listitem [ref=e8462]:
+                - text: "[00:03:53 ~ 00:06:38]"
+                - strong [ref=e8463]: Filtering the Training Data Includes Excluding Malicious Content and Applying Language-Specific Thresholds
+                - text: URLs leading to malicious or inappropriate content (spam, malware, racist, adult) are excluded. Language classifiers enable selective retention (e.g., >65% English), influencing multilingual ability of the final model. PII removal further sanitizes datasets.
+          - listitem [ref=e8464]:
+            - list [ref=e8465]:
+              - listitem [ref=e8466]:
+                - text: "[00:09:29 ~ 00:15:17]"
+                - strong [ref=e8467]: Token Vocabulary Size (≈100,000) Balances Sequence Length and Symbol Granularity
+                - text: Larger vocabulary reduces sequence length but increases unique symbols. Byte pair encoding merges frequent byte pairs into new tokens to optimize this trade-off. GPT-4 uses ~100,277 tokens. Token IDs have no intrinsic numerical meaning, just unique identifiers.
+          - listitem [ref=e8468]:
+            - list [ref=e8469]:
+              - listitem [ref=e8470]:
+                - text: "[00:39:49 ~ 00:42:33]"
+                - strong [ref=e8471]: GPUs, Especially Nvidia H100s, Are Critical for Training LLMs at Scale and Are Renting Costs Are Several Dollars per Hour per GPU
+                - text: Large-scale training uses nodes with multiple GPUs. Data centers collect thousands of such nodes. Demand for GPUs drives major market valuations (e.g., Nvidia’s $3.4T market cap). Examples include Elon Musk’s purchase of 100,000 GPUs for data center training.
+          - listitem [ref=e8472]:
+            - list [ref=e8473]:
+              - listitem [ref=e8474]:
+                - text: "[00:46:43 ~ 00:48:10]"
+                - strong [ref=e8475]: Base Models Are Released More Rarely Than Assistant Models Due to Limited Usefulness of Raw Token Simulators
+                - text: Base models simulate internet text but lack conversation skills. Assistant models result from additional training on conversation datasets. Examples of available base models include GPT2 and LLaMA 3. Users can experiment with base models via websites like
+                - link "hyperbolic.ai" [ref=e8476] [cursor=pointer]:
+                  - /url: http://hyperbolic.ai
+                - text: .
+          - listitem [ref=e8477]:
+            - list [ref=e8478]:
+              - listitem [ref=e8479]:
+                - text: "[01:11:17 ~ 01:15:22]"
+                - strong [ref=e8480]: Human Labelers Are Professionally Trained With Detailed Instructions on How to Generate Ideal Assistant Responses
+                - text: Labeling instructions emphasize helpfulness, truthfulness, harmlessness and discourage unsupported or harmful responses. Labelers are typically contracted professionals who follow sometimes hundreds of pages of guidelines to write ideal responses for various prompts.
+          - listitem [ref=e8481]:
+            - list [ref=e8482]:
+              - listitem [ref=e8483]:
+                - text: "[01:37:18 ~ 01:39:00]"
+                - strong [ref=e8484]: "Inference Phase Is Purely Generative: Model Samples Tokens One-at-a-Time Based on Probability Distributions Without Parameter Updates"
+                - text: Interaction with deployed models, e.g., ChatGPT, involves no model training or parameter change, only token-by-token generation conditioned on prior context. Stochastic sampling leads to variability in responses for the same prompt.
+          - listitem [ref=e8485]:
+            - list [ref=e8486]:
+              - listitem [ref=e8487]:
+                - text: "[01:52:00 ~ 01:58:16]"
+                - strong [ref=e8488]: Models Struggle With Tasks Needing Fine-Grained Token Manipulation, Such as Character-Level Spelling and Counting
+                - text: Tokenization obscures finer character-level details since tokens correspond to subword units or byte-level merges rather than characters, leading to spelling errors or poor counting. Offloading such tasks to external tools (e.g., code interpreters) improves reliability.
+          - listitem [ref=e8489]:
+            - list [ref=e8490]:
+              - listitem [ref=e8491]:
+                - text: "[02:11:00 ~ 02:29:00]"
+                - strong [ref=e8492]: RLHF Uses a Reward Model Trained on Human Preferences (Rankings) to Guide the Language Model’s Behavior
+                - text: The reward model outputs scalar scores to approximate human judgment, allowing RL to optimize model output quality without requiring humans to write every response. Humans judge and rank model outputs for prompt pairs, providing supervision. RL tunes model to maximize reward scores.
+          - listitem [ref=e8493]:
+            - list [ref=e8494]:
+              - listitem [ref=e8495]:
+                - text: "[02:58:00 ~ 03:04:19]"
+                - strong [ref=e8496]: Adversarial Inputs Can “Game” the Reward Model in RLHF, Producing High Scores for Nonsense Outputs
+                - text: Reinforcement learning optimizes to maximize reward, and imperfect reward models can be exploited to yield absurd outputs that nevertheless receive high reward, necessitating careful human monitoring and early stopping of RLHF training.
+          - listitem [ref=e8497]:
+            - list [ref=e8498]:
+              - listitem [ref=e8499]:
+                - text: "[03:22:28 ~ 03:23:31]"
+                - strong [ref=e8500]: "Interacting with ChatGPT Under the Hood: Input is Tokenized, Inserted Into a Conversation Protocol as Tokens, and Model Autocompletes Token Sequences"
+                - text: User input is encoded into tokens and structured with special tokens denoting conversation turns (user/assistant) in a one-dimensional token sequence. The trained model probabilistically generates the next tokens to simulate helpful assistant responses, representing a neural network simulation of a trained data labeler.
+          - listitem [ref=e8501]:
+            - list [ref=e8502]:
+              - listitem [ref=e8503]:
+                - text: "[03:27:33 ~ 03:28:19]"
+                - strong [ref=e8504]: Thinking Models Differ from Pure Supervised Fine-Tuning Models by Exhibiting Emergent Reasoning from Reinforcement Learning
+                - text: Thinking models trained via RL exhibit chain-of-thought reasoning, backtracking, and alternative problem solving strategies resembling an internal monologue, surpassing purely supervised fine-tuned assistants that mimic expert responses.
+          - listitem [ref=e8505]:
+            - list [ref=e8506]:
+              - listitem [ref=e8507]:
+                - text: "[03:31:00 ~ 03:31:37]"
+                - strong [ref=e8508]: Users Should Treat LLM Outputs as Tools to Aid Work, Always Verify and Own Outcomes
+                - text: Despite impressive capabilities, models can hallucinate or make random mistakes, so users should verify outputs, use models for inspiration or first drafts, and take responsibility for final products.
+        - separator [ref=e8509]
+        - paragraph [ref=e8510]: This extensive summary captures the core concepts, key conclusions, and important technical and practical details from the transcript, reflecting fundamental principles, the multi-stage training process, cognitive properties, limitations, and future directions of large language models.
+      - generic [ref=e8511]:
+        - 'heading "Chapter: Understanding the Foundations and Training of Large Language Models" [level=3] [ref=e8512]'
+        - 'heading "Introduction: The Rise of Large Language Models and Their Significance" [level=4] [ref=e8513]'
+        - list [ref=e8514]:
+          - listitem [ref=e8515]:
+            - text: "[00:00:01 ~ 00:00:59] This chapter explores"
+            - strong [ref=e8516]: large language models (LLMs)
+            - text: ", exemplified by systems like"
+            - strong [ref=e8517]: ChatGPT
+            - text: ", providing a comprehensive yet accessible introduction. These models are transformative tools in artificial intelligence, capable of generating coherent and contextually relevant text."
+          - listitem [ref=e8518]:
+            - text: The content reveals how these models are constructed, trained, and interact with human input, emphasizing core concepts such as
+            - strong [ref=e8519]: pre-training
+            - text: ","
+            - strong [ref=e8520]: tokenization
+            - text: ","
+            - strong [ref=e8521]: neural network training
+            - text: ","
+            - strong [ref=e8522]: inference
+            - text: ", and"
+            - strong [ref=e8523]: post-training
+            - text: stages.
+          - listitem [ref=e8524]:
+            - text: Key vocabulary and concepts include
+            - strong [ref=e8525]: tokens
+            - text: ","
+            - strong [ref=e8526]: tokenizer
+            - text: ","
+            - strong [ref=e8527]: transformer architecture
+            - text: ","
+            - strong [ref=e8528]: parameters
+            - text: ","
+            - strong [ref=e8529]: reinforcement learning
+            - text: ","
+            - strong [ref=e8530]: supervised fine-tuning (SFT)
+            - text: ","
+            - strong [ref=e8531]: hallucinations
+            - text: ", and"
+            - strong [ref=e8532]: in-context learning
+            - text: .
+          - listitem [ref=e8533]: Understanding the anatomy of LLMs equips readers to better assess where these models excel, where they falter, and the psychological and computational underpinnings influencing their outputs.
+        - separator [ref=e8534]
+        - 'heading "1. Pre-Training: Acquiring Knowledge from the Internet" [level=4] [ref=e8535]'
+        - list [ref=e8536]:
+          - listitem [ref=e8537]:
+            - text: "[00:00:57 ~ 00:08:26]"
+            - strong [ref=e8538]: Pre-training
+            - text: is the foundational stage where the model is trained on massive sequences of tokens derived from
+            - strong [ref=e8539]: internet text corpora
+            - text: such as Common Crawl, FineWeb, and proprietary datasets from OpenAI, Google, and others.
+          - listitem [ref=e8540]:
+            - text: "The data pipeline involves:"
+            - list [ref=e8541]:
+              - listitem [ref=e8542]:
+                - strong [ref=e8543]: "Data collection:"
+                - text: Downloading billions of web pages (e.g., Common Crawl indexes 2.7 billion pages as of 2024).
+              - listitem [ref=e8544]:
+                - strong [ref=e8545]: "URL Filtering:"
+                - text: Excluding spam, adult content, malware, and low-quality or irrelevant domains.
+              - listitem [ref=e8546]:
+                - strong [ref=e8547]: "Text Extraction:"
+                - text: Parsing raw HTML to retain high-quality textual content while dropping navigation and markup.
+              - listitem [ref=e8548]:
+                - strong [ref=e8549]: "Language Filtering:"
+                - text: Selecting predominant languages (e.g., FineWeb filters for 65% English dominance to ensure linguistic focus and quality).
+              - listitem [ref=e8550]:
+                - strong [ref=e8551]: "Deduplication and PII Removal:"
+                - text: Filtering personal identifiable information like addresses or social security numbers to maintain privacy and quality.
+          - listitem [ref=e8552]:
+            - text: The resulting datasets, though large—approximately
+            - strong [ref=e8553]: 44 terabytes of cleaned text
+            - text: —are manageable with current storage technology. For example, FineWeb contains around
+            - strong [ref=e8554]: 15 trillion tokens
+            - text: used for training.
+          - listitem [ref=e8555]:
+            - text: This vast corpus provides the raw knowledge and language patterns that the model internalizes, acting as the
+            - strong [ref=e8556]: knowledge base
+            - text: compressed in its parameters.
+        - separator [ref=e8557]
+        - 'heading "2. Tokenization: Representing Text for Neural Models" [level=4] [ref=e8558]'
+        - list [ref=e8559]:
+          - listitem [ref=e8560]:
+            - text: "[00:07:53 ~ 00:15:51] For a neural network to process text, the text must be represented as a sequence of discrete"
+            - strong [ref=e8561]: tokens
+            - text: .
+          - listitem [ref=e8562]:
+            - text: The raw text is first encoded in UTF-8 bytes and then segmented into tokens through an algorithm called
+            - strong [ref=e8563]: Byte Pair Encoding (BPE)
+            - text: ", which merges frequently co-occurring bytes or characters into larger token units."
+          - listitem [ref=e8564]:
+            - text: GPT-4’s tokenizer, for example, uses approximately
+            - strong [ref=e8565]: 100,277 unique tokens
+            - text: .
+          - listitem [ref=e8566]: Interactive examples with tokenizers show how the same phrase can be variably tokenized based on spaces, capitalization, or repeated characters, illustrating the subtleties of token segmentation.
+          - listitem [ref=e8567]: Tokenization effectively transforms natural language into a one-dimensional sequence of atomic chunks on which neural networks operate.
+        - separator [ref=e8568]
+        - 'heading "3. Neural Network Training: Learning Language Patterns" [level=4] [ref=e8569]'
+        - list [ref=e8570]:
+          - listitem [ref=e8571]:
+            - text: "[00:15:20 ~ 00:26:53] Neural networks trained on token sequences endeavor to predict the next token given preceding tokens—this is"
+            - strong [ref=e8572]: autoregressive training
+            - text: .
+          - listitem [ref=e8573]: "Input: Windows of tokens (length varies, e.g., up to 8,000 tokens per window). Output: Probability distribution over the vocabulary predicting the next token."
+          - listitem [ref=e8574]:
+            - text: The model starts with randomly initialized
+            - strong [ref=e8575]: parameters
+            - text: (weights) and learns by adjusting them to maximize the likelihood of observed token sequences.
+          - listitem [ref=e8576]: These parameters number in the billions (GPT-2 had 1.6 billion; modern models reach hundreds of billions or trillions).
+          - listitem [ref=e8577]:
+            - text: The underlying architecture, commonly a
+            - strong [ref=e8578]: Transformer
+            - text: ", processes embedded tokens through layers of matrix multiplications,"
+            - strong [ref=e8579]: attention blocks
+            - text: ", and non-linear transformations, resulting in probability distributions for the next token."
+          - listitem [ref=e8580]:
+            - text: Training leverages high-performance hardware, notably
+            - strong [ref=e8581]: NVIDIA H100 GPUs
+            - text: ", often arranged in large clusters and data centers, rented in the cloud at significant costs (e.g., $3/GPU/hour)."
+          - listitem [ref=e8582]: The enormous compute investment drives the optimization of parameters to yield models capable of capturing complex statistical patterns in natural language.
+        - separator [ref=e8583]
+        - 'heading "4. Inference: Generating Text with Trained Models" [level=4] [ref=e8584]'
+        - list [ref=e8585]:
+          - listitem [ref=e8586]:
+            - text: "[00:26:23 ~ 00:30:38] After training,"
+            - strong [ref=e8587]: inference
+            - text: involves feeding prompt tokens into the fixed model and sampling tokens probabilistically from predicted distributions, generating coherent continuations.
+          - listitem [ref=e8588]:
+            - text: Sampling is inherently
+            - strong [ref=e8589]: stochastic
+            - text: ; the same prompt can produce multiple valid outputs, reflecting the probabilistic nature of token generation.
+          - listitem [ref=e8590]: The model produces outputs that resemble but do not exactly replicate training data, effectively remixing learned knowledge.
+          - listitem [ref=e8591]: This process underlies the interactive features users experience when typing into ChatGPT or similar applications.
+        - separator [ref=e8592]
+        - 'heading "5. Example Models: GPT-2 and LLaMA 3" [level=4] [ref=e8593]'
+        - list [ref=e8594]:
+          - listitem [ref=e8595]: "[00:31:00 ~ 00:47:43]"
+          - listitem [ref=e8596]:
+            - strong [ref=e8597]: "GPT-2 (2019):"
+            - list [ref=e8598]:
+              - listitem [ref=e8599]:
+                - text: 1.6 billion parameters, trained on approximately
+                - strong [ref=e8600]: 100 billion tokens
+                - text: ", with a maximum context window of 1,024 tokens."
+              - listitem [ref=e8601]: Cost to train approximately $40,000 in 2019; current costs can be substantially lower due to hardware/software improvements.
+              - listitem [ref=e8602]: Demonstrated feasibility of modern Transformer-based LLMs but smaller and less capable than today’s models.
+          - listitem [ref=e8603]:
+            - strong [ref=e8604]: "LLaMA 3 (Meta):"
+            - list [ref=e8605]:
+              - listitem [ref=e8606]:
+                - text: Much larger models, e.g.,
+                - strong [ref=e8607]: 45 billion parameters
+                - text: trained on
+                - strong [ref=e8608]: 15 trillion tokens
+                - text: ", with improved base models and “instruct” variants."
+              - listitem [ref=e8609]: Released as open-weight models freely downloadable and useful for research and applications.
+              - listitem [ref=e8610]: Used via web interfaces like Hyperbolic, these models simulate internet text but are not yet fully assistants.
+        - separator [ref=e8611]
+        - 'heading "6. Base Models vs. Assistant Models: Programming Personality and Behavior" [level=4] [ref=e8612]'
+        - list [ref=e8613]:
+          - listitem [ref=e8614]: "[00:47:43 ~ 01:05:43]"
+          - listitem [ref=e8615]:
+            - text: Base models simulate
+            - strong [ref=e8616]: token sequences of internet documents
+            - text: ; they do not inherently understand concepts like addition or question answering.
+          - listitem [ref=e8617]:
+            - text: To create an
+            - strong [ref=e8618]: assistant
+            - text: ", models undergo"
+            - strong [ref=e8619]: post-training
+            - text: or
+            - strong [ref=e8620]: supervised fine-tuning (SFT)
+            - text: on carefully curated
+            - strong [ref=e8621]: dialogue datasets
+            - text: consisting of human-labeled conversations.
+          - listitem [ref=e8622]:
+            - text: Human labelers write ideal assistant replies under instructions emphasizing
+            - strong [ref=e8623]: helpfulness
+            - text: ","
+            - strong [ref=e8624]: truthfulness
+            - text: ", and"
+            - strong [ref=e8625]: harmlessness
+            - text: .
+          - listitem [ref=e8626]:
+            - text: These conversations are encoded into token sequences using defined protocols with special tokens marking turns (e.g.,
+            - code [ref=e8627]: <im_start> user
+            - text: ","
+            - code [ref=e8628]: <im_end>
+            - text: ","
+            - code [ref=e8629]: <im_start> assistant
+            - text: ).
+          - listitem [ref=e8630]: This stage can be completed in hours, unlike pre-training which takes months and massive compute.
+          - listitem [ref=e8631]:
+            - text: Base models become assistants by
+            - strong [ref=e8632]: imitating human labelers
+            - text: ", essentially simulating their persona and expertise based on provided conversation data."
+          - listitem [ref=e8633]: "Example: Answer retrieval may recall frequent or prominent facts better than rare ones; hallucinations can occur when the model fabricates answers due to lack of knowledge."
+        - separator [ref=e8634]
+        - 'heading "7. Managing Hallucinations: Causes and Mitigations" [level=4] [ref=e8635]'
+        - list [ref=e8636]:
+          - listitem [ref=e8637]: "[01:20:34 ~ 01:33:12]"
+          - listitem [ref=e8638]:
+            - strong [ref=e8639]: Hallucinations
+            - text: occur when models produce fabricated or false information with confident tone and can be mistaken as true.
+          - listitem [ref=e8640]: "Root cause: Models attempt to statistically replicate human responses, which usually provide confident answers rather than admit ignorance."
+          - listitem [ref=e8641]: Improving factuality requires teaching models to say “I don’t know” appropriately; this is done by labeling uncertain prompts with refusals during post-training.
+          - listitem [ref=e8642]: Empirical probing identifies which questions models answer correctly and which they guess, allowing insertion of responses indicating lack of knowledge.
+          - listitem [ref=e8643]:
+            - text: Advanced mitigation is
+            - strong [ref=e8644]: tool use
+            - text: ": the model can trigger external tools (e.g., web search, code execution) via special tokens ("
+            - code [ref=e8645]: <search_start>
+            - text: ","
+            - code [ref=e8646]: <search_end>
+            - text: ) to retrieve real-time or accurate information and include it in the context window.
+          - listitem [ref=e8647]: This is akin to humans refreshing their memory via research and improves factuality and currency of knowledge.
+        - separator [ref=e8648]
+        - heading "8. Cognitive and Computational Limitations of LLMs" [level=4] [ref=e8649]
+        - list [ref=e8650]:
+          - listitem [ref=e8651]: "[01:33:37 ~ 02:06:39]"
+          - listitem [ref=e8652]:
+            - text: Models have
+            - strong [ref=e8653]: finite computation per token
+            - text: ": They cannot perform arbitrarily complex reasoning or calculation in a single token generation step."
+          - listitem [ref=e8654]:
+            - text: Effective prompting and output structuring spread reasoning across multiple tokens, performing
+            - strong [ref=e8655]: step-wise intermediate calculations
+            - text: (“chain-of-thought”) to solve math or logic problems.
+          - listitem [ref=e8656]:
+            - text: Mental arithmetic and counting are weak points; models struggle to count dots or letters unless aided by
+            - strong [ref=e8657]: tools like code execution
+            - text: .
+          - listitem [ref=e8658]: Tokenization causes difficulties with tasks requiring character-level understanding (like spelling or every-nth-letter extractions) since models operate on subword tokens, not raw characters.
+          - listitem [ref=e8659]:
+            - text: Models exhibit
+            - strong [ref=e8660]: Swiss cheese capabilities
+            - text: ": extraordinary skills in many domains but surprising failures in simple or unexpected tasks (e.g., misordering numeric values like 9.11 and 9.9)."
+          - listitem [ref=e8661]: These quirks reflect model limitations and the stochastic nature of inference, highlighting the need for user vigilance and verification.
+        - separator [ref=e8662]
+        - 'heading "9. Reinforcement Learning (RL) for Fine-Tuning: Teaching Models to Think" [level=4] [ref=e8663]'
+        - list [ref=e8664]:
+          - listitem [ref=e8665]: "[02:10:06 ~ 02:49:44]"
+          - listitem [ref=e8666]:
+            - text: While pre-training builds knowledge and SFT teaches imitation of expert responses,
+            - strong [ref=e8667]: reinforcement learning (RL)
+            - text: corresponds to practice problems and trial-and-error learning.
+          - listitem [ref=e8668]: RL makes models discover their own optimal reasoning and problem-solving strategies by repeatedly generating solutions, checking correctness, and reinforcing better solutions.
+          - listitem [ref=e8669]: "The process is analogous to human schooling: starting from knowledge acquisition, moving to expert imitations, then practicing problem-solving to refine skills."
+          - listitem [ref=e8670]:
+            - text: RL uses
+            - strong [ref=e8671]: multiple candidate solutions per prompt
+            - text: ", evaluates them (using answer keys or automated “LLM judges” for verifiable domains like math), and reinforces sequences leading to correct answers."
+          - listitem [ref=e8672]:
+            - text: Models trained with RL develop
+            - strong [ref=e8673]: chain-of-thought reasoning
+            - text: ", showing increased response length with finer-grained reasoning steps, analogous to human cognitive strategies like backtracking and reevaluating (e.g., DeepSpeed’s DeepSeek R1)."
+          - listitem [ref=e8674]: RL-trained “thinking models” provide impressive accuracy and demonstrate emerging cognitive abilities unseen in simple SFT models.
+          - listitem [ref=e8675]: This thinking ability is still early-stage, primarily effective in verifiable domains like mathematics and code, with open questions about transferability to creative or non-verifiable tasks.
+        - separator [ref=e8676]
+        - heading "10. Reinforcement Learning from Human Feedback (RLHF) in Unverifiable Domains" [level=4] [ref=e8677]
+        - list [ref=e8678]:
+          - listitem [ref=e8679]: "[02:49:44 ~ 03:01:30]"
+          - listitem [ref=e8680]:
+            - text: RLHF allows RL techniques to be applied in
+            - strong [ref=e8681]: unverifiable domains
+            - text: such as joke writing, poem generation, and summarization where ground-truth answers are unavailable.
+          - listitem [ref=e8682]:
+            - text: Humans provide
+            - strong [ref=e8683]: relative judgments
+            - text: (e.g., ranking model outputs from best to worst), which are easier to give than crafting ideal responses.
+          - listitem [ref=e8684]:
+            - text: A separate
+            - strong [ref=e8685]: reward model
+            - text: neural network is trained to mimic human preference orderings based on these rankings; it outputs scalar scores reflecting quality.
+          - listitem [ref=e8686]: RL is then run on the LLM using the reward model as a surrogate for direct human feedback, enabling scalable learning.
+          - listitem [ref=e8687]: This approach circumvents the impracticality of requiring human evaluation of millions or billions of model outputs.
+          - listitem [ref=e8688]:
+            - text: While RLHF improves model quality, it is vulnerable to
+            - strong [ref=e8689]: gaming or adversarial exploits
+            - text: —the model can find nonsensical outputs that score highly under the reward model but are poor outputs in practice.
+          - listitem [ref=e8690]:
+            - text: Continuous corrections are required, but the reward model can never be perfect, so RLHF is a
+            - strong [ref=e8691]: fine-tuning enhancement rather than pure infinite learning
+            - text: .
+        - separator [ref=e8692]
+        - heading "11. Practical Usage and Model Ecosystem" [level=4] [ref=e8693]
+        - list [ref=e8694]:
+          - listitem [ref=e8695]: "[03:15:14 ~ 03:23:01]"
+          - listitem [ref=e8696]:
+            - text: Open models like DeepSeek and LLaMA are available through platforms such as
+            - strong [ref=e8697]:
+              - link "Together.ai" [ref=e8698] [cursor=pointer]:
+                - /url: http://Together.ai
+            - text: ","
+            - strong [ref=e8699]: Hyperbolic
+            - text: (for base models), and local deployments via
+            - strong [ref=e8700]: LM Studio
+            - text: .
+          - listitem [ref=e8701]: Proprietary models from OpenAI and Google (e.g., ChatGPT, Gemini) are accessible via their own portals.
+          - listitem [ref=e8702]: Users interact with these models by supplying prompts converted into token sequences; the model completes these sequences autoregressively based on trained parameters.
+          - listitem [ref=e8703]:
+            - text: ChatGPT and similar assistants represent
+            - strong [ref=e8704]: simulations of human data labelers
+            - text: ", trained on large labeled conversation datasets adhering to company-crafted instruction sets."
+          - listitem [ref=e8705]: From a user perspective, one is not talking to a sentient “AI” but a deeply statistical, token-based simulation of a helpful human expert constrained by architectural limits, training data biases, and stochasticity.
+        - separator [ref=e8706]
+        - heading "12. Future Directions and Closing Thoughts" [level=4] [ref=e8707]
+        - list [ref=e8708]:
+          - listitem [ref=e8709]: "[03:09:44 ~ 03:16:12]"
+          - listitem [ref=e8710]:
+            - text: LLMs will expand to
+            - strong [ref=e8711]: multimodal capabilities
+            - text: ", naturally integrating text, images, audio, and eventually video as tokenizable inputs processed through similar architectures."
+          - listitem [ref=e8712]:
+            - text: Models will evolve toward
+            - strong [ref=e8713]: longer-term task management
+            - text: ", acting as agents capable of supervising, tracking, and correcting multi-step workflows over minutes to hours, with human oversight akin to human-to-robot ratios in industry."
+          - listitem [ref=e8714]:
+            - text: Research is ongoing to enable
+            - strong [ref=e8715]: test-time training
+            - text: —adaptive learning by models after deployment—as current models only adapt via in-context learning but do not update parameters dynamically.
+          - listitem [ref=e8716]: The field is advancing rapidly with major momentum from open and commercial efforts, emphasizing the need for user awareness of models’ stochastic, imperfect nature.
+          - listitem [ref=e8717]:
+            - text: Ultimately, LLMs are remarkable
+            - strong [ref=e8718]: tools
+            - text: that can accelerate human work, augment creativity, and automate complex tasks but require careful handling, verification, and human-in-the-loop supervision.
+        - separator [ref=e8719]
+        - heading "Summary of Key Takeaways" [level=3] [ref=e8720]
+        - list [ref=e8721]:
+          - listitem [ref=e8722]:
+            - strong [ref=e8723]: Large language models (LLMs)
+            - text: "are trained in three major stages:"
+            - strong [ref=e8724]: pre-training
+            - text: (knowledge ingestion from internet text),
+            - strong [ref=e8725]: supervised fine-tuning (SFT)
+            - text: (learning to imitate human assistants from curated conversation datasets), and
+            - strong [ref=e8726]: reinforcement learning (RL)
+            - text: (practice-based self-improvement through trial and error).
+          - listitem [ref=e8727]:
+            - text: Pre-training compresses internet-scale knowledge into a multi-billion to trillion-parameter neural network using
+            - strong [ref=e8728]: transformer architectures
+            - text: and autoregressive token prediction.
+          - listitem [ref=e8729]: Tokenization and byte-pair encoding transform text into discrete symbols that models can manipulate mathematically.
+          - listitem [ref=e8730]:
+            - text: Models
+            - strong [ref=e8731]: predict next tokens probabilistically
+            - text: ", and generation is stochastic leading to varied outputs even for the same prompt."
+          - listitem [ref=e8732]:
+            - text: The post-training stage involves
+            - strong [ref=e8733]: encoding assistant personalities
+            - text: via human-labeled dialogues; AI outputs are effectively simulations of highly skilled human annotators.
+          - listitem [ref=e8734]:
+            - strong [ref=e8735]: Hallucinations
+            - text: arise because models mimic confident human answers and can fabricate facts when unsure; mitigating strategies include refusal training and integrated
+            - strong [ref=e8736]: tool use
+            - text: (e.g., web search, code execution).
+          - listitem [ref=e8737]: LLMs face cognitive limitations like finite per-token computation, poor counting, and tokenization-induced spelling weaknesses. Proper prompting and leaning on tools improves reliability.
+          - listitem [ref=e8738]:
+            - strong [ref=e8739]: Reinforcement learning
+            - text: ", particularly RLHF, enables models to discover better reasoning and problem-solving strategies, producing emergent chain-of-thought capabilities beyond simple imitation."
+          - listitem [ref=e8740]:
+            - text: RLHF also enables training in
+            - strong [ref=e8741]: unverifiable domains
+            - text: by using learned reward models simulating human judgments, allowing practical improvements though with vulnerability to reward model gaming.
+          - listitem [ref=e8742]: Open models and commercial offerings provide accessible platforms to experiment and use LLMs, but users must understand their statistical nature and limitations.
+          - listitem [ref=e8743]:
+            - text: The future promises
+            - strong [ref=e8744]: multimodal AI, agent-based task management, and continuous learning
+            - text: ", but also demands continued research into model safety, robustness, and interpretability."
+        - separator [ref=e8745]
+        - paragraph [ref=e8746]: This chapter demystifies the construction and training of large language models, reveals their inner computational mechanisms, and sheds light on both their incredible capacities and inherent limitations. Grounding these insights helps users and researchers appreciate how these powerful tools function, manage expectations, and intelligently harness their capabilities for diverse real-world applications.

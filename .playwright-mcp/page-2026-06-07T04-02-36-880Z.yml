@@ -1,0 +1,42 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - link "NoteGPT Logo" [ref=e9] [cursor=pointer]:
+          - /url: /
+          - img "NoteGPT Logo" [ref=e11]
+          - button [ref=e12]
+        - button "AI Notes" [ref=e16] [cursor=pointer]:
+          - generic [ref=e19]: AI Notes
+        - button "AI Voices" [ref=e27] [cursor=pointer]:
+          - generic [ref=e30]: AI Voices
+        - button "AI Images" [ref=e36] [cursor=pointer]:
+          - generic [ref=e39]: AI Images
+        - button "AI Videos" [ref=e45] [cursor=pointer]:
+          - generic [ref=e46]:
+            - generic [ref=e48]: AI Videos
+            - generic [ref=e50]: Gemini Omni
+        - button "AI Slides" [ref=e53] [cursor=pointer]:
+          - generic [ref=e56]: AI Slides
+        - button "AI Chat" [ref=e59] [cursor=pointer]:
+          - generic [ref=e62]: AI Chat
+        - button "AI Writer" [ref=e65] [cursor=pointer]:
+          - generic [ref=e68]: AI Writer
+        - button "More" [ref=e74] [cursor=pointer]:
+          - generic [ref=e77]: More
+        - separator [ref=e78]
+        - button "My Notes" [ref=e80] [cursor=pointer]:
+          - generic [ref=e83]: My Notes
+        - separator [ref=e84]
+        - button "Pricing" [ref=e86] [cursor=pointer]:
+          - generic [ref=e87]:
+            - img "Pricing" [ref=e88]
+            - generic [ref=e89]: Pricing
+            - generic [ref=e90]: Save 30%
+      - generic [ref=e93]:
+        - button "Sign In" [ref=e94]:
+          - generic [ref=e96]: Sign In
+        - img [ref=e99] [cursor=pointer]
+    - region "Notifications (F8)":
+      - list
+  - img [ref=e104] [cursor=pointer]

@@ -1,0 +1,5 @@
+[    1211ms] [LOG] Theme initialized successfully @ :57
+[    1211ms] [LOG] Stores initialized successfully @ :57
+[    4636ms] [LOG] api onload @ :57
+[    4658ms] [INFO] Slow network is detected. See https://www.chromestatus.com/feature/5636954674692096 for more details. Fallback font will be used while loading: https://unpkg.com/katex@0.16.22/dist/fonts/KaTeX_Typewriter-Regular.woff2 @ https://cdn.notegpt.io/notegpt/pages/public/_nuxt/3byocdjd.js:3
+[    4658ms] [INFO] Slow network is detected. See https://www.chromestatus.com/feature/5636954674692096 for more details. Fallback font will be used while loading: https://unpkg.com/katex@0.16.22/dist/fonts/KaTeX_Main-Regular.woff2 @ https://cdn.notegpt.io/notegpt/pages/public/_nuxt/3byocdjd.js:3

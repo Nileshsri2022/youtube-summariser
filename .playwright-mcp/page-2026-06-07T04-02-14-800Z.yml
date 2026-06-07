@@ -1,0 +1,86 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - link "NoteGPT Logo" [ref=e9] [cursor=pointer]:
+            - /url: /
+            - img "NoteGPT Logo" [ref=e105]
+            - button [ref=e106]
+          - button "AI Notes" [ref=e16] [cursor=pointer]:
+            - generic [ref=e108]: AI Notes
+          - button "AI Voices" [ref=e27] [cursor=pointer]:
+            - generic [ref=e114]: AI Voices
+          - button "AI Images" [ref=e36] [cursor=pointer]:
+            - generic [ref=e118]: AI Images
+          - button "AI Videos" [ref=e45] [cursor=pointer]:
+            - generic [ref=e46]:
+              - generic [ref=e122]: AI Videos
+              - generic [ref=e124]: Gemini Omni
+          - button "AI Slides" [ref=e53] [cursor=pointer]:
+            - generic [ref=e125]: AI Slides
+          - button "AI Chat" [ref=e59] [cursor=pointer]:
+            - generic [ref=e126]: AI Chat
+          - button "AI Writer" [ref=e65] [cursor=pointer]:
+            - generic [ref=e127]: AI Writer
+          - button "More" [ref=e74] [cursor=pointer]:
+            - generic [ref=e131]: More
+          - separator [ref=e78]
+          - button "My Notes" [ref=e80] [cursor=pointer]:
+            - generic [ref=e132]: My Notes
+        - generic [ref=e92]:
+          - generic [ref=e133]:
+            - generic [ref=e134]:
+              - generic [ref=e137]: "14"
+              - generic [ref=e140]: "0"
+            - button "Pricing Upgrade Save 30%" [ref=e142]:
+              - img "Pricing" [ref=e143]
+              - generic [ref=e144]: Upgrade
+              - generic [ref=e145]: Save 30%
+          - generic [ref=e147] [cursor=pointer]:
+            - generic [ref=e149]: "N"
+            - generic [ref=e150]: ni****gmail.com
+      - generic [ref=e154]:
+        - generic [ref=e155]:
+          - generic [ref=e156]: My Notes
+          - button "New Folder" [ref=e157]: New Folder
+          - generic [ref=e159]:
+            - generic [ref=e162] [cursor=pointer]:
+              - generic [ref=e163]: All Notes
+              - generic [ref=e164]: (2)
+            - generic [ref=e167] [cursor=pointer]:
+              - generic [ref=e168]: Uncategorized
+              - generic [ref=e169]: (2)
+        - generic [ref=e170]:
+          - generic [ref=e171]:
+            - generic [ref=e175]: All Notes
+            - generic [ref=e176]:
+              - textbox "Search by Keywords" [ref=e178]
+              - generic [ref=e181]:
+                - generic [ref=e182]: "Type:"
+                - combobox [ref=e183]:
+                  - generic [ref=e184]: Please select
+                  - button [ref=e186]
+              - generic [ref=e188]:
+                - generic [ref=e189]: "Sort by:"
+                - combobox [ref=e190]:
+                  - generic: Newest to Oldest
+          - generic [ref=e194]:
+            - generic [ref=e195] [cursor=pointer]:
+              - img [ref=e197]
+              - generic [ref=e199]: YouTube
+              - generic [ref=e200]:
+                - generic [ref=e201]: Day-12 - Sensitive Data From Java Script Files, Live Recon - Bug Bounty Free Course [Hindi]
+                - generic [ref=e204]: July 11, 2025
+            - generic [ref=e208] [cursor=pointer]:
+              - img [ref=e210]
+              - generic [ref=e212]: YouTube
+              - generic [ref=e213]:
+                - generic [ref=e214]: Day-1 Network Security Free Capsule Course [ Hindi ]
+                - generic [ref=e217]: July 1, 2025
+    - region "Notifications (F8)":
+      - list
+  - img [ref=e104] [cursor=pointer]
+  - button
+  - region "Notifications (F8)":
+    - list

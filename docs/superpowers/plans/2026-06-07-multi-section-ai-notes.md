@@ -51,6 +51,7 @@ model SummarySection {
   createdAt DateTime @default(now())
 
   summary Summary @relation(fields: [summaryId], references: [id], onDelete: Cascade)
+  @@index([summaryId])
   @@index([summaryId, type])
   @@index([summaryId, order])
 }
@@ -168,6 +169,7 @@ import {
   type SectionType,
   type GeneratedSection,
   type MultiSectionResult,
+  SECTION_TYPES,
   SECTION_ORDER,
   SECTION_TITLES,
 } from "./sectionTypes";
@@ -255,10 +257,11 @@ export function parseMultiSectionResponse(response: string): MultiSectionResult 
   // Strip markdown code fences if present
   jsonStr = jsonStr.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
 
-  // Try to extract JSON from a response that has text before/after
-  const jsonMatch = jsonStr.match(/\{[\s\S]*\}/);
-  if (jsonMatch) {
-    jsonStr = jsonMatch[0];
+  // Find the first { and last } to safely extract JSON object
+  const firstBrace = jsonStr.indexOf("{");
+  const lastBrace = jsonStr.lastIndexOf("}");
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    jsonStr = jsonStr.slice(firstBrace, lastBrace + 1);
   }
 
   let parsed: Record<string, unknown>;
@@ -525,16 +528,24 @@ if (existingSummary) {
 
 - [ ] **Step 4: Update generateChapterBasedSummary() (function at line 467)**
 
-Replace the entire function body:
+Add a new return interface at the top of the function scope, then replace the function body:
 
 ```ts
+interface GeneratedSummaryResult {
+  summary: string;
+  modelUsed: ModelId;
+  tokensUsed?: number;
+  parsedSections: MultiSectionResult;
+  rawResponse: string;
+}
+
 async function generateChapterBasedSummary(
   chunks: TranscriptChunk[],
   detailLevel: number,
   language: OutputLanguage,
   videoId: string,
   userId: string
-): Promise<{ summary: string; modelUsed: ModelId; tokensUsed?: number }> {
+): Promise<GeneratedSummaryResult> {
   const languageName = LANGUAGE_NAMES[language] || "English";
 
   const fullTranscript = chunks
@@ -563,28 +574,14 @@ async function generateChapterBasedSummary(
 
   const parsed = parseMultiSectionResponse(result.response);
 
-  // Store parsed sections for the caller to use
-  // The `summary` return value is the raw JSON for backward compat
   return {
     summary: result.response,
     modelUsed: result.modelUsed,
     tokensUsed: result.tokensUsed,
-    // Attach parsed data to the return for the caller
-    _parsedSections: parsed,
-    _rawResponse: result.response,
-  } as any;
+    parsedSections: parsed,
+    rawResponse: result.response,
+  };
 }
-```
-
-Update the return type annotation:
-```ts
-async function generateChapterBasedSummary(
-  chunks: TranscriptChunk[],
-  detailLevel: number,
-  language: OutputLanguage,
-  videoId: string,
-  userId: string
-): Promise<{ summary: string; modelUsed: ModelId; tokensUsed?: number; _parsedSections: MultiSectionResult; _rawResponse: string }> {
 ```
 
 - [ ] **Step 5: Update the save-to-database block (line 308)**
@@ -598,7 +595,7 @@ const savedSummary = await prisma.summary.create({
     userId,
     title,
     content: summary,
-    rawResponse: _rawResponse,
+    rawResponse,
     transcript: transcriptText,
     hasTimestamps,
     topics: {
@@ -613,7 +610,7 @@ const savedSummary = await prisma.summary.create({
       create: transcriptSegmentsData,
     },
     sections: {
-      create: _parsedSections.sections.map((s) => ({
+      create: parsedSections.sections.map((s) => ({
         type: s.type,
         title: s.title,
         content: s.content,
@@ -637,7 +634,7 @@ const savedSummary = await prisma.summary.create({
 
 You'll need to destructure the response at line 252:
 ```ts
-const { summary, modelUsed, tokensUsed, _parsedSections, _rawResponse } = await generateChapterBasedSummary(
+const { summary, modelUsed, tokensUsed, parsedSections, rawResponse } = await generateChapterBasedSummary(
   chunks,
   detailLevel,
   language as OutputLanguage,
@@ -1098,8 +1095,15 @@ function renderInlineTimestamps(text: string, videoId: string): React.ReactNode 
     }
 
     const timeStr = match[1];
-    const [m, s, h] = timeStr.split(":").map(Number);
-    const seconds = h !== undefined ? h * 3600 + m * 60 + s : m * 60 + s;
+    const timeParts = timeStr.split(":").map(Number);
+    let seconds = 0;
+    if (timeParts.length === 3) {
+      const [h, m, s] = timeParts;
+      seconds = h * 3600 + m * 60 + s;
+    } else {
+      const [m, s] = timeParts;
+      seconds = m * 60 + s;
+    }
     const ytUrl = `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`;
 
     parts.push(
@@ -1168,6 +1172,12 @@ import { SECTION_TYPES, SECTION_TITLES, type SectionType } from "@/lib/sectionTy
 import { SectionRenderer } from "@/components/section-renderer"
 import { parseSummaryContent, type ParsedSummary } from "@/components/collapsible-chapter"
 import { cn } from "@/lib/utils"
+import {
+  CollapsibleChapter,
+  getChapterColor,
+} from "@/components/collapsible-chapter"
+import ReactMarkdown from "react-markdown"
+import { Star, ExternalLink } from "lucide-react"
 
 interface SummarySection {
   id: string
@@ -1311,14 +1321,6 @@ function LegacySummaryView({
     </div>
   )
 }
-
-// Extracted legacy renderer to match current page.tsx output
-import {
-  CollapsibleChapter,
-  getChapterColor,
-} from "@/components/collapsible-chapter"
-import ReactMarkdown from "react-markdown"
-import { Star, ExternalLink } from "lucide-react"
 
 function LegacyContentRenderer({ parsedSummary }: { parsedSummary: ParsedSummary }) {
   return (
