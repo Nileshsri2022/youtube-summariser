@@ -26,33 +26,40 @@ User submits URL → route.ts POST handler
 
 ### Backend — Database
 
-New `SectionType` enum and `SummarySection` model in `schema.prisma`:
+New `SummarySection` model in `schema.prisma`:
 
 ```prisma
-enum SectionType {
-  smart_summary
-  summary
-  ai_note
-  chapter_summary
-  detail
-}
-
 model SummarySection {
-  id        String      @id @default(cuid())
+  id        String   @id @default(cuid())
   summaryId String
-  type      SectionType
+  type      String   // "smart_summary" | "summary" | "ai_note" | "chapter_summary" | "detail"
   title     String
-  content   String       // JSON for smart_summary/summary/detail, markdown for ai_note/chapter_summary
-  order     Int          // 0-4
-  createdAt DateTime    @default(now())
+  content   Json     // JSON for structured types, plain text string for ai_note/chapter_summary
+  order     Int
+  createdAt DateTime @default(now())
 
   summary Summary @relation(fields: [summaryId], references: [id], onDelete: Cascade)
-  @@unique([summaryId, type])
+  @@index([summaryId, type])
   @@index([summaryId, order])
 }
 ```
 
+**Why `String` not enum:** avoids schema migrations when adding new section types later (quiz, mind_map, flashcards, etc.).
+
+**Why `@@index` not `@@unique`:** allows multiple sections of the same type (e.g., multiple chapter summaries) for future features.
+
+**Why `Json` not `String`:** Prisma/SQLite supports `Json` — stores as text under the hood but provides typed access (`section.content.overview`) without manual `JSON.parse()` calls.
+
 Existing `Summary.content` field remains unchanged — serves as raw backup and backward compat for old summaries.
+
+Add `rawResponse` field to `Summary` for debugging:
+
+```prisma
+model Summary {
+  // ... existing fields
+  rawResponse String?  // Raw LLM JSON output for debugging section issues
+}
+```
 
 ### Backend — API Route (`app/api/summarize/route.ts`)
 
@@ -70,13 +77,22 @@ Exports:
 
 **LLM JSON output schema** (5 keys):
 
-| Key | Value Type | Stored As | Content |
-|-----|-----------|-----------|---------|
-| `smart_summary` | object | JSON string | overview, key_topics[], tools[], recommendations[] |
-| `summary` | object | JSON string | overview, highlights[], key_insights[] |
-| `ai_note` | string | plain text | Chronological prose with inline `[HH:MM:SS]` timestamps |
-| `chapter_summary` | string | plain text | `###` heading outline with timestamps and bullet lists |
-| `detail` | object | JSON string | core_points[], key_conclusions[], important_details[] |
+| Key | Value Type | Stored As (Prisma Json) | Content |
+|-----|-----------|--------------------------|---------|
+| `smart_summary` | object | JSON | `{ overview, key_topics[], tools[], recommendations[] }` |
+| `summary` | object | JSON | `{ overview, highlights[], key_insights[] }` |
+| `ai_note` | string | string (JSON scalar) | Chronological prose with inline `[HH:MM:SS]` timestamps |
+| `chapter_summary` | string | string (JSON scalar) | `###` heading outline with timestamps and bullet lists |
+| `detail` | object | JSON | `{ core_points[], key_conclusions[], important_details[] }` |
+
+**Token budget in prompt** to prevent truncation:
+```
+smart_summary: max 400 words
+summary: max 500 words
+ai_note: max 1200 words
+chapter_summary: max 1200 words
+detail: max 800 words
+```
 
 **Fallback**: If JSON parsing fails, treat the entire response as a single `ai_note` section.
 
@@ -124,6 +140,20 @@ SectionCard: card with left border accent, hover effect, clickable timestamp bad
 - Remove `showFullSummary` state and toggle button
 - Keep `parsedSummary` memo for legacy fallback
 
+### SECTION_ORDER Constant
+
+Shared ordering constant to avoid magic numbers:
+
+```ts
+export const SECTION_ORDER: Record<string, number> = {
+  smart_summary: 0,
+  summary: 1,
+  ai_note: 2,
+  chapter_summary: 3,
+  detail: 4,
+};
+```
+
 ## Files Changed
 
 | Phase | File | Action |
@@ -144,7 +174,7 @@ SectionCard: card with left border accent, hover effect, clickable timestamp bad
 |----------|--------|-----------|
 | Single vs multi LLM call | **Single call** (10000 tokens) | Cheaper, faster, instant tab switching |
 | Backward compat | **Legacy fallback** | Old summaries render via existing parseSummaryContent() |
-| Section type field | **Prisma enum** | Type safety at application level |
+| Section type field | **String** | Future-proof — no migration needed for new types |
 | Section count | **5 tabs** | Smart Summary, Summary, AI Note, Chapter Summary, Detail |
 
 ## Edge Cases & Error Handling
